@@ -1,0 +1,66 @@
+"""Shared language plugin operations for AST indexing and bounded SAST."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from module_static.core.contracts import AnalysisResult, Capability
+from module_static.languages.index import ProjectIndex, build_index
+from module_static.languages.taint import TaintAnalyzer
+
+
+class SourcePlugin:
+    """Implement shared operations while each language owns its identity."""
+
+    language_id: str
+    version = "0.1.0"
+    ml_enabled = False
+    cwes: tuple[str, ...] = ()
+    default_model_version = "v1"
+
+    def build_index(self, root: Path, files: list[Path]) -> ProjectIndex:
+        """Index all selected files of this language."""
+        return build_index(root, files, self.language_id, plugin=self)
+
+    def analyze(self, view: ProjectIndex) -> AnalysisResult:
+        """Run bounded source-to-sink analysis."""
+        return TaintAnalyzer(view, semantics=self.create_taint_semantics(view)).analyze()
+
+    def index_file(self, view: ProjectIndex, source_file: object) -> None:
+        """Index one parsed source file; concrete plugins supply syntax rules."""
+        raise NotImplementedError
+
+    def finalize_index(self, view: ProjectIndex) -> None:
+        """Complete cross-file resolution after all source files are indexed."""
+
+    def prepare_ml_source(self, source: str) -> str:
+        """Prepare source for the shared AST n-gram extractor."""
+        return source
+
+    def create_taint_semantics(self, view: ProjectIndex) -> object:
+        """Return language-specific taint semantics for the shared engine."""
+        raise NotImplementedError
+
+    def capabilities(self) -> list[Capability]:
+        """Declare partial static and optional CWE-agnostic binary ML coverage."""
+        static = [
+            Capability(
+                self.language_id,
+                f"{self.language_id}-static",
+                cwe,
+                "partial",
+                ("Bounded calls and selected API sinks; dynamic/runtime semantics unresolved",),
+            )
+            for cwe in self.cwes
+        ]
+        ml = [
+            Capability(
+                self.language_id,
+                f"{self.language_id}-ml",
+                cwe,
+                "unsupported",
+                ("The binary classifier does not identify a specific CWE",),
+            )
+            for cwe in self.cwes
+        ]
+        return static + ml if self.ml_enabled else static

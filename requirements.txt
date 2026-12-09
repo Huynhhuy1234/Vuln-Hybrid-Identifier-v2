@@ -1,0 +1,12 @@
+tree-sitter>=0.25,<0.26
+tree-sitter-java>=0.23,<0.24
+tree-sitter-php>=0.23,<0.24
+scikit-learn>=1.5,<2
+joblib>=1.4,<2
+jsonschema>=4.23,<5
+pytest>=8,<10
+ruff>=0.8,<1
+pydantic>=2.10,<3
+openai>=1.100,<3
+httpx>=0.28,<1
+docker>=7.1,<8

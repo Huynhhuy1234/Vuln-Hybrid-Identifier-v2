@@ -1,0 +1,161 @@
+"""Coordinate bounded project scan, language plugins, and optional inference."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from module_static.core.contracts import Diagnostic
+from module_static.core.exporter import make_envelope
+from module_static.ml.predictor import load_model, predict_project, unavailable_diagnostic
+from module_static.registry import LanguageRegistry
+from module_static.scanner import discover
+
+
+def scan_project(
+    project: Path,
+    *,
+    models_root: Path = Path("models"),
+    model_versions: dict[str, str] | None = None,
+    sast_only: bool = False,
+    ignored: tuple[str, ...] = (),
+    max_files: int = 10_000,
+    max_bytes: int = 2_000_000,
+    max_total_bytes: int = 50_000_000,
+    timeout_seconds: float = 30.0,
+) -> dict[str, Any]:
+    """Produce one Candidate V2 envelope for registered source languages."""
+    
+    registry = LanguageRegistry.discover()
+    inventory = discover(
+        project,
+        registry=registry,
+        ignored=ignored,
+        max_files=max_files,
+        max_bytes=max_bytes,
+        max_total_bytes=max_total_bytes,
+        timeout_seconds=timeout_seconds,
+    )
+    findings = []
+    diagnostics: list[Diagnostic] = inventory.diagnostics[:]
+    diagnostics.extend(Diagnostic("plugin", error, "error") for error in registry.errors)
+    capabilities = []
+    versions = model_versions or {}
+    semantic_coverage: dict[str, dict[str, int]] = {}
+    ml_status: dict[str, str] = {}
+    for language in registry.list_languages():
+        plugin = registry.get(language)
+        try:
+            declared_capabilities = plugin.capabilities()
+            make_envelope(inventory.root.name, [], [], declared_capabilities)
+        except Exception as error:
+            diagnostics.append(
+                Diagnostic(
+                    "plugin",
+                    f"{language}: capabilities failed ({type(error).__name__}: {error})",
+                    "error",
+                    language,
+                )
+            )
+            ml_status[language] = "analysis_failed"
+            continue
+        capabilities.extend(declared_capabilities)
+        files = inventory.files.get(language, [])
+        if not files:
+            ml_status[language] = "not_applicable"
+            continue
+        try:
+            view = plugin.build_index(inventory.root, files)
+            static = plugin.analyze(view)
+            view_diagnostics = getattr(view, "diagnostics", [])
+            malformed = {item.file_path for item in view_diagnostics if item.stage == "parse"}
+            for finding in static.findings:
+                if finding.language != language:
+                    raise ValueError(f"Finding language differs from plugin: {finding.language}")
+                evidence_files = {item.get("file_path") for item in finding.evidence}
+                if finding.anchor["file_path"] in malformed or evidence_files & malformed:
+                    finding.analysis_status = "incomplete"
+                    finding.unresolved.append(
+                        {"reason": "Syntax errors in evidence-bearing source"}
+                    )
+                    for path in finding.paths:
+                        path["complete"] = False
+            make_envelope(
+                inventory.root.name,
+                static.findings,
+                [*view_diagnostics, *static.diagnostics],
+                [],
+            )
+            symbols = {
+                (item.file.relative_path, item.symbol)
+                for group in getattr(view, "functions", {}).values()
+                for item in group
+            }
+            semantic_coverage[language] = {
+                "parsed_files": len(getattr(view, "files", [])),
+                "indexed_functions": len(symbols),
+                "unresolved_diagnostics": sum(
+                    "unresolved" in item.reason.lower() or "ambiguous" in item.reason.lower()
+                    for item in [*view_diagnostics, *static.diagnostics]
+                ),
+            }
+        except Exception as error:
+            diagnostics.append(
+                Diagnostic(
+                    "plugin",
+                    f"{language}: analysis failed ({type(error).__name__}: {error})",
+                    "error",
+                    language,
+                )
+            )
+            ml_status[language] = "analysis_failed"
+            continue
+        diagnostics.extend(view_diagnostics)
+        findings.extend(static.findings)
+        diagnostics.extend(static.diagnostics)
+        if sast_only or not getattr(plugin, "ml_enabled", False):
+            ml_status[language] = "disabled"
+            continue
+        try:
+            bundle = load_model(
+                models_root,
+                language,
+                versions.get(language, getattr(plugin, "default_model_version", "v1")),
+            )
+            ml_result = predict_project(view, bundle)
+            if any(finding.language != language for finding in ml_result.findings):
+                raise ValueError("ML finding language differs from plugin")
+            make_envelope(inventory.root.name, ml_result.findings, ml_result.diagnostics, [])
+        except Exception as error:
+            status = (
+                "missing_model"
+                if isinstance(error, FileNotFoundError)
+                else "incompatible_model"
+                if isinstance(error, ValueError)
+                else "unavailable"
+            )
+            diagnostics.append(
+                unavailable_diagnostic(language, f"ML {status} ({type(error).__name__})")
+            )
+            ml_status[language] = status
+        else:
+            ml_status[language] = "available"
+            findings.extend(ml_result.findings)
+            diagnostics.extend(ml_result.diagnostics)
+    for finding in findings:
+        if finding.language not in registry.plugins:
+            raise ValueError(f"Finding declares unregistered language: {finding.language}")
+    envelope = make_envelope(inventory.root.name, findings, diagnostics, capabilities)
+    detection_coverage: dict[str, int] = {}
+    for finding in findings:
+        for hypothesis in finding.cwe_hypotheses:
+            key = f"{finding.language}:{hypothesis['cwe']}"
+            detection_coverage[key] = detection_coverage.get(key, 0) + 1
+    envelope["scan"]["coverage"] = {
+        "discovery": inventory.coverage(),
+        "semantic": semantic_coverage,
+        "detection": detection_coverage,
+        "evaluation": "not_evaluated",
+    }
+    envelope["scan"]["ml_status"] = ml_status
+    return envelope
