@@ -1,0 +1,25 @@
+{
+  "dataset_root": "D:\\Vuln-Hybrid-Identifier-v2\\data\\php",
+  "csv": "D:\\Vuln-Hybrid-Identifier-v2\\data\\php\\php_labels.csv",
+  "total_php_files": 42212,
+  "counts": {
+    "ok": 42212,
+    "unsafe": 12954,
+    "safe": 29258
+  },
+  "cwe_counts_for_labeled_rows": {
+    "209": 8,
+    "311": 4,
+    "327": 8,
+    "601": 4800,
+    "78": 2496,
+    "79": 10080,
+    "862": 480,
+    "89": 9552,
+    "90": 3840,
+    "91": 6048,
+    "95": 1632,
+    "98": 3264
+  },
+  "note": "Labels derive only from explicit 'Safe sample'/'Unsafe sample' comments. Review unresolved rows and validate against authoritative dataset metadata before training. CWE comes from path, not verified ground truth."
+}

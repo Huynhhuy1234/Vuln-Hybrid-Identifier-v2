@@ -1,0 +1,64 @@
+# ==========================================
+# 1. Môi trường ảo, Cache & File tạm hệ thống
+# ==========================================
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*_cache/
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# 2. Cấu hình môi trường & Tài liệu tham khảo
+# ==========================================
+.env
+!.env.example
+references/
+
+# ==========================================
+# 3. Tài liệu Markdown (.md)
+# ==========================================
+*.md
+!/README.md
+!/module_static/README.md
+!/module_static/PLUGIN_ARCHITECTURE.md
+!/module_static/ADD_NEW_LANGUAGE.md
+!/module_ai_agent/README.md
+!/module_ai_agent/IMPLEMENTATION_REPORT.md
+!/module_ai_agent/TESTING_GUIDE.md
+!/module_verification/ARCHITECTURE.md
+!/module_verification/CODEX_PROMPT.md
+!/module_verification/README.md
+!/module_verification/TESTING_GUIDE.md
+!/module_verification/IMPLEMENTATION_REPORT.md
+
+# ==========================================
+# 4. Reports & Outputs
+# ==========================================
+output/
+reports/*
+!reports/module1_ml/
+!reports/module1_ml/*.md
+
+# ==========================================
+# 5. Tests & Labs
+# ==========================================
+tests/*
+!tests/module1/
+!tests/module1/**
+!tests/module2/
+!tests/module2/**
+!tests/module4/
+!tests/module4/**
+tests/**/__pycache__/
+labs/
+
+# ==========================================
+# 6. Script / Thư mục tạm khác
+# ==========================================
+build_php_labels.py
