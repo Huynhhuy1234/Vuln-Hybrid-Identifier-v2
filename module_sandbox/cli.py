@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -40,7 +41,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             options=RunOptions(allow_docker=live, dry_run=not live),
         )
     except (PlanLoadError, DockerRuntimeError, ValueError, OSError) as exc:
-        parser.exit(2, f"module3: {exc}\n")
+        print(f"module3: {exc}", file=sys.stderr)
+        return 2
     counts = {
         status: sum(item.status == status for item in envelope.records)
         for status in ("completed", "skipped", "failed", "blocked")

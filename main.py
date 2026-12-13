@@ -1,88 +1,210 @@
-"""Scan a source project with Module 1 SAST and optional ML inference."""
+"""General-purpose thin CLI orchestrator for the 4-stage vulnerability pipeline."""
 
 from __future__ import annotations
 
 import argparse
-import json
 import sys
+from collections.abc import Sequence
 from pathlib import Path
 
-from module_static.core.exporter import write_envelope
-from module_static.orchestrator import scan_project
-from module_static.registry import LanguageRegistry
+from module_ai_agent import cli as m2_cli
+from module_sandbox import cli as m3_cli
+from module_static import cli as m1_cli
+from module_verification import cli as m4_cli
+
+_STAGE_DISPATCH = {
+    "m1": m1_cli.main,
+    "m2": m2_cli.main,
+    "m3": m3_cli.main,
+    "m4": m4_cli.main,
+}
+_M1_COMPAT_COMMANDS = frozenset({"scan", "capabilities", "languages"})
 
 
-def main(argv: list[str] | None = None) -> int:
-    """Run the scan or display the current capability matrix."""
-    parser = argparse.ArgumentParser(description="Project-wide hybrid static vulnerability scanner")
-    commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("capabilities", help="Display tested language/CWE coverage")
-    languages = commands.add_parser("languages", help="List registered language plugins")
-    languages.add_argument("action", choices=("list",))
-    scan = commands.add_parser("scan", help="Scan a source project")
-    scan.add_argument("--project", type=Path, required=True)
-    scan.add_argument("--output", type=Path, default=Path("outputs/candidates.json"))
-    scan.add_argument("--sast-only", action="store_true")
-    scan.add_argument("--models-root", type=Path, default=Path("models"))
-    scan.add_argument("--java-model", default="v1")
-    scan.add_argument("--php-model", default="v1")
-    scan.add_argument("--model", action="append", default=[], metavar="LANGUAGE=VERSION")
-    scan.add_argument("--ignore", action="append", default=[])
-    scan.add_argument("--max-files", type=int, default=10_000)
-    scan.add_argument("--max-bytes", type=int, default=2_000_000)
-    scan.add_argument("--max-total-bytes", type=int, default=50_000_000)
-    scan.add_argument("--timeout", type=float, default=30.0)
-    args = parser.parse_args(argv)
-    registry = LanguageRegistry.discover()
-    for error in registry.errors:
-        print(f"Plugin warning: {error}", file=sys.stderr)
-    if args.command == "languages":
-        for language in registry.list_languages():
-            extensions = ", ".join(registry.get(language).extensions)
-            print(f"{language:16} {extensions}")
-        return 0
-    if args.command == "capabilities":
-        from dataclasses import asdict
+def _build_parser() -> argparse.ArgumentParser:
+    """Build the root orchestrator CLI parser."""
+    parser = argparse.ArgumentParser(
+        prog="main.py",
+        description=(
+            "Vuln-Hybrid-Identifier-v2 end-to-end pipeline orchestrator (M1 -> M2 -> M3 -> M4)"
+        ),
+    )
+    subparsers = parser.add_subparsers(dest="command", required=True)
 
-        print(
-            json.dumps(
-                [
-                    asdict(item)
-                    for language in registry.list_languages()
-                    for item in registry.get(language).capabilities()
-                ],
-                indent=2,
-            )
-        )
-        return 0
-    if min(args.max_files, args.max_bytes, args.max_total_bytes, args.timeout) <= 0:
-        parser.error("Resource limits must be positive")
-    versions = {"java": args.java_model, "php": args.php_model}
-    for setting in args.model:
-        language, separator, version = setting.partition("=")
-        if not separator or language not in registry.plugins or not version.isidentifier():
-            parser.error(
-                f"Invalid --model value: {setting!r}; expected registered LANGUAGE=VERSION"
-            )
-        versions[language] = version
+    run = subparsers.add_parser("run", help="Run M1 -> M2 -> M3 -> M4 pipeline end-to-end")
+    run.add_argument("--project", type=Path, required=True, help="Target source directory")
+    run.add_argument(
+        "--out-dir", type=Path, required=True, help="Output directory for stage artifacts"
+    )
+    run.add_argument(
+        "--stop-after",
+        choices=("m1", "m2", "m3", "m4"),
+        default="m4",
+        help="Stop pipeline cleanly after the selected stage (default: m4)",
+    )
+    # Module 1 options
+    run.add_argument("--sast-only", action="store_true", help="Disable Module 1 ML inference")
+    run.add_argument("--models-root", type=Path, default=None, help="Module 1 ML models directory")
+    run.add_argument(
+        "--ml-model",
+        action="append",
+        default=[],
+        metavar="LANGUAGE=VERSION",
+        help="Module 1 ML model version override (repeatable)",
+    )
+    run.add_argument(
+        "--ignore",
+        action="append",
+        default=[],
+        help="Module 1 glob pattern to exclude (repeatable)",
+    )
+    run.add_argument("--timeout", type=float, default=None, help="Module 1 scan timeout in seconds")
+    # Module 2 options
+    run.add_argument(
+        "--provider",
+        choices=("mock", "openai", "gemini"),
+        default="mock",
+        help="Module 2 LLM provider (default: mock)",
+    )
+    run.add_argument("--llm-model", default=None, help="Module 2 LLM model ID")
+    run.add_argument(
+        "--exploratory",
+        action="store_true",
+        help="Enable Module 2 exploratory AI hypotheses",
+    )
+    # Module 3 options
+    run.add_argument(
+        "--lab",
+        default="php-mini-lab",
+        help="Module 3 allowlisted lab ID (default: php-mini-lab)",
+    )
+    gate = run.add_mutually_exclusive_group()
+    gate.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Run Module 3 offline without Docker (default)",
+    )
+    gate.add_argument(
+        "--allow-docker",
+        action="store_true",
+        help="Explicitly opt in to Module 3 live Docker execution",
+    )
+
+    # Delegated stage and Module 1 compatibility subcommands (for --help visibility)
+    subparsers.add_parser("m1", help="Delegate directly to Module 1 (module_static) CLI")
+    subparsers.add_parser("m2", help="Delegate directly to Module 2 (module_ai_agent) CLI")
+    subparsers.add_parser("m3", help="Delegate directly to Module 3 (module_sandbox) CLI")
+    subparsers.add_parser("m4", help="Delegate directly to Module 4 (module_verification) CLI")
+    subparsers.add_parser("scan", help="Backward-compatible alias for `m1 scan`")
+    subparsers.add_parser("capabilities", help="Backward-compatible alias for `m1 capabilities`")
+    subparsers.add_parser("languages", help="Backward-compatible alias for `m1 languages`")
+    return parser
+
+
+def _run_pipeline(args: argparse.Namespace) -> int:
+    """Chain M1 -> M2 -> M3 -> M4 with fixed artifact paths and fail-fast exit handling."""
+    out_dir: Path = args.out_dir
     try:
-        envelope = scan_project(
-            args.project,
-            models_root=args.models_root,
-            model_versions=versions,
-            sast_only=args.sast_only,
-            ignored=tuple(args.ignore),
-            max_files=args.max_files,
-            max_bytes=args.max_bytes,
-            max_total_bytes=args.max_total_bytes,
-            timeout_seconds=args.timeout,
-        )
-        write_envelope(envelope, args.output)
-    except (OSError, ValueError) as error:
-        print(f"Scan failed: {error}", file=sys.stderr)
+        out_dir.mkdir(parents=True, exist_ok=True)
+    except OSError as error:
+        print(f"Pipeline error: cannot create output directory {out_dir}: {error}", file=sys.stderr)
         return 2
-    print(f"Wrote {len(envelope['candidates'])} candidates to {args.output}")
-    return 0
+
+    candidates_path = out_dir / "candidates.json"
+    plans_path = out_dir / "test_plans.json"
+    trace_path = out_dir / "execution_trace.json"
+    report_json_path = out_dir / "verified_report.json"
+    report_md_path = out_dir / "poc_report.md"
+
+    # Stage 1: Static & optional ML scan
+    m1_argv = ["scan", "--project", str(args.project), "--output", str(candidates_path)]
+    if args.sast_only:
+        m1_argv.append("--sast-only")
+    if args.models_root is not None:
+        m1_argv.extend(["--models-root", str(args.models_root)])
+    for model_spec in args.ml_model:
+        m1_argv.extend(["--model", model_spec])
+    for pattern in args.ignore:
+        m1_argv.extend(["--ignore", pattern])
+    if args.timeout is not None:
+        m1_argv.extend(["--timeout", str(args.timeout)])
+
+    code = m1_cli.main(m1_argv)
+    if code != 0 or args.stop_after == "m1":
+        return code
+
+    # Stage 2: Evidence-grounded reasoning & test planning
+    m2_argv = [
+        "run",
+        "--candidates",
+        str(candidates_path),
+        "--project",
+        str(args.project),
+        "--output",
+        str(plans_path),
+        "--provider",
+        args.provider,
+    ]
+    if args.llm_model is not None:
+        m2_argv.extend(["--model", args.llm_model])
+    if args.exploratory:
+        m2_argv.append("--exploratory")
+
+    code = m2_cli.main(m2_argv)
+    if code != 0 or args.stop_after == "m2":
+        return code
+
+    # Stage 3: Bounded sandbox execution (defaults to offline --dry-run)
+    m3_argv = [
+        "run",
+        "--plans",
+        str(plans_path),
+        "--lab",
+        args.lab,
+        "--output",
+        str(trace_path),
+    ]
+    if args.allow_docker:
+        m3_argv.append("--allow-docker")
+    else:
+        m3_argv.append("--dry-run")
+
+    code = m3_cli.main(m3_argv)
+    if code != 0 or args.stop_after == "m3":
+        return code
+
+    # Stage 4: Offline deterministic verification & reporting
+    m4_argv = [
+        "run",
+        "--candidates",
+        str(candidates_path),
+        "--plans",
+        str(plans_path),
+        "--traces",
+        str(trace_path),
+        "--output",
+        str(report_json_path),
+        "--markdown",
+        str(report_md_path),
+    ]
+    return m4_cli.main(m4_argv)
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """Dispatch end-to-end pipeline runs, per-stage delegation, or M1 legacy commands."""
+    raw_args = list(sys.argv[1:] if argv is None else argv)
+    if raw_args:
+        head = raw_args[0]
+        if head in _STAGE_DISPATCH:
+            return _STAGE_DISPATCH[head](raw_args[1:])
+        if head in _M1_COMPAT_COMMANDS:
+            return m1_cli.main(raw_args)
+
+    parser = _build_parser()
+    args = parser.parse_args(raw_args)
+    if args.command == "run":
+        return _run_pipeline(args)
+    return 2
 
 
 if __name__ == "__main__":

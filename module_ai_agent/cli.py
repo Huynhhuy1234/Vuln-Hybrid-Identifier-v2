@@ -20,14 +20,15 @@ from module_ai_agent.llm.providers import (
 def main(argv: Sequence[str] | None = None) -> int:
     """Run planning without launching or contacting a target application."""
     parser = argparse.ArgumentParser(description="Module 2 evidence-grounded test planning")
-    parser.add_argument("command", choices=["run"])
-    parser.add_argument("--candidates", type=Path, required=True)
-    parser.add_argument("--project", type=Path, required=True)
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--provider", choices=["mock", "openai", "gemini"], default="mock")
-    parser.add_argument("--model", help="LLM model ID (required for openai; optional for gemini)")
-    parser.add_argument("--exploratory", action="store_true")
-    args = parser.parse_args(argv)
+    subparsers = parser.add_subparsers(dest="command", required=True)
+    run = subparsers.add_parser("run", help="Generate test plans from Module 1 candidates")
+    run.add_argument("--candidates", type=Path, required=True)
+    run.add_argument("--project", type=Path, required=True)
+    run.add_argument("--output", type=Path, required=True)
+    run.add_argument("--provider", choices=["mock", "openai", "gemini"], default="mock")
+    run.add_argument("--model", help="LLM model ID (required for openai; optional for gemini)")
+    run.add_argument("--exploratory", action="store_true")
+    args = parser.parse_args(list(argv) if argv is not None else None)
     try:
         provider: Provider
         if args.provider == "openai":
