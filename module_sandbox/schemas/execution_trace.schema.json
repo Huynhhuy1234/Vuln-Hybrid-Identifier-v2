@@ -1,0 +1,390 @@
+{
+  "$defs": {
+    "EvidenceItem": {
+      "additionalProperties": false,
+      "description": "Sanitized application log evidence linked to a record.",
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "application_log",
+          "title": "Kind",
+          "type": "string"
+        },
+        "excerpt": {
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "kind",
+        "excerpt",
+        "truncated"
+      ],
+      "title": "EvidenceItem",
+      "type": "object"
+    },
+    "ExecutionRecord": {
+      "additionalProperties": false,
+      "description": "One admitted test or one explicitly skipped plan.",
+      "properties": {
+        "plan_id": {
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "candidate_id": {
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "test_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Test Id"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "enum": [
+                "setup",
+                "baseline",
+                "probe"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Role"
+        },
+        "sequence_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sequence Index"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "skipped",
+            "failed",
+            "blocked"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason Code"
+        },
+        "request": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequestObservation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "response": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ResponseObservation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "source_evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Evidence Ids",
+          "type": "array"
+        },
+        "transport_error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Transport Error"
+        }
+      },
+      "required": [
+        "plan_id",
+        "candidate_id",
+        "test_id",
+        "role",
+        "sequence_index",
+        "status"
+      ],
+      "title": "ExecutionRecord",
+      "type": "object"
+    },
+    "RequestObservation": {
+      "additionalProperties": false,
+      "description": "Sanitized request metadata without input values or credentials.",
+      "properties": {
+        "method": {
+          "enum": [
+            "GET",
+            "POST"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "parameter": {
+          "title": "Parameter",
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "path",
+        "parameter"
+      ],
+      "title": "RequestObservation",
+      "type": "object"
+    },
+    "ResponseObservation": {
+      "additionalProperties": false,
+      "description": "Bounded HTTP response facts; no vulnerability verdict.",
+      "properties": {
+        "status_code": {
+          "maximum": 599,
+          "minimum": 100,
+          "title": "Status Code",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "number"
+        },
+        "body_bytes": {
+          "minimum": 0,
+          "title": "Body Bytes",
+          "type": "integer"
+        },
+        "body_sha256": {
+          "title": "Body Sha256",
+          "type": "string"
+        },
+        "excerpt": {
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status_code",
+        "elapsed_ms",
+        "body_bytes",
+        "body_sha256",
+        "excerpt",
+        "truncated"
+      ],
+      "title": "ResponseObservation",
+      "type": "object"
+    },
+    "SandboxMetadata": {
+      "additionalProperties": false,
+      "description": "Provenance of the trusted execution environment.",
+      "properties": {
+        "runtime": {
+          "enum": [
+            "none",
+            "docker"
+          ],
+          "title": "Runtime",
+          "type": "string"
+        },
+        "image_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Image Ref"
+        },
+        "image_digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Image Digest"
+        },
+        "lab_config_sha256": {
+          "title": "Lab Config Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "runtime",
+        "image_ref",
+        "image_digest",
+        "lab_config_sha256"
+      ],
+      "title": "SandboxMetadata",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Machine validated observations for future Module 4 consumption.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "source_plan_schema_version": {
+      "const": "1.0",
+      "title": "Source Plan Schema Version",
+      "type": "string"
+    },
+    "source_scan_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Source Scan Id"
+    },
+    "lab_id": {
+      "title": "Lab Id",
+      "type": "string"
+    },
+    "execution_mode": {
+      "enum": [
+        "dry_run",
+        "docker"
+      ],
+      "title": "Execution Mode",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "partial",
+        "failed",
+        "blocked"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+    },
+    "finished_at": {
+      "format": "date-time",
+      "title": "Finished At",
+      "type": "string"
+    },
+    "sandbox": {
+      "$ref": "#/$defs/SandboxMetadata"
+    },
+    "records": {
+      "items": {
+        "$ref": "#/$defs/ExecutionRecord"
+      },
+      "title": "Records",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceItem"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "errors": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Errors",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "source_plan_schema_version",
+    "source_scan_id",
+    "lab_id",
+    "execution_mode",
+    "status",
+    "started_at",
+    "finished_at",
+    "sandbox",
+    "records",
+    "evidence",
+    "errors"
+  ],
+  "title": "ExecutionEnvelope",
+  "type": "object"
+}

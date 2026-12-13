@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "labs": {
+    "php-mini-lab": {
+      "build_context": "labs/php-mini-lab",
+      "image_ref": "vuln-hybrid/php-mini-lab:local",
+      "container_port": 8080,
+      "health_path": "/health.php",
+      "allowed_routes": ["/index.php"],
+      "allowed_methods": ["GET", "POST"]
+    }
+  }
+}

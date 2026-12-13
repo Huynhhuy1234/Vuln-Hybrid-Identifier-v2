@@ -1,0 +1,100 @@
+"""Capture bounded application log tails without secret values."""
+
+from __future__ import annotations
+
+import hashlib
+import re
+from collections.abc import Sequence
+from urllib.parse import quote, quote_plus
+
+from module_sandbox.config.settings import Settings
+from module_sandbox.input.plan_adapter import ExecutionTask
+from module_sandbox.sandbox.runtime import SandboxRuntime
+from module_sandbox.schemas.contracts import EvidenceItem
+
+JSON_SECRET_PATTERN = re.compile(
+    r"(?i)(([\"'])(?:(?:proxy-)?authorization|set-cookie|cookie|api[_-]?key|"
+    r"access[_-]?token|refresh[_-]?token|client[_-]?secret|secret|token|"
+    r"password|passwd|pwd|session(?:[_-]?id)?|phpsessid)\2\s*:\s*([\"']))"
+    r"(?:(?!\3).)*(\3)"
+)
+HEADER_SECRET_PATTERN = re.compile(
+    r"(?i)(\b(?:(?:proxy-)?authorization|set-cookie|cookie)\s*:\s*)[^\r\n]+"
+)
+SECRET_PATTERN = re.compile(
+    r"(?i)(\b(?:(?:proxy-)?authorization|cookie|api[_-]?key|access[_-]?token|"
+    r"refresh[_-]?token|client[_-]?secret|secret|token|password|passwd|pwd|"
+    r"session(?:[_-]?id)?|phpsessid)\s*[:=]\s*)(?!\[REDACTED\])[^\s&\"',;}\]]+"
+)
+QUERY_PATTERN = re.compile(r"(?<!<)\?[^\s\"'<>]+")
+CONTROL_PATTERN = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
+
+
+def redact_observation(
+    text: str,
+    values: Sequence[str] = (),
+    *,
+    strip_control: bool = False,
+) -> str:
+    """Redact query strings, raw/encoded inputs, auth headers, cookies, and secrets.
+
+    Args:
+        text: Decoded HTTP response or application log text.
+        values: Raw payload values sent during the current run.
+        strip_control: Replace non-whitespace control bytes with ``?``.
+
+    """
+    sanitized = QUERY_PATTERN.sub("?[REDACTED]", text)
+    unique_values = sorted({item for item in values if item}, key=len, reverse=True)
+    for item in unique_values:
+        for encoded in (quote(item, safe=""), quote_plus(item)):
+            if encoded and encoded != item:
+                sanitized = re.sub(
+                    re.escape(encoded),
+                    "[REDACTED]",
+                    sanitized,
+                    flags=re.IGNORECASE,
+                )
+        sanitized = sanitized.replace(item, "[REDACTED]")
+    sanitized = JSON_SECRET_PATTERN.sub(r"\1[REDACTED]\4", sanitized)
+    sanitized = HEADER_SECRET_PATTERN.sub(r"\1[REDACTED]", sanitized)
+    sanitized = SECRET_PATTERN.sub(r"\1[REDACTED]", sanitized)
+    if strip_control:
+        sanitized = CONTROL_PATTERN.sub("?", sanitized)
+    return sanitized
+
+
+def collect_log(
+    runtime: SandboxRuntime,
+    task: ExecutionTask,
+    settings: Settings,
+    redact_values: Sequence[str] = (),
+) -> EvidenceItem | None:
+    """Collect a short, sanitized log artifact for one completed request.
+
+    Args:
+        runtime: Owned sandbox.
+        task: Request whose logs are captured.
+        settings: Log size limit.
+        redact_values: Previously sent input values in the current run.
+
+    """
+    # Ask for one extra byte to preserve an honest truncation flag.
+    raw = runtime.logs(settings.max_log_bytes + 1)
+    if not raw:
+        return None
+    truncated = len(raw) > settings.max_log_bytes
+    decoded = raw[-settings.max_log_bytes :].decode("utf-8", errors="replace")
+    decoded = redact_observation(
+        decoded,
+        (*redact_values, task.value),
+        strip_control=True,
+    )
+    identity = f"{task.plan_id}\0{task.test_id}\0{task.sequence_index}".encode()
+    evidence_id = "LOG-" + hashlib.sha256(identity).hexdigest()[:16].upper()
+    return EvidenceItem(
+        evidence_id=evidence_id,
+        kind="application_log",
+        excerpt=decoded,
+        truncated=truncated,
+    )
