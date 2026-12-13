@@ -9,5 +9,5 @@ ruff>=0.8,<1
 pydantic>=2.10,<3
 openai>=1.100,<3
 google-genai>=1.0,<2
-httpx>=0.28,<1
+httpx>=0.28,<0.29
 docker>=7.1,<8

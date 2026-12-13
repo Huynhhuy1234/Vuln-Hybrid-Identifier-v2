@@ -1,0 +1,408 @@
+{
+  "$defs": {
+    "ObservationSummary": {
+      "additionalProperties": false,
+      "description": "Small comparison facts, never a reconstructed response body.",
+      "properties": {
+        "baseline_status": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline Status"
+        },
+        "probe_status": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Probe Status"
+        },
+        "status_changed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status Changed"
+        },
+        "body_hash_changed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Body Hash Changed"
+        },
+        "elapsed_ms_delta": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Elapsed Ms Delta"
+        },
+        "truncated": {
+          "default": false,
+          "title": "Truncated",
+          "type": "boolean"
+        }
+      },
+      "title": "ObservationSummary",
+      "type": "object"
+    },
+    "SourceProvenance": {
+      "additionalProperties": false,
+      "description": "Input hashes and execution provenance without raw source content.",
+      "properties": {
+        "input_file_sha256": {
+          "additionalProperties": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxProperties": 3,
+          "minProperties": 3,
+          "title": "Input File Sha256",
+          "type": "object"
+        },
+        "source_schema_versions": {
+          "additionalProperties": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxProperties": 3,
+          "minProperties": 3,
+          "title": "Source Schema Versions",
+          "type": "object"
+        },
+        "source_scan_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Source Scan Id",
+          "type": "string"
+        },
+        "source_execution_run_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Source Execution Run Id",
+          "type": "string"
+        },
+        "lab_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Lab Id",
+          "type": "string"
+        },
+        "image_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Image Id"
+        },
+        "execution_mode": {
+          "enum": [
+            "dry_run",
+            "docker"
+          ],
+          "title": "Execution Mode",
+          "type": "string"
+        },
+        "provenance_class": {
+          "enum": [
+            "synthetic",
+            "offline_mock",
+            "real_lab",
+            "unknown"
+          ],
+          "title": "Provenance Class",
+          "type": "string"
+        }
+      },
+      "required": [
+        "input_file_sha256",
+        "source_schema_versions",
+        "source_scan_id",
+        "source_execution_run_id",
+        "lab_id",
+        "execution_mode",
+        "provenance_class"
+      ],
+      "title": "SourceProvenance",
+      "type": "object"
+    },
+    "VerdictCounts": {
+      "additionalProperties": false,
+      "description": "Counts reconciled against findings by report validation.",
+      "properties": {
+        "verified": {
+          "minimum": 0,
+          "title": "Verified",
+          "type": "integer"
+        },
+        "not_reproduced": {
+          "minimum": 0,
+          "title": "Not Reproduced",
+          "type": "integer"
+        },
+        "inconclusive": {
+          "minimum": 0,
+          "title": "Inconclusive",
+          "type": "integer"
+        },
+        "not_tested": {
+          "minimum": 0,
+          "title": "Not Tested",
+          "type": "integer"
+        },
+        "error": {
+          "minimum": 0,
+          "title": "Error",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "verified",
+        "not_reproduced",
+        "inconclusive",
+        "not_tested",
+        "error"
+      ],
+      "title": "VerdictCounts",
+      "type": "object"
+    },
+    "VerifiedFinding": {
+      "additionalProperties": false,
+      "description": "One candidate's deterministic evidence-limited conclusion.",
+      "properties": {
+        "candidate_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "plan_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plan Id"
+        },
+        "cwe_id": {
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cwe Id"
+        },
+        "verdict": {
+          "enum": [
+            "verified",
+            "not_reproduced",
+            "inconclusive",
+            "not_tested",
+            "error"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        },
+        "evidence_strength": {
+          "enum": [
+            "none",
+            "weak",
+            "strong"
+          ],
+          "title": "Evidence Strength",
+          "type": "string"
+        },
+        "reason_codes": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "rationale": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Rationale",
+          "type": "array"
+        },
+        "supporting_evidence_ids": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Supporting Evidence Ids",
+          "type": "array"
+        },
+        "contradicting_evidence_ids": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Contradicting Evidence Ids",
+          "type": "array"
+        },
+        "missing_requirements": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Missing Requirements",
+          "type": "array"
+        },
+        "test_ids": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Test Ids",
+          "type": "array"
+        },
+        "source_location": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Location"
+        },
+        "observation_summary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ObservationSummary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "candidate_id",
+        "verdict",
+        "evidence_strength"
+      ],
+      "title": "VerifiedFinding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Versioned Module 4 output envelope.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "verification_run_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Verification Run Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/SourceProvenance"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/VerifiedFinding"
+      },
+      "maxItems": 1000,
+      "title": "Findings",
+      "type": "array"
+    },
+    "summary": {
+      "$ref": "#/$defs/VerdictCounts"
+    },
+    "limitations": {
+      "items": {
+        "maxLength": 256,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 32,
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "verification_run_id",
+    "created_at",
+    "source",
+    "findings",
+    "summary"
+  ],
+  "title": "VerificationReport",
+  "type": "object"
+}

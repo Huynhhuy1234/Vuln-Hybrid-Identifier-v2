@@ -1,0 +1,1 @@
+"""Cross-module identity validation."""
