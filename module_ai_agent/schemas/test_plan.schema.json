@@ -1,0 +1,387 @@
+{
+  "$defs": {
+    "EvidenceRef": {
+      "description": "Stable local reference to a Module 1 or source excerpt record.",
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "file_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File Path"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line"
+        },
+        "expression": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expression"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "kind"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    },
+    "HypothesisClaim": {
+      "additionalProperties": false,
+      "description": "CWE hypothesis with explicit static or AI origin.",
+      "properties": {
+        "cwe": {
+          "pattern": "^CWE-[0-9]+$",
+          "title": "Cwe",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "static",
+            "ai"
+          ],
+          "title": "Origin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cwe",
+        "origin"
+      ],
+      "title": "HypothesisClaim",
+      "type": "object"
+    },
+    "ReasoningResult": {
+      "additionalProperties": false,
+      "description": "Grounded facts and hypotheses, with uncertainty kept explicit.",
+      "properties": {
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "observed_facts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Observed Facts",
+          "type": "array"
+        },
+        "supporting_evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Supporting Evidence Ids",
+          "type": "array"
+        },
+        "hypotheses": {
+          "items": {
+            "$ref": "#/$defs/HypothesisClaim"
+          },
+          "title": "Hypotheses",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "uncertainties": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Uncertainties",
+          "type": "array"
+        },
+        "missing_context": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Context",
+          "type": "array"
+        },
+        "disposition": {
+          "enum": [
+            "plausible",
+            "uncertain",
+            "unsupported"
+          ],
+          "title": "Disposition",
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary",
+        "observed_facts",
+        "supporting_evidence_ids",
+        "hypotheses",
+        "assumptions",
+        "uncertainties",
+        "missing_context",
+        "disposition"
+      ],
+      "title": "ReasoningResult",
+      "type": "object"
+    },
+    "Target": {
+      "additionalProperties": false,
+      "description": "HTTP target known from Module 1 evidence, if any.",
+      "properties": {
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Method"
+        },
+        "route": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Route"
+        },
+        "parameter": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parameter"
+        }
+      },
+      "title": "Target",
+      "type": "object"
+    },
+    "TestCase": {
+      "description": "Non-executed test case for an authorized sandbox.",
+      "properties": {
+        "test_id": {
+          "title": "Test Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "baseline",
+            "security_probe"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "input": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Input",
+          "type": "object"
+        },
+        "expected_observation": {
+          "title": "Expected Observation",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "test_id",
+        "kind",
+        "input",
+        "expected_observation",
+        "evidence_ids"
+      ],
+      "title": "TestCase",
+      "type": "object"
+    },
+    "TestPlan": {
+      "description": "Validated plan for exactly one candidate.",
+      "properties": {
+        "plan_id": {
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "candidate_id": {
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "language": {
+          "enum": [
+            "java",
+            "php"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "hypothesized_cwes": {
+          "items": {
+            "$ref": "#/$defs/HypothesisClaim"
+          },
+          "title": "Hypothesized Cwes",
+          "type": "array"
+        },
+        "readiness": {
+          "enum": [
+            "ready",
+            "needs_context",
+            "unsupported"
+          ],
+          "title": "Readiness",
+          "type": "string"
+        },
+        "reasoning": {
+          "$ref": "#/$defs/ReasoningResult"
+        },
+        "target": {
+          "$ref": "#/$defs/Target"
+        },
+        "prerequisites": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Prerequisites",
+          "type": "array"
+        },
+        "test_cases": {
+          "items": {
+            "$ref": "#/$defs/TestCase"
+          },
+          "title": "Test Cases",
+          "type": "array"
+        },
+        "execution_status": {
+          "const": "not_executed",
+          "default": "not_executed",
+          "title": "Execution Status",
+          "type": "string"
+        },
+        "evidence_catalog": {
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "title": "Evidence Catalog",
+          "type": "array"
+        },
+        "diagnostics": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Diagnostics",
+          "type": "array"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "prompt_version": {
+          "title": "Prompt Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "plan_id",
+        "candidate_id",
+        "language",
+        "hypothesized_cwes",
+        "readiness",
+        "reasoning",
+        "target",
+        "prerequisites",
+        "test_cases",
+        "evidence_catalog",
+        "diagnostics",
+        "provider",
+        "model_id",
+        "prompt_version"
+      ],
+      "title": "TestPlan",
+      "type": "object"
+    }
+  },
+  "description": "Top-level versioned test_plans.json contract.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_scan": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Source Scan",
+      "type": "object"
+    },
+    "plans": {
+      "items": {
+        "$ref": "#/$defs/TestPlan"
+      },
+      "title": "Plans",
+      "type": "array"
+    },
+    "diagnostics": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "source_scan"
+  ],
+  "title": "PlanEnvelope",
+  "type": "object"
+}
