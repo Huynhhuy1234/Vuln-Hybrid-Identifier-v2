@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import time
 from pathlib import Path
 from typing import Any
 
 from module_static.core.contracts import Diagnostic
 from module_static.core.exporter import make_envelope
+from module_static.languages.plugin import SourcePlugin
 from module_static.ml.predictor import load_model, predict_project, unavailable_diagnostic
 from module_static.registry import LanguageRegistry
 from module_static.scanner import discover
@@ -25,7 +27,7 @@ def scan_project(
     timeout_seconds: float = 30.0,
 ) -> dict[str, Any]:
     """Produce one Candidate V2 envelope for registered source languages."""
-    
+    deadline = time.monotonic() + timeout_seconds
     registry = LanguageRegistry.discover()
     inventory = discover(
         project,
@@ -64,9 +66,25 @@ def scan_project(
         if not files:
             ml_status[language] = "not_applicable"
             continue
+        if time.monotonic() > deadline:
+            diagnostics.append(
+                Diagnostic(
+                    "analysis",
+                    "Project scan timeout",
+                    "warning",
+                    language,
+                    impact="Analysis omitted",
+                )
+            )
+            ml_status[language] = "timeout"
+            continue
         try:
-            view = plugin.build_index(inventory.root, files)
-            static = plugin.analyze(view)
+            if isinstance(plugin, SourcePlugin):
+                view = plugin.build_index(inventory.root, files, deadline=deadline)
+                static = plugin.analyze(view, deadline=deadline)
+            else:
+                view = plugin.build_index(inventory.root, files)
+                static = plugin.analyze(view)
             view_diagnostics = getattr(view, "diagnostics", [])
             malformed = {item.file_path for item in view_diagnostics if item.stage == "parse"}
             for finding in static.findings:
@@ -115,6 +133,18 @@ def scan_project(
         diagnostics.extend(static.diagnostics)
         if sast_only or not getattr(plugin, "ml_enabled", False):
             ml_status[language] = "disabled"
+            continue
+        if time.monotonic() > deadline:
+            diagnostics.append(
+                Diagnostic(
+                    "ml",
+                    "Project scan timeout",
+                    "warning",
+                    language,
+                    impact="SAST-only scan",
+                )
+            )
+            ml_status[language] = "timeout"
             continue
         try:
             bundle = load_model(

@@ -131,7 +131,11 @@ def execute_task(
             source_evidence_ids=source_ids,
         )
     decoded = response.body.decode("utf-8", errors="replace")
-    excerpt = redact_observation(decoded, (*redact_values, task.value))
+    excerpt = redact_observation(decoded, (*redact_values, task.value), redact_values=False)
+    excerpt_bytes = excerpt.encode("utf-8")
+    excerpt_clipped = len(excerpt_bytes) > settings.max_response_bytes
+    if excerpt_clipped:
+        excerpt = excerpt_bytes[: settings.max_response_bytes].decode("utf-8", errors="ignore")
     return ExecutionRecord(
         plan_id=task.plan_id,
         candidate_id=task.candidate_id,
@@ -145,8 +149,8 @@ def execute_task(
             elapsed_ms=response.elapsed_ms,
             body_bytes=len(response.body),
             body_sha256=hashlib.sha256(response.body).hexdigest(),
-            excerpt=excerpt[: settings.max_response_bytes],
-            truncated=response.truncated,
+            excerpt=excerpt,
+            truncated=response.truncated or excerpt_clipped,
         ),
         source_evidence_ids=source_ids,
     )

@@ -35,27 +35,35 @@ def redact_observation(
     values: Sequence[str] = (),
     *,
     strip_control: bool = False,
+    redact_values: bool = True,
 ) -> str:
-    """Redact query strings, raw/encoded inputs, auth headers, cookies, and secrets.
+    """Redact query strings, auth headers, cookies, secrets, and optional payload values.
 
     Args:
         text: Decoded HTTP response or application log text.
         values: Raw payload values sent during the current run.
         strip_control: Replace non-whitespace control bytes with ``?``.
+        redact_values: When True (e.g., application logs), redact raw/encoded payload values.
+            Set False for HTTP response excerpts so non-secret baseline/probe inputs do not
+            corrupt weak-signal observations.
 
     """
     sanitized = QUERY_PATTERN.sub("?[REDACTED]", text)
-    unique_values = sorted({item for item in values if item}, key=len, reverse=True)
-    for item in unique_values:
-        for encoded in (quote(item, safe=""), quote_plus(item)):
-            if encoded and encoded != item:
-                sanitized = re.sub(
-                    re.escape(encoded),
-                    "[REDACTED]",
-                    sanitized,
-                    flags=re.IGNORECASE,
-                )
-        sanitized = sanitized.replace(item, "[REDACTED]")
+    if redact_values:
+        unique_values = sorted({item for item in values if item}, key=len, reverse=True)
+        for item in unique_values:
+            strict_pct = "".join(
+                ch if ch.isalnum() else f"%{ch.encode('utf-8').hex().upper()}" for ch in item
+            )
+            for encoded in dict.fromkeys((quote(item, safe=""), quote_plus(item), strict_pct)):
+                if encoded and encoded != item:
+                    sanitized = re.sub(
+                        re.escape(encoded),
+                        "[REDACTED]",
+                        sanitized,
+                        flags=re.IGNORECASE,
+                    )
+            sanitized = sanitized.replace(item, "[REDACTED]")
     sanitized = JSON_SECRET_PATTERN.sub(r"\1[REDACTED]\4", sanitized)
     sanitized = HEADER_SECRET_PATTERN.sub(r"\1[REDACTED]", sanitized)
     sanitized = SECRET_PATTERN.sub(r"\1[REDACTED]", sanitized)

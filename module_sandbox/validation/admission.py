@@ -9,10 +9,31 @@ from module_sandbox.config.settings import Settings
 from module_sandbox.sandbox.lab_registry import LabConfig
 from module_sandbox.validation.target_policy import validate_target
 
+SQL_COMMENT = re.compile(r"/\*[\s\S]*?\*/")
 UNSAFE_INPUT = re.compile(
-    r"(?i)(https?://|\b(?:curl|wget|powershell)\b|\brm\s+-rf\b|"
-    r"\b(?:drop|truncate)\s+table\b)"
+    r"(?i)("
+    r"\brm\s+-[a-z0-9-]*[rf]"
+    r"|\bdel\s+/[a-z]*[sqf]"
+    r"|\bcmd(?:\.exe)?\s+/c\b"
+    r"|\bdelete\s+from\b"
+    r"|\bdrop\s+(?:table|database|schema|index|view)\b"
+    r"|\btruncate\s+table\b"
+    r"|\balter\s+table\b"
+    r"|\binto\s+(?:outfile|dumpfile)\b"
+    r"|\bxp_cmdshell\b"
+    r"|/dev/tcp/"
+    r"|[a-z][a-z0-9+.-]*://"
+    r"|\b(?:curl|wget|powershell|pwsh|iwr|invoke-webrequest|invoke-restmethod|"
+    r"certutil|bitsadmin|nc|ncat|nslookup|dig)\b"
+    r")"
 )
+
+
+def _is_unsafe_input(value: str) -> bool:
+    """Detect destructive or exfiltration payloads even when obfuscated with SQL comments."""
+    spaced = SQL_COMMENT.sub(" ", value)
+    compact = SQL_COMMENT.sub("", value)
+    return bool(UNSAFE_INPUT.search(spaced) or UNSAFE_INPUT.search(compact))
 
 
 def admit_plan(plan: TestPlan, lab: LabConfig, settings: Settings) -> str | None:
@@ -47,6 +68,6 @@ def admit_plan(plan: TestPlan, lab: LabConfig, settings: Settings) -> str | None
         if set(case.input) != {plan.target.parameter} or not set(case.evidence_ids) <= known:
             return "invalid_test_fields"
         value = case.input[plan.target.parameter]
-        if UNSAFE_INPUT.search(value) or len(value.encode("utf-8")) > settings.max_request_bytes:
+        if _is_unsafe_input(value) or len(value.encode("utf-8")) > settings.max_request_bytes:
             return "unsafe_or_oversized_input"
     return None

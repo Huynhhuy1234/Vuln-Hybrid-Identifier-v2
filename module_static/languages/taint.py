@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -60,7 +61,9 @@ def _is_short_echo(node: Node, source: bytes) -> bool:
 class TaintAnalyzer:
     """Interpret supported AST constructs with bounded function calls."""
 
-    def __init__(self, view: ProjectIndex, *, semantics: Any = None) -> None:
+    def __init__(
+        self, view: ProjectIndex, *, semantics: Any = None, deadline: float | None = None
+    ) -> None:
         """Bind the language project index and result collector."""
         from module_static.registry import LanguageRegistry
 
@@ -68,21 +71,46 @@ class TaintAnalyzer:
         self.semantics = semantics or LanguageRegistry.discover().get(
             view.language
         ).create_taint_semantics(view)
+        self.deadline = deadline
         self.result = AnalysisResult()
         self._diagnostic_keys: set[tuple[str, int, str]] = set()
+        self._timed_out = False
+
+    def _check_deadline(self) -> bool:
+        """Stop gracefully once the scan timeout deadline has elapsed."""
+        if self.deadline is not None and time.monotonic() > self.deadline:
+            if not self._timed_out:
+                self._timed_out = True
+                self.result.diagnostics.append(
+                    Diagnostic(
+                        "analysis",
+                        "Project scan timeout",
+                        "warning",
+                        self.view.language,
+                        impact="Analysis omitted",
+                    )
+                )
+            return True
+        return False
 
     def analyze(self) -> AnalysisResult:
         """Analyze all indexed functions and PHP top-level statements."""
         visited: set[tuple[str, str]] = set()
         for definitions in self.view.functions.values():
             for function in definitions:
+                if self._check_deadline():
+                    return self.result
                 key = (function.file.relative_path, function.symbol)
                 if key not in visited:
                     visited.add(key)
                     self._function(function, [], (), False)
         for source_file in self.view.files:
+            if self._check_deadline():
+                return self.result
             environment: dict[str, Value] = {}
             for node in self.semantics.top_level_nodes(source_file):
+                if self._check_deadline():
+                    return self.result
                 self._statement(node, environment, source_file, "<top-level>", (), False)
         return self.result
 
@@ -406,7 +434,12 @@ class TaintAnalyzer:
             return source_value
         evaluate_call = getattr(self.semantics, "evaluate_call", None)
         if callable(evaluate_call):
-            modeled = evaluate_call(name, receiver, arguments, node.type)
+            arg_texts = (
+                [node_text(child, source) for child in arguments_node.named_children]
+                if arguments_node
+                else []
+            )
+            modeled = evaluate_call(name, receiver, arguments, node.type, arg_texts)
             if modeled is not None:
                 return modeled
         sanitizer = self.semantics.sanitizer(name)

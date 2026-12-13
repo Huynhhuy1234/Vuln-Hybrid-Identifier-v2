@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -106,7 +107,12 @@ def add_function(view: ProjectIndex, function: FunctionDef, local_symbol: str) -
 
 
 def build_index(
-    root: Path, files: list[Path], language: str, *, plugin: Any = None
+    root: Path,
+    files: list[Path],
+    language: str,
+    *,
+    plugin: Any = None,
+    deadline: float | None = None,
 ) -> ProjectIndex:
     """Parse every selected file and build a project-wide symbol table."""
     from module_static.registry import LanguageRegistry
@@ -115,6 +121,17 @@ def build_index(
     view = ProjectIndex(language=language)
     parser = plugin.create_parser()
     for path in sorted(files):
+        if deadline is not None and time.monotonic() > deadline:
+            view.diagnostics.append(
+                Diagnostic(
+                    "index",
+                    "Project scan timeout",
+                    "warning",
+                    language,
+                    impact="Files omitted",
+                )
+            )
+            break
         relative = path.relative_to(root).as_posix()
         try:
             source = path.read_bytes()

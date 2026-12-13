@@ -14,6 +14,17 @@ from module_static.registry import LanguageRegistry
 DEFAULT_IGNORED = {".git", ".venv", "node_modules", "vendor", "target", "build"}
 
 
+def _is_junction(path: Path) -> bool:
+    """Report whether a path is a Windows NTFS junction."""
+    check = getattr(path, "is_junction", None)
+    return bool(check()) if callable(check) else False
+
+
+def _is_link_or_junction(path: Path) -> bool:
+    """Report whether a path is a symlink or Windows NTFS junction."""
+    return path.is_symlink() or _is_junction(path)
+
+
 @dataclass
 class ScanInventory:
     """Discovered files and coverage details for one bounded scan."""
@@ -69,6 +80,8 @@ def discover(
             reason = (
                 "symlink"
                 if path.is_symlink()
+                else "junction"
+                if _is_junction(path)
                 else "ignored"
                 if directory in DEFAULT_IGNORED
                 or any(fnmatch.fnmatch(relative, p) for p in ignored)
@@ -100,8 +113,10 @@ def discover(
                     )
                 )
                 return inventory
-            if path.is_symlink():
-                inventory.excluded.append({"path": relative, "reason": "symlink"})
+            if _is_link_or_junction(path):
+                inventory.excluded.append(
+                    {"path": relative, "reason": "symlink" if path.is_symlink() else "junction"}
+                )
                 continue
             if any(fnmatch.fnmatch(relative, pattern) for pattern in ignored):
                 inventory.excluded.append({"path": relative, "reason": "ignored"})

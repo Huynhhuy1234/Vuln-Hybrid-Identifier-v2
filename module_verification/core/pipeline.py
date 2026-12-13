@@ -9,7 +9,7 @@ from pathlib import Path
 
 from module_ai_agent.schemas.contracts import Candidate, TestPlan
 from module_sandbox.schemas.contracts import ExecutionEnvelope
-from module_verification.core.decision_engine import CweStatus, decide
+from module_verification.core.decision_engine import CweStatus, Decision, decide
 from module_verification.evidence.comparator import compare
 from module_verification.evidence.normalizer import normalize, sanitize_text
 from module_verification.evidence.provenance import classify_provenance
@@ -44,6 +44,20 @@ def _resolve_cwe(candidate: Candidate, plan: TestPlan | None) -> tuple[str | Non
     return cwe_id, ("supported" if cwe_id in RULES else "unsupported")
 
 
+_VERDICT_PRIORITY = {
+    "error": 5,
+    "verified": 4,
+    "inconclusive": 3,
+    "not_reproduced": 2,
+    "not_tested": 1,
+}
+_STRENGTH_PRIORITY = {"strong": 3, "weak": 2, "none": 1}
+
+
+def _dedupe(items: list[str]) -> list[str]:
+    return list(dict.fromkeys(items))
+
+
 def _finding(join: CorrelatedFinding, trace: ExecutionEnvelope) -> VerifiedFinding:
     plan = join.plan
     candidate = join.candidate
@@ -51,21 +65,11 @@ def _finding(join: CorrelatedFinding, trace: ExecutionEnvelope) -> VerifiedFindi
     catalog = {item.evidence_id: item for item in join.evidence}
     observations = [normalize(record, catalog) for record in join.records]
     baseline = next((item for item in observations if item.role == "baseline"), None)
-    probe = next((item for item in observations if item.role == "probe"), None)
-    probe_record = next((item for item in join.records if item.role == "probe"), None)
-    comparison = compare(baseline, probe) if baseline or probe else None
-    assessment = None
-    if (
-        cwe_id is not None
-        and cwe_id in RULES
-        and plan is not None
-        and baseline is not None
-        and probe is not None
-        and comparison is not None
-        and comparison.comparable
-    ):
-        context = RuleContext(trace.run_id, candidate.id, plan.plan_id, baseline, probe, comparison)
-        assessment = RULES[cwe_id](context)
+    probe_pairs = [
+        (rec, obs)
+        for rec, obs in zip(join.records, observations, strict=True)
+        if obs.role == "probe"
+    ]
     envelope_failed = trace.status != "completed" or bool(trace.errors)
     record_defect = any(
         item.reason_code == "evidence_incomplete"
@@ -76,31 +80,102 @@ def _finding(join: CorrelatedFinding, trace: ExecutionEnvelope) -> VerifiedFindi
     unrecorded_failure = (
         plan is not None
         and plan.readiness == "ready"
-        and probe_record is None
+        and not probe_pairs
         and not any(item.test_id is None for item in join.records)
         and envelope_failed
     )
-    decision = decide(
-        has_plan=plan is not None,
-        readiness=plan.readiness if plan else None,
-        baseline_status=baseline.status if baseline else None,
-        probe_status=probe.status if probe else None,
-        comparison=comparison,
-        assessment=assessment,
-        provenance=classify_provenance(trace),
-        runtime_record_error=record_defect or unrecorded_failure,
-        probe_transport_error=bool(probe_record and probe_record.transport_error is not None),
-        cwe_status=cwe_status,
-    )
+    provenance = classify_provenance(trace)
+
+    if not probe_pairs:
+        comparison = compare(baseline, None) if baseline else None
+        decision = decide(
+            has_plan=plan is not None,
+            readiness=plan.readiness if plan else None,
+            baseline_status=baseline.status if baseline else None,
+            probe_status=None,
+            comparison=comparison,
+            assessment=None,
+            provenance=provenance,
+            runtime_record_error=record_defect or unrecorded_failure,
+            probe_transport_error=False,
+            cwe_status=cwe_status,
+        )
+        selected_probe = None
+        selected_comparison = comparison
+        missing = (
+            list(comparison.reasons)
+            if decision.verdict == "inconclusive"
+            and comparison is not None
+            and not comparison.comparable
+            else []
+        )
+    else:
+        evaluations = []
+        for probe_record, probe_obs in probe_pairs:
+            comp = compare(baseline, probe_obs)
+            assess = None
+            if (
+                cwe_id is not None
+                and cwe_id in RULES
+                and plan is not None
+                and baseline is not None
+                and comp.comparable
+            ):
+                context = RuleContext(
+                    trace.run_id, candidate.id, plan.plan_id, baseline, probe_obs, comp
+                )
+                assess = RULES[cwe_id](context)
+            dec = decide(
+                has_plan=plan is not None,
+                readiness=plan.readiness if plan else None,
+                baseline_status=baseline.status if baseline else None,
+                probe_status=probe_obs.status,
+                comparison=comp,
+                assessment=assess,
+                provenance=provenance,
+                runtime_record_error=record_defect or unrecorded_failure,
+                probe_transport_error=probe_record.transport_error is not None,
+                cwe_status=cwe_status,
+            )
+            evaluations.append((probe_obs, comp, assess, dec))
+
+        top_verdict_rank = max(_VERDICT_PRIORITY[item[3].verdict] for item in evaluations)
+        winners = [
+            item for item in evaluations if _VERDICT_PRIORITY[item[3].verdict] == top_verdict_rank
+        ]
+        top_strength_rank = max(_STRENGTH_PRIORITY[item[3].strength] for item in winners)
+        strongest_winners = [
+            item for item in winners if _STRENGTH_PRIORITY[item[3].strength] == top_strength_rank
+        ]
+        selected_probe, selected_comparison, _, primary_decision = strongest_winners[0]
+        merged_reasons = tuple(_dedupe([reason for _, _, _, d in winners for reason in d.reasons]))
+        decision = Decision(primary_decision.verdict, primary_decision.strength, merged_reasons)
+
+        if decision.verdict == "verified":
+            missing = []
+        else:
+            raw_missing: list[str] = []
+            for _, comp, assess, dec in winners:
+                if assess is not None:
+                    raw_missing.extend(assess.missing_requirements)
+                elif dec.verdict == "inconclusive" and comp is not None and not comp.comparable:
+                    raw_missing.extend(comp.reasons)
+            missing = _dedupe(raw_missing)
+
     summary = None
-    if baseline or probe:
+    if baseline or selected_probe:
+        any_truncated = bool(
+            (baseline and baseline.truncated) or any(obs.truncated for _, obs in probe_pairs)
+        )
         summary = ObservationSummary(
             baseline_status=baseline.status_code if baseline else None,
-            probe_status=probe.status_code if probe else None,
-            status_changed=comparison.status_changed if comparison else None,
-            body_hash_changed=comparison.body_hash_changed if comparison else None,
-            elapsed_ms_delta=comparison.elapsed_ms_delta if comparison else None,
-            truncated=bool((baseline and baseline.truncated) or (probe and probe.truncated)),
+            probe_status=selected_probe.status_code if selected_probe else None,
+            status_changed=selected_comparison.status_changed if selected_comparison else None,
+            body_hash_changed=selected_comparison.body_hash_changed
+            if selected_comparison
+            else None,
+            elapsed_ms_delta=selected_comparison.elapsed_ms_delta if selected_comparison else None,
+            truncated=any_truncated,
         )
     supporting = sorted({identifier for item in observations for identifier in item.evidence_ids})
     source = candidate.anchor
@@ -111,16 +186,6 @@ def _finding(join: CorrelatedFinding, trace: ExecutionEnvelope) -> VerifiedFindi
         "not_tested": "No admissible completed probe was available.",
         "error": "A runtime evidence defect prevented a meaningful determination.",
     }
-    if decision.verdict == "verified":
-        missing: list[str] = []
-    elif assessment is not None:
-        missing = list(assessment.missing_requirements)
-    elif (
-        decision.verdict == "inconclusive" and comparison is not None and not comparison.comparable
-    ):
-        missing = list(comparison.reasons)
-    else:
-        missing = []
     return VerifiedFinding(
         candidate_id=candidate.id,
         plan_id=plan.plan_id if plan else None,

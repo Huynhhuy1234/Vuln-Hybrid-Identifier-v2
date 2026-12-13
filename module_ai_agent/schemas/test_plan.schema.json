@@ -253,10 +253,7 @@
           "type": "string"
         },
         "language": {
-          "enum": [
-            "java",
-            "php"
-          ],
+          "pattern": "^[a-z][a-z0-9_]*$",
           "title": "Language",
           "type": "string"
         },

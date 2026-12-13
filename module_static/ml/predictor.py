@@ -29,7 +29,6 @@ def load_model(
     models_root: Path, language: str, version: str, *, allow_synthetic: bool = False
 ) -> ModelBundle:
     """Load artifacts only from a configured local models directory."""
-    
     if not re.fullmatch(r"[a-z][a-z0-9_]*", language) or not version.isidentifier():
         raise ValueError("Invalid language or model version")
     root = models_root.resolve(strict=True)

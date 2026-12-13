@@ -22,7 +22,7 @@ def _relative_path(value: str) -> str:
     """Reject absolute and escaping paths in exported findings."""
     normalized = value.replace("\\", "/")
     path = PurePosixPath(normalized)
-    if path.is_absolute() or ":" in normalized.split("/")[0] or ".." in path.parts:
+    if path.is_absolute() or ":" in normalized or ".." in path.parts:
         raise ValueError(f"Unsafe project-relative path: {value}")
     return normalized
 

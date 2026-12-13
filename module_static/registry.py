@@ -29,7 +29,6 @@ class LanguageRegistry:
 
     def register(self, plugin: LanguagePlugin, *, origin: str = "plugin") -> None:
         """Register one plugin atomically after validating its public contract."""
-        
         language_id = getattr(plugin, "language_id", None)
         version = getattr(plugin, "version", None)
         declared = getattr(plugin, "extensions", None)

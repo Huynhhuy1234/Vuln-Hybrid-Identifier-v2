@@ -71,6 +71,7 @@ NON_PROPAGATING_CALLS = {
 }
 _SUPERGLOBAL_PARAM_RE = re.compile(r"^\$_(GET|POST|REQUEST)\s*\[\s*(['\"])([^'\"]+)\2\s*\]$")
 _HTTP_METHODS = {"GET": "GET", "POST": "POST", "REQUEST": "ANY"}
+_WPDB_PLACEHOLDER_RE = re.compile(r"(?<!%)%(?:\d+\$)?[sdfi]")
 
 
 class PhpTaintSemantics:
@@ -139,6 +140,7 @@ class PhpTaintSemantics:
         receiver: str | None,
         arguments: list[Value],
         node_type: str,
+        arg_texts: list[str] | None = None,
     ) -> Value | None:
         """Model `$wpdb->prepare` argument positions and non-propagating PHP predicates."""
         if (
@@ -155,7 +157,12 @@ class PhpTaintSemantics:
                 value.sanitized.discard("CWE-89")
                 return value
             if value.sources:
-                value.sanitized.add("CWE-89")
+                query_text = arg_texts[0].strip() if arg_texts else ""
+                has_placeholders = bool(_WPDB_PLACEHOLDER_RE.search(query_text))
+                if len(arguments) >= 2 and has_placeholders:
+                    value.sanitized.add("CWE-89")
+                else:
+                    value.sanitized.discard("CWE-89")
             return value
         if not receiver and name in NON_PROPAGATING_CALLS:
             return Value()

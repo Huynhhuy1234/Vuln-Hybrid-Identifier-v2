@@ -83,6 +83,7 @@ def reason(
         or any(not item.complete for item in candidate.paths)
         or candidate.unresolved
         or context.has_essential_source_error
+        or not result.supporting_evidence_ids
         or not any(item.kind == "static" for item in candidate.signals)
         or not {"source", "sink"}.issubset({item.kind for item in context.evidence})
         or any(item.kind in {"sanitizer", "guard"} for item in context.evidence)

@@ -11,13 +11,11 @@ FEATURE_SCHEMA_VERSION = "ast-node-ngram-v2"
 
 def extract_features(source: str, language: str) -> str:
     """Return deterministic 1–3 gram tokens from a method/function snippet."""
-
     return extract_features_with_status(source, language)[0]
 
 
 def extract_features_with_status(source: str, language: str) -> tuple[str, bool]:
     """Extract features and report Tree-sitter syntax errors."""
-    
     from module_static.registry import LanguageRegistry
 
     plugin = LanguageRegistry.discover().get(language)

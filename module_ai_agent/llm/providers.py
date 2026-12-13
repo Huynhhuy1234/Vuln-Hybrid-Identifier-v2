@@ -10,7 +10,7 @@ from typing import Any, Protocol, TypeVar
 from openai import OpenAI, OpenAIError
 from pydantic import BaseModel
 
-from module_ai_agent.schemas import SUPPORTED_CWES
+from module_ai_agent.schemas import SUPPORTED_CWES, SUPPORTED_LANGUAGES
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -91,7 +91,7 @@ class MockProvider:
             or "guard" in kinds
         )
         disposition = "plausible" if has_flow and not incomplete else "uncertain"
-        if not static or not cwes:
+        if not static or not cwes or packet["language"] not in SUPPORTED_LANGUAGES:
             disposition = "unsupported"
         facts = [f"Module 1 reports {item['kind']} at {item['evidence_id']}" for item in evidence]
         uncertainties = list(packet["limitations"])
@@ -116,6 +116,8 @@ class MockProvider:
         packet = _extract_packet(payload)
         entry = packet["entry_context"] or {}
         target = {key: entry.get(key) for key in ("method", "route", "parameter")}
+        if target["method"] == "ANY":
+            target["method"] = "GET"
         cwes = list(packet["known_cwes"])
         for claim in packet["reasoning"].get("hypotheses", []):
             cwe = claim.get("cwe")

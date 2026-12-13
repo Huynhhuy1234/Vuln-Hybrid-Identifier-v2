@@ -2,6 +2,7 @@
 
 from module_ai_agent.schemas.contracts import (
     SUPPORTED_CWES,
+    SUPPORTED_LANGUAGES,
     Anchor,
     Candidate,
     CandidateEnvelope,
@@ -24,6 +25,7 @@ from module_ai_agent.schemas.contracts import (
 
 __all__ = [
     "SUPPORTED_CWES",
+    "SUPPORTED_LANGUAGES",
     "Anchor",
     "Candidate",
     "CandidateEnvelope",

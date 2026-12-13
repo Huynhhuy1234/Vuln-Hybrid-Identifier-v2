@@ -7,6 +7,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 SUPPORTED_CWES: frozenset[str] = frozenset({"CWE-79", "CWE-89", "CWE-78", "CWE-22"})
+SUPPORTED_LANGUAGES: frozenset[str] = frozenset({"java", "php"})
 
 
 class SourceModel(BaseModel):
@@ -59,7 +60,7 @@ class Candidate(SourceModel):
     """Candidate V2 fields consumed by planning."""
 
     id: str = Field(pattern=r"^CAND-[A-F0-9]{16}$")
-    language: Literal["java", "php"]
+    language: str = Field(pattern=r"^[a-z][a-z0-9_]*$")
     anchor: Anchor
     cwe_hypotheses: list[Hypothesis]
     analysis_status: Literal["suspected", "incomplete", "unknown_suspicion"]
@@ -190,7 +191,7 @@ class TestPlan(BaseModel):
 
     plan_id: str
     candidate_id: str
-    language: Literal["java", "php"]
+    language: str = Field(pattern=r"^[a-z][a-z0-9_]*$")
     hypothesized_cwes: list[HypothesisClaim]
     readiness: Literal["ready", "needs_context", "unsupported"]
     reasoning: ReasoningResult

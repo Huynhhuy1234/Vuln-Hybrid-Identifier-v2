@@ -18,13 +18,17 @@ class SourcePlugin:
     cwes: tuple[str, ...] = ()
     default_model_version = "v1"
 
-    def build_index(self, root: Path, files: list[Path]) -> ProjectIndex:
+    def build_index(
+        self, root: Path, files: list[Path], *, deadline: float | None = None
+    ) -> ProjectIndex:
         """Index all selected files of this language."""
-        return build_index(root, files, self.language_id, plugin=self)
+        return build_index(root, files, self.language_id, plugin=self, deadline=deadline)
 
-    def analyze(self, view: ProjectIndex) -> AnalysisResult:
+    def analyze(self, view: ProjectIndex, *, deadline: float | None = None) -> AnalysisResult:
         """Run bounded source-to-sink analysis."""
-        return TaintAnalyzer(view, semantics=self.create_taint_semantics(view)).analyze()
+        return TaintAnalyzer(
+            view, semantics=self.create_taint_semantics(view), deadline=deadline
+        ).analyze()
 
     def index_file(self, view: ProjectIndex, source_file: object) -> None:
         """Index one parsed source file; concrete plugins supply syntax rules."""

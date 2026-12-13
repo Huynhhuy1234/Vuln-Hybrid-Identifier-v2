@@ -7,6 +7,7 @@ import re
 from module_ai_agent.input.intake import CandidateContext
 from module_ai_agent.schemas import (
     SUPPORTED_CWES,
+    SUPPORTED_LANGUAGES,
     GenerationDraft,
     ReasoningResult,
     TestPlan,
@@ -73,7 +74,13 @@ def validate_plan(
 
     for key in ("method", "route", "parameter"):
         value = getattr(draft.target, key)
-        if value != known.get(key):
+        known_value = known.get(key)
+        if key == "method" and known_value == "ANY":
+            if value not in {"GET", "POST"}:
+                raise PlanValidationError(
+                    "Generated method must be GET or POST when Module 1 entry context is ANY"
+                )
+        elif value != known_value:
             raise PlanValidationError(f"Generated {key} is unsupported by Module 1 entry context")
 
     has_target_field = any(getattr(draft.target, key) for key in ("method", "route", "parameter"))
@@ -122,7 +129,10 @@ def validate_plan(
         and all(bool(case.evidence_ids) for case in draft.test_cases)
     )
 
-    if (not static_supported and not ai_supported) or reasoning.disposition == "unsupported":
+    if candidate.language not in SUPPORTED_LANGUAGES:
+        readiness = "unsupported"
+        extra_diagnostics.append(f"Unsupported language for planning: {candidate.language}")
+    elif (not static_supported and not ai_supported) or reasoning.disposition == "unsupported":
         readiness = "unsupported"
     elif not static_supported and ai_supported:
         readiness = "needs_context"

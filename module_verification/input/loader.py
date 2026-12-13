@@ -81,7 +81,7 @@ def _check_file_paths(value: Any) -> None:
                     or path.is_absolute()
                     or normalized.startswith("//")
                     or ".." in path.parts
-                    or ":" in path.parts[0]
+                    or ":" in normalized
                 ):
                     raise InputError("unsafe source file_path")
             else:

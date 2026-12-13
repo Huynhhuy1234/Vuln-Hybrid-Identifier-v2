@@ -123,11 +123,15 @@ def validate_integrity(inputs: LoadedInputs) -> None:
         if not set(plan.reasoning.supporting_evidence_ids).issubset(static_ids):
             raise InputError("reasoning cites orphan source evidence")
         _unique([item.test_id for item in plan.test_cases], "test ID in plan")
-        if plan.readiness == "ready" and [item.kind for item in plan.test_cases] != [
-            "baseline",
-            "security_probe",
-        ]:
-            raise InputError("ready plan requires one baseline and one probe")
+        if plan.readiness == "ready":
+            kinds = [item.kind for item in plan.test_cases]
+            if (
+                len(kinds) < 2
+                or len(kinds) > 4
+                or kinds[0] != "baseline"
+                or any(kind != "security_probe" for kind in kinds[1:])
+            ):
+                raise InputError("ready plan requires one baseline and one to three probes")
         for test in plan.test_cases:
             _safe_id(test.test_id, "test ID")
             if not set(test.evidence_ids).issubset(static_ids):
