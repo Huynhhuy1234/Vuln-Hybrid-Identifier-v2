@@ -24,6 +24,9 @@ class _LabEntry(StrictModel):
     health_path: str = Field(min_length=2)
     allowed_routes: tuple[str, ...] = Field(min_length=1)
     allowed_methods: tuple[Literal["GET", "POST"], ...] = Field(min_length=1)
+    prebuilt: bool = False
+    mem_limit: str = Field(default="128m", pattern=r"^(128|256|384|512)m$")
+    tmpfs_size: str = Field(default="8m", pattern=r"^(8|16|32|64)m$")
 
     @field_validator("health_path")
     @classmethod
@@ -67,6 +70,9 @@ class LabConfig:
     allowed_routes: tuple[str, ...]
     allowed_methods: tuple[str, ...]
     config_sha256: str
+    prebuilt: bool = False
+    mem_limit: str = "128m"
+    tmpfs_size: str = "8m"
 
 
 def get_lab(lab_id: str, registry_path: Path | None = None) -> LabConfig:
@@ -112,4 +118,7 @@ def get_lab(lab_id: str, registry_path: Path | None = None) -> LabConfig:
         entry.allowed_routes,
         entry.allowed_methods,
         digest,
+        entry.prebuilt,
+        entry.mem_limit,
+        entry.tmpfs_size,
     )

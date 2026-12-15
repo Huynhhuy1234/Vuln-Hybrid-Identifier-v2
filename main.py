@@ -63,14 +63,38 @@ def _build_parser() -> argparse.ArgumentParser:
     run.add_argument(
         "--provider",
         choices=("mock", "openai", "gemini"),
-        default="mock",
-        help="Module 2 LLM provider (default: mock)",
+        default=None,
+        help="Module 2 LLM provider (default: mock, or from --llm-config)",
     )
     run.add_argument("--llm-model", default=None, help="Module 2 LLM model ID")
     run.add_argument(
         "--exploratory",
         action="store_true",
         help="Enable Module 2 exploratory AI hypotheses",
+    )
+    run.add_argument(
+        "--min-request-interval",
+        type=float,
+        default=None,
+        help="Module 2 minimum seconds between live LLM requests including retries (0 = disabled)",
+    )
+    run.add_argument(
+        "--max-requests",
+        type=int,
+        default=None,
+        help="Module 2 hard cap on total live LLM requests per run (0 = unlimited)",
+    )
+    run.add_argument(
+        "--request-timeout",
+        type=float,
+        default=None,
+        help="Module 2 per-request timeout in seconds (0 = provider default)",
+    )
+    run.add_argument(
+        "--llm-config",
+        type=Path,
+        default=None,
+        help="Module 2 optional JSON config file for provider, model, and rate-limit settings",
     )
     # Module 3 options
     run.add_argument(
@@ -142,13 +166,21 @@ def _run_pipeline(args: argparse.Namespace) -> int:
         str(args.project),
         "--output",
         str(plans_path),
-        "--provider",
-        args.provider,
     ]
+    if args.provider is not None:
+        m2_argv.extend(["--provider", args.provider])
     if args.llm_model is not None:
         m2_argv.extend(["--model", args.llm_model])
     if args.exploratory:
         m2_argv.append("--exploratory")
+    if args.min_request_interval is not None:
+        m2_argv.extend(["--min-request-interval", str(args.min_request_interval)])
+    if args.max_requests is not None:
+        m2_argv.extend(["--max-requests", str(args.max_requests)])
+    if args.request_timeout is not None:
+        m2_argv.extend(["--request-timeout", str(args.request_timeout)])
+    if args.llm_config is not None:
+        m2_argv.extend(["--llm-config", str(args.llm_config)])
 
     code = m2_cli.main(m2_argv)
     if code != 0 or args.stop_after == "m2":

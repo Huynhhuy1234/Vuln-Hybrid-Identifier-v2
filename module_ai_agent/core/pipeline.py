@@ -13,9 +13,48 @@ from module_ai_agent.agents.generation import generate
 from module_ai_agent.agents.reasoning import PROMPT_VERSION as REASONING_VERSION
 from module_ai_agent.agents.reasoning import reason
 from module_ai_agent.input.intake import SourceReader, build_context, load_candidates
+from module_ai_agent.llm.pacing import RequestBudgetExhaustedError
 from module_ai_agent.llm.providers import Provider, ProviderError
 from module_ai_agent.schemas import EvidenceRef, PlanEnvelope, ReasoningResult, Target, TestPlan
 from module_ai_agent.validation.validator import PlanValidationError, validate_plan
+
+
+def _budget_exhausted_plan(
+    candidate_id: str,
+    language: str,
+    evidence_catalog: list[EvidenceRef],
+    message: str,
+    provider: Provider,
+) -> TestPlan:
+    """Build a graceful needs_context plan when --max-requests budget is exhausted."""
+    return TestPlan(
+        plan_id=f"PLAN-{candidate_id.removeprefix('CAND-')}",
+        candidate_id=candidate_id,
+        language=language,
+        hypothesized_cwes=[],
+        readiness="needs_context",
+        reasoning=ReasoningResult(
+            summary=(
+                "Planning deferred because request budget was exhausted; "
+                "no vulnerability conclusion"
+            ),
+            observed_facts=[],
+            supporting_evidence_ids=[],
+            hypotheses=[],
+            assumptions=[],
+            uncertainties=[message],
+            missing_context=["request_budget_exhausted"],
+            disposition="uncertain",
+        ),
+        target=Target(),
+        prerequisites=[],
+        test_cases=[],
+        evidence_catalog=evidence_catalog,
+        diagnostics=[message],
+        provider=provider.name,
+        model_id=provider.model_id,
+        prompt_version=f"{REASONING_VERSION}+{GENERATION_VERSION}",
+    )
 
 
 def run_pipeline(
@@ -24,6 +63,7 @@ def run_pipeline(
     """Create one versioned plan per candidate without executing target code."""
     source = load_candidates(candidates_file)
     reader = SourceReader(project)
+    pacer = getattr(provider, "pacer", None)
     plans: list[TestPlan] = []
     diagnostics: list[str] = []
     for candidate in sorted(source.candidates, key=lambda item: item.id):
@@ -31,6 +71,10 @@ def run_pipeline(
         try:
             context = build_context(candidate, reader)
             evidence_catalog = list(context.evidence)
+            if pacer is not None and getattr(pacer, "is_exhausted", False):
+                raise RequestBudgetExhaustedError(
+                    f"request_budget_exhausted: reached max_requests={pacer.max_requests}"
+                )
             analysis = reason(context, provider, exploratory=exploratory)
             draft = generate(context, analysis, provider)
             plan = validate_plan(
@@ -40,6 +84,12 @@ def run_pipeline(
                 provider=provider.name,
                 model_id=provider.model_id,
                 prompt_version=f"{REASONING_VERSION}+{GENERATION_VERSION}",
+            )
+        except RequestBudgetExhaustedError as error:
+            message = f"{candidate.id}: request_budget_exhausted: {error}"
+            diagnostics.append(message)
+            plan = _budget_exhausted_plan(
+                candidate.id, candidate.language, evidence_catalog, message, provider
             )
         except (ProviderError, PlanValidationError, ValidationError, ValueError) as error:
             message = f"{candidate.id}: {type(error).__name__}: {error}"

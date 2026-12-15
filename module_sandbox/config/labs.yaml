@@ -8,6 +8,36 @@
       "health_path": "/health.php",
       "allowed_routes": ["/index.php"],
       "allowed_methods": ["GET", "POST"]
+    },
+    "wp-mini-lab": {
+      "build_context": "labs/wp-mini-lab",
+      "image_ref": "vuln-hybrid/wp-mini-lab:1.0",
+      "prebuilt": true,
+      "container_port": 8080,
+      "health_path": "/health.php",
+      "mem_limit": "512m",
+      "tmpfs_size": "32m",
+      "allowed_routes": [
+        "/wp-json/stage1/v1/tp-sqli",
+        "/wp-json/stage1/v1/tp-xss",
+        "/wp-json/stage1/v1/tp-cmdi",
+        "/wp-json/stage1/v1/tp-path",
+        "/wp-json/stage1/v1/hn-sqli",
+        "/wp-json/stage1/v1/hn-xss",
+        "/wp-json/stage1/v1/hn-cmdi",
+        "/wp-json/stage1/v1/hn-path",
+        "/wp-json/stage1/v1/sp-sqli-prepare",
+        "/wp-json/stage1/v1/sp-xss-passthrough",
+        "/wp-json/stage1/v1/sp-xss-script",
+        "/wp-json/stage1/v1/sp-sqli-any",
+        "/wp-json/stage1/v1/edge-dynamic",
+        "/wp-json/bookstore/v1/books/search",
+        "/wp-json/bookstore/v1/books/detail",
+        "/wp-json/bookstore/v1/books/review",
+        "/wp-json/bookstore/v1/books/preview",
+        "/wp-json/bookstore/v1/books/export"
+      ],
+      "allowed_methods": ["GET", "POST"]
     }
   }
 }

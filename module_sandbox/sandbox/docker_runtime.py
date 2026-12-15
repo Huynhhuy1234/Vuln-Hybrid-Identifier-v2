@@ -75,7 +75,17 @@ class DockerRuntime:
             self._network = client.networks.create(
                 f"vh3-{run_id}", driver="bridge", internal=False, labels=labels
             )
-            image, _ = client.images.build(path=str(lab.build_context), tag=lab.image_ref, rm=True)
+            if lab.prebuilt:
+                try:
+                    image = client.images.get(lab.image_ref)
+                except NotFound as exc:
+                    raise DockerRuntimeError(
+                        f"prebuilt lab image not found: {lab.image_ref}"
+                    ) from exc
+            else:
+                image, _ = client.images.build(
+                    path=str(lab.build_context), tag=lab.image_ref, rm=True
+                )
             self._image_digest = image.id
             self._container = client.containers.create(
                 image.id,
@@ -87,8 +97,8 @@ class DockerRuntime:
                 cap_drop=["ALL"],
                 security_opt=["no-new-privileges:true"],
                 read_only=True,
-                tmpfs={"/tmp": "rw,noexec,nosuid,size=8m"},
-                mem_limit="128m",
+                tmpfs={"/tmp": f"rw,noexec,nosuid,size={lab.tmpfs_size}"},
+                mem_limit=lab.mem_limit,
                 nano_cpus=500_000_000,
                 pids_limit=64,
                 user="10001:10001",

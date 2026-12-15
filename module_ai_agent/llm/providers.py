@@ -5,11 +5,21 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 from typing import Any, Protocol, TypeVar
 
-from openai import OpenAI, OpenAIError
+from openai import OpenAI
 from pydantic import BaseModel
 
+from module_ai_agent.llm.pacing import (
+    ProviderError,
+    RequestBudgetExhaustedError,
+    RequestPacer,
+    classify_and_format_api_error,
+    compute_backoff_seconds,
+    sanitize_error_message,
+    strip_markdown_fences,
+)
 from module_ai_agent.schemas import SUPPORTED_CWES, SUPPORTED_LANGUAGES
 
 T = TypeVar("T", bound=BaseModel)
@@ -19,8 +29,38 @@ UNTRUSTED_JSON_PATTERN = re.compile(
 )
 
 
-class ProviderError(RuntimeError):
-    """A provider failed, refused, or returned invalid structured data."""
+def _strip_additional_properties(value: Any) -> Any:
+    """Recursively drop additionalProperties for older Gemini response_schema SDKs."""
+    if isinstance(value, dict):
+        return {
+            key: _strip_additional_properties(item)
+            for key, item in value.items()
+            if key != "additionalProperties"
+        }
+    if isinstance(value, list):
+        return [_strip_additional_properties(item) for item in value]
+    return value
+
+
+def _extract_gemini_finish_reason(response: Any) -> str:
+    """Extract a readable finish_reason from a Gemini response if available."""
+    candidates = getattr(response, "candidates", None)
+    if isinstance(candidates, list) and candidates:
+        reason = getattr(candidates[0], "finish_reason", None)
+        if reason is not None:
+            return str(reason)
+    return "unknown"
+
+
+def _log_parse_error(provider: str, model: str, finish_reason: str, detail: str) -> str:
+    """Format and log a structured parsing/refusal error without leaking secrets."""
+    formatted = (
+        f"[provider={provider}][model={model}][status=200]"
+        f"[err_type=ResponseParseError][retryable=false] "
+        f"finish_reason={finish_reason}; {detail}"
+    )
+    print(f"[M2][APIError] {formatted}", file=sys.stderr)
+    return formatted
 
 
 class Provider(Protocol):
@@ -187,6 +227,7 @@ class OpenAIProvider:
         max_retries: int = 2,
         max_output_tokens: int = 1500,
         client: Any | None = None,
+        pacer: RequestPacer | None = None,
     ) -> None:
         """Configure bounded calls without persisting or logging the API key."""
         if timeout <= 0 or max_retries < 0 or max_output_tokens < 1:
@@ -197,35 +238,72 @@ class OpenAIProvider:
         if client is None and not api_key:
             raise ProviderError("OPENAI_API_KEY is required for --provider openai")
         self.model_id = model_id
+        self.timeout = timeout
+        self.max_retries = max_retries
         self.max_output_tokens = max_output_tokens
-        self.client = client or OpenAI(api_key=api_key, timeout=timeout, max_retries=max_retries)
+        self.pacer = pacer or RequestPacer()
+        # Disable SDK-internal retries so every retry attempt goes through RequestPacer.
+        self.client = client or OpenAI(api_key=api_key, timeout=timeout, max_retries=0)
 
     def complete(self, instructions: str, payload: str, output_type: type[T]) -> T:
         """Parse a typed response; surface refusal, timeout and malformed output."""
-        try:
-            result = self.client.responses.parse(
-                model=self.model_id,
-                instructions=instructions,
-                input=payload,
-                text_format=output_type,
-                max_output_tokens=self.max_output_tokens,
-                store=False,
-            )
-            parsed = result.output_parsed
-            if parsed is None:
-                status = getattr(result, "status", None)
-                if status == "incomplete":
-                    raise ProviderError("OpenAI response incomplete (output token limit reached)")
-                raise ProviderError("OpenAI returned a refusal or no structured response")
-            return output_type.model_validate(parsed)
-        except ProviderError:
-            raise
-        except (OpenAIError, ValueError, TypeError, AttributeError) as error:
-            status_code = getattr(error, "status_code", None)
-            suffix = f" (HTTP {status_code})" if isinstance(status_code, int) else ""
-            raise ProviderError(
-                f"OpenAI response failed: {type(error).__name__}{suffix}"
-            ) from error
+        last_error: Exception | None = None
+        last_formatted = ""
+        for attempt in range(self.max_retries + 1):
+            self.pacer.acquire(self.name, self.model_id)
+            try:
+                result = self.client.responses.parse(
+                    model=self.model_id,
+                    instructions=instructions,
+                    input=payload,
+                    text_format=output_type,
+                    max_output_tokens=self.max_output_tokens,
+                    store=False,
+                )
+            except RequestBudgetExhaustedError:
+                raise
+            except Exception as error:  # noqa: BLE001
+                last_error = error
+                info = classify_and_format_api_error(error, provider=self.name, model=self.model_id)
+                last_formatted = info.formatted
+                if info.retryable and attempt < self.max_retries:
+                    delay = compute_backoff_seconds(attempt, retry_after=info.retry_after)
+                    self.pacer.sleep_backoff(
+                        delay,
+                        provider=self.name,
+                        model=self.model_id,
+                        attempt=attempt + 1,
+                        max_retries=self.max_retries,
+                        reason=info.category,
+                    )
+                    continue
+                raise ProviderError(f"OpenAI response failed: {last_formatted}") from error
+
+            finish_reason = str(getattr(result, "status", None) or "unknown")
+            try:
+                parsed = getattr(result, "output_parsed", None)
+                if parsed is not None:
+                    return output_type.model_validate(parsed)
+                raw_text = getattr(result, "output_text", None)
+                if isinstance(raw_text, str) and raw_text.strip():
+                    cleaned = strip_markdown_fences(raw_text)
+                    return output_type.model_validate_json(cleaned)
+                if finish_reason == "incomplete":
+                    detail = "OpenAI response incomplete (output token limit reached)"
+                else:
+                    detail = "OpenAI returned a refusal or no structured response"
+                formatted = _log_parse_error(self.name, self.model_id, finish_reason, detail)
+                raise ProviderError(formatted)
+            except ProviderError:
+                raise
+            except (ValueError, TypeError, AttributeError) as error:
+                raw_snippet = sanitize_error_message(
+                    getattr(result, "output_text", None) or str(error), limit=160
+                )
+                detail = f"{type(error).__name__}: {raw_snippet}"
+                formatted = _log_parse_error(self.name, self.model_id, finish_reason, detail)
+                raise ProviderError(f"OpenAI response failed: {formatted}") from error
+        raise ProviderError(f"OpenAI response failed: {last_formatted}") from last_error
 
 
 class GeminiProvider:
@@ -242,6 +320,7 @@ class GeminiProvider:
         max_retries: int = 2,
         max_output_tokens: int = 1500,
         client: Any | None = None,
+        pacer: RequestPacer | None = None,
     ) -> None:
         """Configure bounded Gemini calls without persisting or logging the API key."""
         if timeout <= 0 or max_retries < 0 or max_output_tokens < 1:
@@ -255,6 +334,7 @@ class GeminiProvider:
         self.timeout = timeout
         self.max_retries = max_retries
         self.max_output_tokens = max_output_tokens
+        self.pacer = pacer or RequestPacer()
         if client is not None:
             self.client = client
         else:
@@ -272,10 +352,11 @@ class GeminiProvider:
 
     def _build_config(self, instructions: str, output_type: type[BaseModel]) -> Any:
         """Construct GenerateContentConfig using google.genai.types when available."""
+        schema = output_type.model_json_schema()
         config_kwargs: dict[str, Any] = {
             "system_instruction": instructions,
             "response_mime_type": "application/json",
-            "response_schema": output_type,
+            "response_json_schema": schema,
             "max_output_tokens": self.max_output_tokens,
             "temperature": 0.0,
         }
@@ -283,38 +364,65 @@ class GeminiProvider:
             from google.genai import types
         except ImportError:
             return config_kwargs
-        return types.GenerateContentConfig(**config_kwargs)
+        try:
+            return types.GenerateContentConfig(**config_kwargs)
+        except TypeError:
+            fallback_kwargs = dict(config_kwargs)
+            fallback_kwargs.pop("response_json_schema", None)
+            fallback_kwargs["response_schema"] = _strip_additional_properties(schema)
+            return types.GenerateContentConfig(**fallback_kwargs)
 
     def complete(self, instructions: str, payload: str, output_type: type[T]) -> T:
         """Request strict structured JSON from Gemini and validate via Pydantic."""
         config = self._build_config(instructions, output_type)
         last_error: Exception | None = None
+        last_formatted = ""
         for attempt in range(self.max_retries + 1):
+            self.pacer.acquire(self.name, self.model_id)
             try:
                 response = self.client.models.generate_content(
                     model=self.model_id,
                     contents=payload,
                     config=config,
                 )
+            except RequestBudgetExhaustedError:
+                raise
             except Exception as error:  # noqa: BLE001
                 last_error = error
-                if attempt < self.max_retries:
+                info = classify_and_format_api_error(error, provider=self.name, model=self.model_id)
+                last_formatted = info.formatted
+                if info.retryable and attempt < self.max_retries:
+                    delay = compute_backoff_seconds(attempt, retry_after=info.retry_after)
+                    self.pacer.sleep_backoff(
+                        delay,
+                        provider=self.name,
+                        model=self.model_id,
+                        attempt=attempt + 1,
+                        max_retries=self.max_retries,
+                        reason=info.category,
+                    )
                     continue
-                code = getattr(error, "code", None)
-                suffix = f" (code {code})" if isinstance(code, int) else ""
-                raise ProviderError(
-                    f"Gemini response failed: {type(error).__name__}{suffix}"
-                ) from error
+                raise ProviderError(f"Gemini response failed: {last_formatted}") from error
+
+            finish_reason = _extract_gemini_finish_reason(response)
             try:
                 parsed = getattr(response, "parsed", None)
                 if parsed is not None:
                     return output_type.model_validate(parsed)
                 text = getattr(response, "text", None)
                 if isinstance(text, str) and text.strip():
-                    return output_type.model_validate_json(text)
-                raise ProviderError("Gemini returned a refusal or empty structured response")
+                    cleaned = strip_markdown_fences(text)
+                    return output_type.model_validate_json(cleaned)
+                detail = "Gemini returned a refusal or empty structured response"
+                formatted = _log_parse_error(self.name, self.model_id, finish_reason, detail)
+                raise ProviderError(formatted)
             except ProviderError:
                 raise
             except (ValueError, TypeError, AttributeError) as error:
-                raise ProviderError(f"Gemini response failed: {type(error).__name__}") from error
-        raise ProviderError(f"Gemini response failed: {type(last_error).__name__}")
+                raw_snippet = sanitize_error_message(
+                    getattr(response, "text", None) or str(error), limit=160
+                )
+                detail = f"{type(error).__name__}: {raw_snippet}"
+                formatted = _log_parse_error(self.name, self.model_id, finish_reason, detail)
+                raise ProviderError(f"Gemini response failed: {formatted}") from error
+        raise ProviderError(f"Gemini response failed: {last_formatted}") from last_error
