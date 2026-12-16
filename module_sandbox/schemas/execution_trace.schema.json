@@ -223,6 +223,18 @@
         "truncated": {
           "title": "Truncated",
           "type": "boolean"
+        },
+        "content_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Type"
         }
       },
       "required": [
@@ -272,6 +284,23 @@
         },
         "lab_config_sha256": {
           "title": "Lab Config Sha256",
+          "type": "string"
+        },
+        "mounted_source_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mounted Source Sha256"
+        },
+        "isolation_boundary": {
+          "default": "container_namespace_hardened_not_absolute",
+          "title": "Isolation Boundary",
           "type": "string"
         }
       },

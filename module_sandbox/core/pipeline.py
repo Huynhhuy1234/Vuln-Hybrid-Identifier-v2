@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 import time
 import uuid
 from collections.abc import Callable
@@ -19,7 +20,7 @@ from module_sandbox.execution.http_executor import execute_task
 from module_sandbox.execution.transport import Transport
 from module_sandbox.input.plan_adapter import ExecutionTask
 from module_sandbox.input.plan_loader import load_plans
-from module_sandbox.sandbox.lab_registry import get_lab
+from module_sandbox.sandbox.lab_registry import get_lab, validate_mount_source
 from module_sandbox.sandbox.runtime import SandboxRuntime
 from module_sandbox.schemas.contracts import (
     EvidenceItem,
@@ -47,12 +48,13 @@ def utc_now() -> datetime:
 
 @dataclass(frozen=True)
 class RunOptions:
-    """Execution gate, budgets and deterministic test hooks."""
+    """Execution budgets, optional read-only mount source, and deterministic test hooks."""
 
     allow_docker: bool = False
     dry_run: bool = True
     settings: Settings = field(default_factory=Settings)
     run_id: str | None = None
+    mount_source: Path | None = None
     clock: Callable[[], datetime] = utc_now
     monotonic: Callable[[], float] = time.monotonic
 
@@ -77,7 +79,12 @@ def _record_for_task(
 
 def _rejected_record(plan_id: str, candidate_id: str, reason: str) -> ExecutionRecord:
     """Keep admission failures visible without inventing a test ID."""
-    skip_reasons = {"needs_context", "unsupported", "missing_target_or_test_fields"}
+    skip_reasons = {
+        "needs_context",
+        "unsupported",
+        "missing_target_or_test_fields",
+        "prerequisite_unsatisfied",
+    }
     return ExecutionRecord(
         plan_id=plan_id,
         candidate_id=candidate_id,
@@ -153,10 +160,15 @@ def run_pipeline(
     opts = options or RunOptions()
     plans = load_plans(plans_path, opts.settings)
     lab = get_lab(lab_id)
+    resolved_mount: Path | None = None
+    if opts.mount_source is not None:
+        if not lab.allow_mount or not lab.mount_target:
+            raise ValueError(f"lab '{lab.lab_id}' does not allow mounting external source")
+        resolved_mount = validate_mount_source(opts.mount_source)
     tasks, rejected = schedule(plans, lab, opts.settings)
     live = opts.allow_docker and not opts.dry_run
     if not live and not opts.dry_run:
-        raise ValueError("live execution requires explicit allow_docker")
+        raise ValueError("live execution requires runtime and transport")
     if live and (runtime is None or transport is None):
         raise ValueError("live execution requires runtime and transport")
     run_id = opts.run_id or "run-" + uuid.uuid4().hex[:12]
@@ -185,6 +197,7 @@ def run_pipeline(
                 )
     else:
         assert runtime is not None and transport is not None
+        sandbox = runtime.metadata(lab)
         deadline = opts.monotonic() + opts.settings.run_timeout_seconds
         started_runtime = False
         base_url = ""
@@ -192,16 +205,32 @@ def run_pipeline(
         try:
             if tasks:
                 try:
-                    base_url = runtime.start(lab, run_id)
+                    if resolved_mount is not None:
+                        base_url = runtime.start(lab, run_id, mount_source=resolved_mount)
+                    else:
+                        base_url = runtime.start(lab, run_id)
                 except (OSError, RuntimeError, ValueError) as exc:
                     raise _PipelineStageError("sandbox_startup_failed") from exc
                 started_runtime = True
                 sandbox = runtime.metadata(lab)
-                health_budget = min(
+                health_timeout = max(
                     opts.settings.health_timeout_seconds,
+                    lab.health_timeout_seconds,
+                )
+                health_budget = min(
+                    health_timeout,
                     max(0.0, deadline - opts.monotonic()),
                 )
-                if health_budget <= 0 or not runtime.healthy(lab.health_path, health_budget):
+                healthy_sig = inspect.signature(runtime.healthy)
+                if "health_expect" in healthy_sig.parameters:
+                    is_healthy = runtime.healthy(
+                        lab.health_path,
+                        health_budget,
+                        health_expect=lab.health_expect,
+                    )
+                else:
+                    is_healthy = runtime.healthy(lab.health_path, health_budget)
+                if health_budget <= 0 or not is_healthy:
                     raise _PipelineStageError("sandbox_unhealthy")
             for plan in plans.plans:
                 if plan.plan_id in rejected:
@@ -222,8 +251,10 @@ def run_pipeline(
                         elif any(results.get(dep) != "completed" for dep in task.dependencies):
                             record = _record_for_task(task, "skipped", "dependency_failed")
                         else:
-                            if task.value and task.value not in sent_values:
-                                sent_values.append(task.value)
+                            for val in (task.value, *(v for _, v in task.inputs)):
+                                if val and val not in sent_values:
+                                    sent_values.append(val)
+                            task_started = opts.clock()
                             record = execute_task(
                                 task,
                                 base_url,
@@ -239,6 +270,7 @@ def run_pipeline(
                                         task,
                                         opts.settings,
                                         redact_values=tuple(sent_values),
+                                        since=task_started,
                                     )
                                     if item is not None:
                                         evidence.append(item)

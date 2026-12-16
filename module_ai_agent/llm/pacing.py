@@ -67,9 +67,23 @@ TRANSIENT_ERROR_TYPE_NAMES = frozenset(
 class ProviderError(RuntimeError):
     """A provider failed, refused, or returned invalid structured data."""
 
+    def __init__(self, message: str, *, retryable: bool = False) -> None:
+        """Record error message and whether the failure is transiently retryable."""
+        super().__init__(message)
+        self.retryable = bool(retryable)
+
 
 class RequestBudgetExhaustedError(ProviderError):
     """Raised when a run reaches its configured --max-requests ceiling."""
+
+
+def is_retryable_provider_error(error: ProviderError) -> bool:
+    """Return True only for transient retryable ProviderError instances (never budget errors)."""
+    if isinstance(error, RequestBudgetExhaustedError):
+        return False
+    if getattr(error, "retryable", False):
+        return True
+    return "[retryable=true]" in str(error)
 
 
 def sanitize_error_message(raw: Any, limit: int = 240) -> str:
@@ -240,13 +254,13 @@ def compute_backoff_seconds(
     attempt: int,
     *,
     retry_after: float | None = None,
-    base_delay: float = 1.0,
+    base_delay: float = 2.0,
     max_delay: float = 30.0,
     jitter_fn: Callable[[float, float], float] = random.uniform,
 ) -> float:
     """Compute bounded exponential backoff with jitter, honoring Retry-After if larger."""
-    exp_delay = min(max_delay, base_delay * (2**attempt))
-    jitter = jitter_fn(0.0, min(0.5, exp_delay * 0.25))
+    exp_delay = min(max_delay, base_delay * (2.5**attempt))
+    jitter = jitter_fn(0.0, min(1.0, exp_delay * 0.25))
     computed = min(max_delay, exp_delay + jitter)
     if retry_after is not None and retry_after > 0.0:
         return min(max_delay, max(retry_after, computed))

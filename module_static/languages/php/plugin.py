@@ -34,10 +34,13 @@ class PhpPlugin(SourcePlugin):
         return PhpTaintSemantics(view)
 
     def prepare_ml_source(self, source: str) -> str:
-        """Mask HTML comments outside PHP blocks for existing ML features."""
+        """Mask HTML comments and ensure bare PHP method snippets parse as PHP AST."""
         from module_static.languages.php.ml import mask_html_comments
 
-        return mask_html_comments(source)
+        masked = mask_html_comments(source)
+        if masked.strip() and "<?" not in masked:
+            return f"<?php\n{masked}"
+        return masked
 
 
 def create_plugin() -> PhpPlugin:

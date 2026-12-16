@@ -11,6 +11,7 @@ from typing import Any
 from jsonschema import Draft202012Validator
 
 from module_ai_agent.schemas import Candidate, CandidateEnvelope, EvidenceRef
+from module_ai_agent.schemas.contracts import is_branch_guarded_static_candidate
 
 MODULE1_SCHEMA = Path(__file__).parents[2] / "module_static/schemas/candidate.schema.json"
 
@@ -136,7 +137,7 @@ class CandidateContext:
 class SourceReader:
     """Read limited UTF-8 excerpts from one authorized source root."""
 
-    def __init__(self, root: Path, *, max_bytes: int = 64_000, radius: int = 4) -> None:
+    def __init__(self, root: Path, *, max_bytes: int = 64_000, radius: int = 8) -> None:
         """Resolve root once; never follow an excerpt path outside it."""
         self.root = root.resolve(strict=True)
         if not self.root.is_dir() or max_bytes < 1 or radius < 0:
@@ -246,10 +247,16 @@ def build_context(
         limitations.append("source file count limit reached")
         if any(path in essential_files for path in skipped_files):
             has_essential_source_error = True
-    if any(not path.complete for path in candidate.paths):
-        limitations.append("Module 1 taint path is incomplete")
-    if candidate.unresolved:
-        limitations.append("Module 1 has unresolved semantics")
+    if is_branch_guarded_static_candidate(candidate):
+        limitations.append(
+            "Static source-to-sink path is resolved but conditional-branch-guarded "
+            "(runtime reachability requires sandbox verification)"
+        )
+    else:
+        if any(not path.complete for path in candidate.paths):
+            limitations.append("Module 1 taint path is incomplete")
+        if candidate.unresolved:
+            limitations.append("Module 1 has unresolved semantics")
     return CandidateContext(
         candidate,
         evidence,

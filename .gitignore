@@ -56,7 +56,9 @@ tests/*
 !tests/module4/
 !tests/module4/**
 tests/**/__pycache__/
-labs/
+labs/*
+!labs/wp-plugin-lab/
+!labs/wp-plugin-lab/**
 
 # ==========================================
 # 6. Script / Thư mục tạm khác

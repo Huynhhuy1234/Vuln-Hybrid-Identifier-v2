@@ -12,8 +12,18 @@ from module_ai_agent.schemas import (
     ReasoningResult,
     TestPlan,
 )
+from module_ai_agent.schemas.contracts import is_branch_guarded_static_candidate
 
 SQL_COMMENT = re.compile(r"/\*[\s\S]*?\*/")
+PARAM_NAME_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,63}$")
+_ROUTE_UNSAFE_RE = re.compile(r"(?i)(?:://|//|\.\.|%2e|[?#\\]|[\x00-\x1f\x7f])")
+_DYNAMIC_SOURCE_MARKERS = (
+    "get_params(",
+    "get_query_params(",
+    "get_body_params(",
+    "get_json_params(",
+    "extract(",
+)
 BLOCKED = re.compile(
     r"(?i)("
     r"\brm\s+-[a-z0-9-]*[rf]"
@@ -45,6 +55,63 @@ def _is_blocked_payload(value: str) -> bool:
     return bool(BLOCKED.search(normalized))
 
 
+def _is_safe_route(route: str) -> bool:
+    """Verify a route is a relative path without schemes, authority, traversal, query, or ctrl."""
+    if not route or not route.startswith("/"):
+        return False
+    return not _ROUTE_UNSAFE_RE.search(route)
+
+
+def _normalize_route_for_match(route: str) -> str:
+    """Normalize a single trailing slash for non-root routes."""
+    if route == "/":
+        return "/"
+    return route[:-1] if route.endswith("/") else route
+
+
+def _format_value_repr(value: object, *, limit: int = 120) -> str:
+    """Safely quote and bound a value for validation error diagnostics."""
+    if isinstance(value, str) and len(value) > limit:
+        return repr(f"{value[:limit]}...")
+    return repr(value)
+
+
+def _is_dynamic_parameter_bag(known: dict[str, object], context: CandidateContext) -> bool:
+    """Report whether Module 1 entry context represents a dynamic parameter bag."""
+    if known.get("parameter") is not None:
+        return False
+    if known.get("parameter_mode") == "dynamic":
+        return True
+    candidates = known.get("parameter_candidates")
+    if isinstance(candidates, list) and bool(candidates):
+        return True
+    return any(
+        marker in str(ev.expression or "")
+        for ev in context.evidence
+        for marker in _DYNAMIC_SOURCE_MARKERS
+    )
+
+
+def _is_grounded_parameter(parameter: str, context: CandidateContext) -> bool:
+    """Verify a proposed dynamic parameter name is strictly formatted and grounded."""
+    if not PARAM_NAME_RE.fullmatch(parameter):
+        return False
+    known = context.candidate.entry_context or {}
+    candidates = known.get("parameter_candidates")
+    if isinstance(candidates, list) and parameter in candidates:
+        return True
+    token_re = re.compile(
+        rf"(?:\${re.escape(parameter)}\b|['\"]{re.escape(parameter)}['\"])"
+    )
+    for excerpt in context.excerpts:
+        if token_re.search(str(excerpt.get("text") or "")):
+            return True
+    for ev in context.evidence:
+        if token_re.search(str(ev.expression or "")):
+            return True
+    return False
+
+
 def validate_plan(
     context: CandidateContext,
     reasoning: ReasoningResult,
@@ -72,6 +139,8 @@ def validate_plan(
     ):
         raise PlanValidationError("Reasoning claims unsupported static CWE")
 
+    is_dynamic_bag = _is_dynamic_parameter_bag(known, context)
+    resolved_target = draft.target
     for key in ("method", "route", "parameter"):
         value = getattr(draft.target, key)
         known_value = known.get(key)
@@ -80,10 +149,35 @@ def validate_plan(
                 raise PlanValidationError(
                     "Generated method must be GET or POST when Module 1 entry context is ANY"
                 )
+        elif key == "route":
+            if value is None and known_value is None:
+                continue
+            if (
+                isinstance(value, str)
+                and isinstance(known_value, str)
+                and _is_safe_route(value)
+                and _is_safe_route(known_value)
+                and _normalize_route_for_match(value) == _normalize_route_for_match(known_value)
+            ):
+                if value != known_value:
+                    resolved_target = resolved_target.model_copy(update={"route": known_value})
+            else:
+                raise PlanValidationError(
+                    "Generated route is unsupported by Module 1 entry context "
+                    f"(generated={_format_value_repr(value)}, "
+                    f"expected={_format_value_repr(known_value)})"
+                )
+        elif key == "parameter" and is_dynamic_bag:
+            if value is not None and not _is_grounded_parameter(value, context):
+                raise PlanValidationError(
+                    "Generated parameter is unsupported by Module 1 entry context"
+                )
         elif value != known_value:
             raise PlanValidationError(f"Generated {key} is unsupported by Module 1 entry context")
 
-    has_target_field = any(getattr(draft.target, key) for key in ("method", "route", "parameter"))
+    has_target_field = any(
+        getattr(resolved_target, key) for key in ("method", "route", "parameter")
+    )
     has_entry_basis = bool(known.get("basis"))
     extra_diagnostics: list[str] = []
     if has_target_field and not has_entry_basis:
@@ -129,23 +223,37 @@ def validate_plan(
         and all(bool(case.evidence_ids) for case in draft.test_cases)
     )
 
+    branch_guarded_only = is_branch_guarded_static_candidate(candidate)
+    has_unsupported_static_cwe = bool(static_cwes) and not (static_cwes & SUPPORTED_CWES)
     if candidate.language not in SUPPORTED_LANGUAGES:
         readiness = "unsupported"
         extra_diagnostics.append(f"Unsupported language for planning: {candidate.language}")
-    elif (not static_supported and not ai_supported) or reasoning.disposition == "unsupported":
+    elif reasoning.disposition == "unsupported" or (
+        has_unsupported_static_cwe and not ai_supported
+    ):
         readiness = "unsupported"
+    elif not static_supported and not ai_supported:
+        readiness = "needs_context"
+        extra_diagnostics.append(
+            "Candidate lacks supported static CWE or entry context; requires additional context"
+        )
     elif not static_supported and ai_supported:
         readiness = "needs_context"
         extra_diagnostics.append(
             "Exploratory AI hypothesis requires review before sandbox execution"
         )
     elif (
-        not all((draft.target.method, draft.target.route, draft.target.parameter))
+        not all((resolved_target.method, resolved_target.route, resolved_target.parameter))
         or not has_entry_basis
-        or candidate.analysis_status != "suspected"
-        or not candidate.paths
-        or any(not path.complete for path in candidate.paths)
-        or candidate.unresolved
+        or (
+            not branch_guarded_only
+            and (
+                candidate.analysis_status != "suspected"
+                or not candidate.paths
+                or any(not path.complete for path in candidate.paths)
+                or candidate.unresolved
+            )
+        )
         or context.has_essential_source_error
         or reasoning.disposition != "plausible"
         or not reasoning.supporting_evidence_ids
@@ -155,6 +263,11 @@ def validate_plan(
         readiness = "needs_context"
     else:
         readiness = "ready"
+        if branch_guarded_only:
+            extra_diagnostics.append(
+                "Static path is conditional-branch-guarded; "
+                "runtime reachability requires sandbox verification"
+            )
 
     return TestPlan(
         plan_id=f"PLAN-{candidate.id.removeprefix('CAND-')}",
@@ -163,9 +276,13 @@ def validate_plan(
         hypothesized_cwes=reasoning.hypotheses,
         readiness=readiness,
         reasoning=reasoning,
-        target=draft.target,
+        target=resolved_target,
         prerequisites=draft.prerequisites,
-        test_cases=draft.test_cases if readiness != "unsupported" else [],
+        test_cases=(
+            draft.test_cases
+            if readiness != "unsupported" and (static_supported or ai_supported)
+            else []
+        ),
         evidence_catalog=list(context.evidence),
         diagnostics=[*context.limitations, *draft.diagnostics, *extra_diagnostics],
         provider=provider,

@@ -161,6 +161,7 @@ def index_file(view: ProjectIndex, source_file: SourceFile) -> None:
                 symbol = f"{namespace}\\{local_symbol}" if namespace else local_symbol
                 parameters = node.child_by_field_name("parameters")
                 names = []
+                required_count = 0
                 if parameters:
                     for child in parameters.named_children:
                         variable = next(
@@ -169,9 +170,21 @@ def index_file(view: ProjectIndex, source_file: SourceFile) -> None:
                         )
                         if variable:
                             names.append(node_text(variable, source))
+                            has_default = child.child_by_field_name("default_value") is not None
+                            is_variadic = child.type == "variadic_parameter"
+                            if not has_default and not is_variadic:
+                                required_count += 1
                 add_function(
                     view,
-                    FunctionDef(name, symbol, names, body, source_file, owner),
+                    FunctionDef(
+                        name,
+                        symbol,
+                        names,
+                        body,
+                        source_file,
+                        owner,
+                        min_arity=required_count,
+                    ),
                     local_symbol,
                 )
         if node.type in {

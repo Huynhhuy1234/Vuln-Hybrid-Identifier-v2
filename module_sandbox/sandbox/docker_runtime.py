@@ -1,14 +1,21 @@
-"""Docker SDK adapter for the owned, isolated PHP lab."""
+"""Docker SDK adapter for owned, isolated, hardened local labs."""
 
 from __future__ import annotations
 
 import time
+from datetime import datetime
+from pathlib import Path
 from typing import Any
 
 import httpx
 from docker.errors import DockerException, NotFound
 
-from module_sandbox.sandbox.lab_registry import LabConfig, get_lab
+from module_sandbox.sandbox.lab_registry import (
+    LabConfig,
+    compute_mount_digest,
+    get_lab,
+    validate_mount_source,
+)
 from module_sandbox.schemas.contracts import SandboxMetadata
 
 
@@ -42,6 +49,7 @@ class DockerRuntime:
         self._network: Any = None
         self._base_url: str | None = None
         self._image_digest: str | None = None
+        self._mounted_source_sha256: str | None = None
         self._run_id: str | None = None
 
     def _ensure_client(self) -> Any:
@@ -59,7 +67,24 @@ class DockerRuntime:
                 ) from exc
         return self._client
 
-    def start(self, lab: LabConfig, run_id: str) -> str:
+    def ping(self) -> None:
+        """Verify Docker daemon connectivity before starting execution."""
+        client = self._ensure_client()
+        try:
+            ok = client.ping()
+        except (DockerException, OSError, RuntimeError) as exc:
+            raise DockerRuntimeError(
+                f"Docker daemon unavailable: {type(exc).__name__}"
+            ) from exc
+        if ok is False:
+            raise DockerRuntimeError("Docker daemon ping failed")
+
+    def start(
+        self,
+        lab: LabConfig,
+        run_id: str,
+        mount_source: Path | None = None,
+    ) -> str:
         """Create a private bridge network and bounded container for the lab.
 
         The caller must invoke ``stop`` in ``finally`` even if this raises.
@@ -68,6 +93,18 @@ class DockerRuntime:
             raise DockerRuntimeError("runtime already started")
         if lab != get_lab(lab.lab_id):
             raise DockerRuntimeError("runtime received an untrusted lab configuration")
+        volumes: dict[str, dict[str, str]] | None = None
+        if mount_source is not None:
+            if not lab.allow_mount or not lab.mount_target:
+                raise DockerRuntimeError(
+                    f"lab '{lab.lab_id}' does not allow mounting external source"
+                )
+            try:
+                resolved_mount = validate_mount_source(mount_source)
+            except ValueError as exc:
+                raise DockerRuntimeError(f"invalid mount source: {exc}") from exc
+            self._mounted_source_sha256 = compute_mount_digest(resolved_mount)
+            volumes = {str(resolved_mount): {"bind": lab.mount_target, "mode": "ro"}}
         self._run_id = run_id
         client = self._ensure_client()
         labels = {"vuln-hybrid.module": "3", "vuln-hybrid.run-id": run_id}
@@ -87,23 +124,25 @@ class DockerRuntime:
                     path=str(lab.build_context), tag=lab.image_ref, rm=True
                 )
             self._image_digest = image.id
-            self._container = client.containers.create(
-                image.id,
-                detach=True,
-                name=f"vh3-{run_id}-app",
-                labels=labels,
-                network=self._network.name,
-                ports={f"{lab.container_port}/tcp": ("127.0.0.1", None)},
-                cap_drop=["ALL"],
-                security_opt=["no-new-privileges:true"],
-                read_only=True,
-                tmpfs={"/tmp": f"rw,noexec,nosuid,size={lab.tmpfs_size}"},
-                mem_limit=lab.mem_limit,
-                nano_cpus=500_000_000,
-                pids_limit=64,
-                user="10001:10001",
-                init=True,
-            )
+            create_kwargs: dict[str, Any] = {
+                "detach": True,
+                "name": f"vh3-{run_id}-app",
+                "labels": labels,
+                "network": self._network.name,
+                "ports": {f"{lab.container_port}/tcp": ("127.0.0.1", None)},
+                "cap_drop": ["ALL"],
+                "security_opt": ["no-new-privileges:true"],
+                "read_only": True,
+                "tmpfs": {"/tmp": f"rw,noexec,nosuid,size={lab.tmpfs_size}"},
+                "mem_limit": lab.mem_limit,
+                "nano_cpus": 500_000_000,
+                "pids_limit": lab.pids_limit,
+                "user": "10001:10001",
+                "init": True,
+            }
+            if volumes is not None:
+                create_kwargs["volumes"] = volumes
+            self._container = client.containers.create(image.id, **create_kwargs)
             self._container.start()
             self._container.reload()
             bindings = self._container.attrs["NetworkSettings"]["Ports"][
@@ -119,12 +158,19 @@ class DockerRuntime:
         except (DockerException, OSError, KeyError, TypeError, ValueError, RuntimeError) as exc:
             raise DockerRuntimeError(f"sandbox startup failed: {type(exc).__name__}") from exc
 
-    def healthy(self, health_path: str, timeout_seconds: float) -> bool:
+    def healthy(
+        self,
+        health_path: str,
+        timeout_seconds: float,
+        health_expect: str = "ok",
+    ) -> bool:
         """Poll only the owned loopback health endpoint until deadline."""
         if self._base_url is None:
             raise DockerRuntimeError("sandbox has no loopback endpoint")
         if timeout_seconds <= 0:
             return False
+        expected_bytes = health_expect.encode("utf-8")
+        max_body = 16 if health_expect == "ok" else max(256, len(expected_bytes) + 64)
         deadline = time.monotonic() + timeout_seconds
         client_kwargs: dict[str, Any] = {
             "trust_env": False,
@@ -145,10 +191,16 @@ class DockerRuntime:
                     ) as response:
                         body = bytearray()
                         for chunk in response.iter_bytes():
-                            body.extend(chunk[: 16 - len(body)])
-                            if len(body) >= 16:
+                            body.extend(chunk[: max_body - len(body)])
+                            if len(body) >= max_body:
                                 break
-                        if response.status_code == 200 and bytes(body).strip() == b"ok":
+                        raw_body = bytes(body)
+                        matched = (
+                            raw_body.strip() == b"ok"
+                            if health_expect == "ok"
+                            else expected_bytes in raw_body
+                        )
+                        if response.status_code == 200 and matched:
                             return True
                 except httpx.HTTPError:
                     pass
@@ -158,13 +210,16 @@ class DockerRuntime:
                 time.sleep(min(0.2, remaining))
         return False
 
-    def logs(self, max_bytes: int) -> bytes:
+    def logs(self, max_bytes: int, since: datetime | int | None = None) -> bytes:
         """Fetch only a short non-following tail from this run's container."""
         if self._container is None:
             return b""
+        log_kwargs: dict[str, Any] = {"tail": 20, "stream": True, "follow": False}
+        if since is not None:
+            log_kwargs["since"] = since
         try:
             tail = bytearray()
-            for chunk in self._container.logs(tail=20, stream=True, follow=False):
+            for chunk in self._container.logs(**log_kwargs):
                 tail.extend(chunk)
                 if len(tail) > max_bytes:
                     del tail[:-max_bytes]
@@ -179,6 +234,8 @@ class DockerRuntime:
             image_ref=lab.image_ref,
             image_digest=self._image_digest,
             lab_config_sha256=lab.config_sha256,
+            mounted_source_sha256=self._mounted_source_sha256,
+            isolation_boundary="container_namespace_hardened_not_absolute",
         )
 
     def stop(self) -> None:

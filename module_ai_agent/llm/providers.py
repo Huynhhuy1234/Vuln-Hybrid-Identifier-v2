@@ -21,6 +21,7 @@ from module_ai_agent.llm.pacing import (
     strip_markdown_fences,
 )
 from module_ai_agent.schemas import SUPPORTED_CWES, SUPPORTED_LANGUAGES
+from module_ai_agent.schemas.contracts import BRANCH_GUARD_REASON
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -121,11 +122,26 @@ class MockProvider:
         static = any(item["kind"] == "static" for item in packet["signals"])
         has_flow = static and {"source", "sink"}.issubset(kinds)
         paths = packet["paths"]
+        unresolved = packet["unresolved"]
+        entry = packet.get("entry_context") or {}
+        branch_guarded_only = (
+            packet["analysis_status"] == "incomplete"
+            and bool(paths)
+            and bool(unresolved)
+            and all(item.get("reason") == BRANCH_GUARD_REASON for item in unresolved)
+            and any(cwe in SUPPORTED_CWES for cwe in cwes)
+            and bool(entry.get("route") and entry.get("method") and entry.get("basis"))
+        )
         incomplete = (
-            packet["analysis_status"] != "suspected"
-            or not paths
-            or any(not item["complete"] for item in paths)
-            or bool(packet["unresolved"])
+            (
+                not branch_guarded_only
+                and (
+                    packet["analysis_status"] != "suspected"
+                    or not paths
+                    or any(not item["complete"] for item in paths)
+                    or bool(unresolved)
+                )
+            )
             or bool(packet.get("has_essential_source_error"))
             or "sanitizer" in kinds
             or "guard" in kinds
@@ -158,6 +174,13 @@ class MockProvider:
         target = {key: entry.get(key) for key in ("method", "route", "parameter")}
         if target["method"] == "ANY":
             target["method"] = "GET"
+        if (
+            target["parameter"] is None
+            and entry.get("parameter_mode") == "dynamic"
+            and isinstance(entry.get("parameter_candidates"), list)
+            and entry["parameter_candidates"]
+        ):
+            target["parameter"] = str(entry["parameter_candidates"][0])
         cwes = list(packet["known_cwes"])
         for claim in packet["reasoning"].get("hypotheses", []):
             cwe = claim.get("cwe")
@@ -224,7 +247,7 @@ class OpenAIProvider:
         model_id: str,
         *,
         timeout: float = 30.0,
-        max_retries: int = 2,
+        max_retries: int = 3,
         max_output_tokens: int = 1500,
         client: Any | None = None,
         pacer: RequestPacer | None = None,
@@ -277,7 +300,9 @@ class OpenAIProvider:
                         reason=info.category,
                     )
                     continue
-                raise ProviderError(f"OpenAI response failed: {last_formatted}") from error
+                raise ProviderError(
+                    f"OpenAI response failed: {last_formatted}", retryable=info.retryable
+                ) from error
 
             finish_reason = str(getattr(result, "status", None) or "unknown")
             try:
@@ -317,7 +342,7 @@ class GeminiProvider:
         model_id: str = default_model_id,
         *,
         timeout: float = 30.0,
-        max_retries: int = 2,
+        max_retries: int = 3,
         max_output_tokens: int = 1500,
         client: Any | None = None,
         pacer: RequestPacer | None = None,
@@ -402,7 +427,9 @@ class GeminiProvider:
                         reason=info.category,
                     )
                     continue
-                raise ProviderError(f"Gemini response failed: {last_formatted}") from error
+                raise ProviderError(
+                    f"Gemini response failed: {last_formatted}", retryable=info.retryable
+                ) from error
 
             finish_reason = _extract_gemini_finish_reason(response)
             try:

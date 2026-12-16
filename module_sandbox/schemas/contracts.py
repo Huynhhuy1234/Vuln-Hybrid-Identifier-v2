@@ -31,6 +31,7 @@ class ResponseObservation(StrictModel):
     body_sha256: str
     excerpt: str
     truncated: bool
+    content_type: str | None = None
 
 
 class EvidenceItem(StrictModel):
@@ -49,6 +50,8 @@ class SandboxMetadata(StrictModel):
     image_ref: str | None
     image_digest: str | None
     lab_config_sha256: str
+    mounted_source_sha256: str | None = None
+    isolation_boundary: str = "container_namespace_hardened_not_absolute"
 
 
 class ExecutionRecord(StrictModel):

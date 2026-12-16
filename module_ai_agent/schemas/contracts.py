@@ -8,6 +8,23 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 SUPPORTED_CWES: frozenset[str] = frozenset({"CWE-79", "CWE-89", "CWE-78", "CWE-22"})
 SUPPORTED_LANGUAGES: frozenset[str] = frozenset({"java", "php"})
+BRANCH_GUARD_REASON = "conditional_branch_guard"
+
+
+def is_branch_guarded_static_candidate(candidate: Candidate) -> bool:
+    """Report whether a candidate is incomplete solely due to a conditional branch guard."""
+    if candidate.analysis_status != "incomplete" or not candidate.paths:
+        return False
+    if not candidate.unresolved or any(
+        item.get("reason") != BRANCH_GUARD_REASON for item in candidate.unresolved
+    ):
+        return False
+    if not any(sig.kind == "static" for sig in candidate.signals):
+        return False
+    if not any(hyp.cwe in SUPPORTED_CWES for hyp in candidate.cwe_hypotheses):
+        return False
+    entry = candidate.entry_context or {}
+    return bool(entry.get("route") and entry.get("method") and entry.get("basis"))
 
 
 class SourceModel(BaseModel):

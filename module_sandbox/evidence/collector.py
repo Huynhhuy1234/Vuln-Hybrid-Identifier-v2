@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import hashlib
+import inspect
 import re
 from collections.abc import Sequence
+from datetime import datetime
 from urllib.parse import quote, quote_plus
 
 from module_sandbox.config.settings import Settings
@@ -77,6 +79,8 @@ def collect_log(
     task: ExecutionTask,
     settings: Settings,
     redact_values: Sequence[str] = (),
+    *,
+    since: datetime | int | None = None,
 ) -> EvidenceItem | None:
     """Collect a short, sanitized log artifact for one completed request.
 
@@ -85,10 +89,15 @@ def collect_log(
         task: Request whose logs are captured.
         settings: Log size limit.
         redact_values: Previously sent input values in the current run.
+        since: Optional lower timestamp bound to scope container logs to this request.
 
     """
     # Ask for one extra byte to preserve an honest truncation flag.
-    raw = runtime.logs(settings.max_log_bytes + 1)
+    sig = inspect.signature(runtime.logs)
+    if since is not None and "since" in sig.parameters:
+        raw = runtime.logs(settings.max_log_bytes + 1, since=since)
+    else:
+        raw = runtime.logs(settings.max_log_bytes + 1)
     if not raw:
         return None
     truncated = len(raw) > settings.max_log_bytes

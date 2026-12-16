@@ -70,15 +70,27 @@ def execute_task(
         if remaining_seconds is not None
         else settings.request_timeout_seconds
     )
+    extra_params = {k: v for k, v in task.inputs if k != task.parameter}
     try:
-        response = transport.request(
-            task.method,
-            url,
-            task.parameter,
-            task.value,
-            timeout,
-            settings.max_response_bytes,
-        )
+        if extra_params:
+            response = transport.request(
+                task.method,
+                url,
+                task.parameter,
+                task.value,
+                timeout,
+                settings.max_response_bytes,
+                extra_params=extra_params,
+            )
+        else:
+            response = transport.request(
+                task.method,
+                url,
+                task.parameter,
+                task.value,
+                timeout,
+                settings.max_response_bytes,
+            )
     except httpx.TimeoutException:
         return ExecutionRecord(
             plan_id=task.plan_id,
@@ -151,6 +163,7 @@ def execute_task(
             body_sha256=hashlib.sha256(response.body).hexdigest(),
             excerpt=excerpt,
             truncated=response.truncated or excerpt_clipped,
+            content_type=response.content_type,
         ),
         source_evidence_ids=source_ids,
     )

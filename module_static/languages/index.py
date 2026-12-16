@@ -48,6 +48,7 @@ class FunctionDef:
     body: Node
     file: SourceFile
     class_name: str | None = None
+    min_arity: int | None = None
 
 
 @dataclass
@@ -64,13 +65,17 @@ class ProjectIndex:
     metadata: dict[str, Any] = field(default_factory=dict)
 
     def resolve(self, name: str, arity: int | None = None) -> list[FunctionDef]:
-        """Resolve an exact name and optionally reject overloads of other arity."""
+        """Resolve an exact name and optionally reject overloads of incompatible arity."""
         definitions = self.functions.get(name, [])
-        return (
-            [item for item in definitions if len(item.parameters) == arity]
-            if arity is not None
-            else definitions
-        )
+        if arity is None:
+            return definitions
+        return [
+            item
+            for item in definitions
+            if (item.min_arity if item.min_arity is not None else len(item.parameters))
+            <= arity
+            <= len(item.parameters)
+        ]
 
 
 def _parser(language: str) -> Parser:

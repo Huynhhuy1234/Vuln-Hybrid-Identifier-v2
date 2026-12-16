@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import time
 from dataclasses import dataclass, field
 from typing import Any
@@ -9,9 +10,17 @@ from typing import Any
 from tree_sitter import Node
 
 from module_static.core.contracts import AnalysisResult, Diagnostic, Finding
-from module_static.languages.index import FunctionDef, ProjectIndex, SourceFile, node_text
+from module_static.languages.index import (
+    FunctionDef,
+    ProjectIndex,
+    SourceFile,
+    descendants,
+    node_text,
+)
 
 MAX_CALL_DEPTH = 6
+_EXTRACTED_ENV_KEY = "__extracted__"
+_PARAM_HINT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,63}$")
 
 
 @dataclass
@@ -22,19 +31,32 @@ class Value:
     steps: list[dict[str, Any]] = field(default_factory=list)
     sanitized: set[str] = field(default_factory=set)
     incomplete: bool = False
+    parameter_hints: list[str] = field(default_factory=list)
+    branch_guarded: bool = False
 
     def with_step(self, step: dict[str, Any]) -> Value:
         """Append a real call or return site to the evidence trail."""
-        return Value(self.sources[:], [*self.steps, step], self.sanitized.copy(), self.incomplete)
+        return Value(
+            self.sources[:],
+            [*self.steps, step],
+            self.sanitized.copy(),
+            self.incomplete,
+            self.parameter_hints[:],
+            self.branch_guarded,
+        )
 
 
 def combine(values: list[Value]) -> Value:
     """Join expression inputs while preserving uncertain or unsanitized branches."""
     tainted = [value for value in values if value.sources]
     if not tainted:
-        return Value(incomplete=any(value.incomplete for value in values))
+        return Value(
+            incomplete=any(value.incomplete for value in values),
+            branch_guarded=any(value.branch_guarded for value in values),
+        )
     sources = []
     steps = []
+    hints: list[str] = []
     for value in tainted:
         for source in value.sources:
             if source not in sources:
@@ -42,8 +64,18 @@ def combine(values: list[Value]) -> Value:
         for step in value.steps:
             if step not in steps:
                 steps.append(step)
+        for hint in value.parameter_hints:
+            if hint not in hints:
+                hints.append(hint)
     safe = set.intersection(*(value.sanitized for value in tainted))
-    return Value(sources, steps, safe, any(value.incomplete for value in values))
+    return Value(
+        sources,
+        steps,
+        safe,
+        any(value.incomplete for value in values),
+        hints,
+        any(value.branch_guarded for value in values),
+    )
 
 
 def _is_short_echo(node: Node, source: bytes) -> bool:
@@ -75,6 +107,7 @@ class TaintAnalyzer:
         self.result = AnalysisResult()
         self._diagnostic_keys: set[tuple[str, int, str]] = set()
         self._timed_out = False
+        self._scope_globals: list[set[str]] = []
 
     def _check_deadline(self) -> bool:
         """Stop gracefully once the scan timeout deadline has elapsed."""
@@ -108,10 +141,14 @@ class TaintAnalyzer:
             if self._check_deadline():
                 return self.result
             environment: dict[str, Value] = {}
-            for node in self.semantics.top_level_nodes(source_file):
-                if self._check_deadline():
-                    return self.result
-                self._statement(node, environment, source_file, "<top-level>", (), False)
+            self._scope_globals.append(set())
+            try:
+                for node in self.semantics.top_level_nodes(source_file):
+                    if self._check_deadline():
+                        return self.result
+                    self._statement(node, environment, source_file, "<top-level>", (), False)
+            finally:
+                self._scope_globals.pop()
         return self.result
 
     def _location(self, node: Node, source_file: SourceFile, kind: str) -> dict[str, Any]:
@@ -139,6 +176,7 @@ class TaintAnalyzer:
         arguments: list[Value],
         stack: tuple[str, ...],
         uncertain: bool,
+        branch_guarded: bool = False,
     ) -> Value:
         """Analyze a concrete function body with tainted argument bindings."""
         if function.symbol in stack or len(stack) >= MAX_CALL_DEPTH:
@@ -148,14 +186,19 @@ class TaintAnalyzer:
             parameter: argument
             for parameter, argument in zip(function.parameters, arguments, strict=False)
         }
-        return self._statement(
-            function.body,
-            environment,
-            function.file,
-            function.symbol,
-            (*stack, function.symbol),
-            uncertain,
-        )
+        self._scope_globals.append(set())
+        try:
+            return self._statement(
+                function.body,
+                environment,
+                function.file,
+                function.symbol,
+                (*stack, function.symbol),
+                uncertain,
+                branch_guarded,
+            )
+        finally:
+            self._scope_globals.pop()
 
     def _statement(
         self,
@@ -165,17 +208,32 @@ class TaintAnalyzer:
         symbol: str,
         stack: tuple[str, ...],
         uncertain: bool,
+        branch_guarded: bool = False,
     ) -> Value:
         """Process statements and join supported branches conservatively."""
         if node.type == "return_statement":
             values = [
-                self._expression(child, environment, source_file, symbol, stack, uncertain)
+                self._expression(
+                    child, environment, source_file, symbol, stack, uncertain, branch_guarded
+                )
                 for child in node.named_children
             ]
             returned = combine(values).with_step(self._location(node, source_file, "return"))
             returned.incomplete = returned.incomplete or uncertain
+            returned.branch_guarded = returned.branch_guarded or branch_guarded
             return returned
         if node.type == "if_statement":
+            condition_nodes = [
+                child
+                for child in node.named_children
+                if child.type in {"parenthesized_expression", "binary_expression"}
+            ]
+            condition_vars = {
+                node_text(item, source_file.source)
+                for cond in condition_nodes
+                for item in descendants(cond)
+                if item.type == "variable_name"
+            }
             branches = [
                 child
                 for child in node.named_children
@@ -185,20 +243,48 @@ class TaintAnalyzer:
             for branch in branches:
                 branch_environment = environment.copy()
                 results.append(
-                    self._statement(branch, branch_environment, source_file, symbol, stack, True)
+                    self._statement(
+                        branch, branch_environment, source_file, symbol, stack, uncertain, True
+                    )
                 )
                 for name, value in branch_environment.items():
-                    joined = combine([environment.get(name, Value()), value])
-                    joined.incomplete = True
+                    prior = environment.get(name)
+                    if (
+                        prior is None
+                        and name in condition_vars
+                        and name != _EXTRACTED_ENV_KEY
+                        and self.view.language == "php"
+                        and _EXTRACTED_ENV_KEY in environment
+                        and name.startswith("$")
+                        and name != "$this"
+                        and not name.startswith("$_")
+                        and name not in (self._scope_globals[-1] if self._scope_globals else set())
+                    ):
+                        base = environment[_EXTRACTED_ENV_KEY]
+                        hints = base.parameter_hints[:]
+                        if _PARAM_HINT_RE.fullmatch(name[1:]) and name[1:] not in hints:
+                            hints.append(name[1:])
+                        prior = Value(
+                            base.sources[:],
+                            base.steps[:],
+                            base.sanitized.copy(),
+                            base.incomplete,
+                            hints,
+                            base.branch_guarded,
+                        )
+                    joined = combine([prior if prior is not None else Value(), value])
+                    joined.branch_guarded = True
                     environment[name] = joined
             joined = combine(results)
-            joined.incomplete = True
+            joined.branch_guarded = True
             return joined
         if node.type in {"block", "compound_statement", "program", "class_body"}:
             returns = []
             for child in node.named_children:
                 returns.append(
-                    self._statement(child, environment, source_file, symbol, stack, uncertain)
+                    self._statement(
+                        child, environment, source_file, symbol, stack, uncertain, branch_guarded
+                    )
                 )
                 if child.type == "return_statement":
                     break
@@ -211,7 +297,7 @@ class TaintAnalyzer:
                 value = declarator.child_by_field_name("value")
                 if name and value:
                     environment[node_text(name, source_file.source)] = self._expression(
-                        value, environment, source_file, symbol, stack, uncertain
+                        value, environment, source_file, symbol, stack, uncertain, branch_guarded
                     )
             return Value()
         if node.type in {"expression_statement", "echo_statement", "print_intrinsic"}:
@@ -219,13 +305,19 @@ class TaintAnalyzer:
                 node, source_file.source
             ):
                 values = [
-                    self._expression(child, environment, source_file, symbol, stack, uncertain)
+                    self._expression(
+                        child, environment, source_file, symbol, stack, uncertain, branch_guarded
+                    )
                     for child in node.named_children
                 ]
-                self._sink(node, source_file, symbol, "CWE-79", combine(values), uncertain)
+                self._sink(
+                    node, source_file, symbol, "CWE-79", combine(values), uncertain, branch_guarded
+                )
                 return Value()
             for child in node.named_children:
-                self._expression(child, environment, source_file, symbol, stack, uncertain)
+                self._expression(
+                    child, environment, source_file, symbol, stack, uncertain, branch_guarded
+                )
             return Value()
         if node.type in {
             "function_definition",
@@ -237,14 +329,24 @@ class TaintAnalyzer:
             "enum_declaration",
         }:
             return Value()
+        if node.type == "global_declaration":
+            if self._scope_globals:
+                for item in descendants(node):
+                    if item.type == "variable_name":
+                        self._scope_globals[-1].add(node_text(item, source_file.source))
+            return Value()
         if node.type in {"while_statement", "for_statement", "foreach_statement"}:
             self._diagnose(node, source_file, "Loop dataflow is conservatively incomplete")
             for child in node.named_children:
-                self._statement(child, environment, source_file, symbol, stack, True)
+                self._statement(
+                    child, environment, source_file, symbol, stack, True, branch_guarded
+                )
             return Value(incomplete=True)
         return combine(
             [
-                self._statement(child, environment, source_file, symbol, stack, uncertain)
+                self._statement(
+                    child, environment, source_file, symbol, stack, uncertain, branch_guarded
+                )
                 for child in node.named_children
             ]
         )
@@ -257,6 +359,7 @@ class TaintAnalyzer:
         symbol: str,
         stack: tuple[str, ...],
         uncertain: bool,
+        branch_guarded: bool = False,
     ) -> Value:
         """Evaluate a supported expression without executing target code."""
         source = source_file.source
@@ -268,13 +371,61 @@ class TaintAnalyzer:
         if source_value is not None:
             return source_value
         if node.type in {"identifier", "variable_name"}:
+            if (
+                node.type == "variable_name"
+                and self.view.language == "php"
+                and _EXTRACTED_ENV_KEY in environment
+            ):
+                variable = node_text(node, source)
+                scope_globals = self._scope_globals[-1] if self._scope_globals else set()
+                if (
+                    variable.startswith("$")
+                    and variable != "$this"
+                    and not variable.startswith("$_")
+                    and variable not in scope_globals
+                ):
+                    base = environment[_EXTRACTED_ENV_KEY]
+                    param_name = variable[1:]
+                    hints = base.parameter_hints[:]
+                    if _PARAM_HINT_RE.fullmatch(param_name) and param_name not in hints:
+                        hints.append(param_name)
+                    return Value(
+                        base.sources[:],
+                        base.steps[:],
+                        base.sanitized.copy(),
+                        base.incomplete,
+                        hints,
+                        base.branch_guarded,
+                    )
             return Value()
+        if node.type == "subscript_expression" and len(node.named_children) >= 2:
+            base_val = self._expression(
+                node.named_children[0],
+                environment,
+                source_file,
+                symbol,
+                stack,
+                uncertain,
+                branch_guarded,
+            )
+            key_node = node.named_children[1]
+            key_val = self._expression(
+                key_node, environment, source_file, symbol, stack, uncertain, branch_guarded
+            )
+            combined = combine([base_val, key_val])
+            if base_val.sources and key_node.type in {"string", "encapsed_string"}:
+                key_text = node_text(key_node, source).strip("'\"")
+                if _PARAM_HINT_RE.fullmatch(key_text) and key_text not in combined.parameter_hints:
+                    combined.parameter_hints.append(key_text)
+            return combined
         if node.type == "assignment_expression":
             left = node.child_by_field_name("left")
             right = node.child_by_field_name("right")
             if left and right:
                 target = node_text(left, source)
-                value = self._expression(right, environment, source_file, symbol, stack, uncertain)
+                value = self._expression(
+                    right, environment, source_file, symbol, stack, uncertain, branch_guarded
+                )
                 is_augmented = any(
                     not child.is_named and node_text(child, source) != "="
                     for child in node.children
@@ -289,19 +440,25 @@ class TaintAnalyzer:
             if left and right:
                 target = node_text(left, source)
                 right_value = self._expression(
-                    right, environment, source_file, symbol, stack, uncertain
+                    right, environment, source_file, symbol, stack, uncertain, branch_guarded
                 )
                 value = combine([environment.get(target, Value()), right_value])
                 environment[target] = value
                 return value
         if node.type in {"anonymous_function", "arrow_function"}:
-            return self._closure(node, environment, source_file, symbol, stack, uncertain)
+            return self._closure(
+                node, environment, source_file, symbol, stack, uncertain, branch_guarded
+            )
         if node.type == "print_intrinsic":
             values = [
-                self._expression(child, environment, source_file, symbol, stack, uncertain)
+                self._expression(
+                    child, environment, source_file, symbol, stack, uncertain, branch_guarded
+                )
                 for child in node.named_children
             ]
-            self._sink(node, source_file, symbol, "CWE-79", combine(values), uncertain)
+            self._sink(
+                node, source_file, symbol, "CWE-79", combine(values), uncertain, branch_guarded
+            )
             return Value()
         if node.type in {
             "method_invocation",
@@ -310,7 +467,9 @@ class TaintAnalyzer:
             "nullsafe_member_call_expression",
             "scoped_call_expression",
         }:
-            return self._call(node, environment, source_file, symbol, stack, uncertain)
+            return self._call(
+                node, environment, source_file, symbol, stack, uncertain, branch_guarded
+            )
         if node.type == "eval_expression":
             self._diagnose(node, source_file, "Dynamic eval semantics are unresolved")
             return Value(incomplete=True)
@@ -321,15 +480,19 @@ class TaintAnalyzer:
             "require_once_expression",
         }:
             values = [
-                self._expression(child, environment, source_file, symbol, stack, uncertain)
+                self._expression(
+                    child, environment, source_file, symbol, stack, uncertain, branch_guarded
+                )
                 for child in node.named_children
             ]
             value = combine(values)
-            self._sink(node, source_file, symbol, "CWE-22", value, True)
+            self._sink(node, source_file, symbol, "CWE-22", value, True, branch_guarded)
             return value
         return combine(
             [
-                self._expression(child, environment, source_file, symbol, stack, uncertain)
+                self._expression(
+                    child, environment, source_file, symbol, stack, uncertain, branch_guarded
+                )
                 for child in node.named_children
             ]
         )
@@ -342,6 +505,7 @@ class TaintAnalyzer:
         symbol: str,
         stack: tuple[str, ...],
         uncertain: bool,
+        branch_guarded: bool = False,
     ) -> Value:
         """Analyze a closure or arrow function body without tainting the callback object."""
         source = source_file.source
@@ -373,9 +537,13 @@ class TaintAnalyzer:
         body = node.child_by_field_name("body")
         if body is not None:
             if node.type == "arrow_function":
-                self._expression(body, closure_env, source_file, symbol, stack, uncertain)
+                self._expression(
+                    body, closure_env, source_file, symbol, stack, uncertain, branch_guarded
+                )
             else:
-                self._statement(body, closure_env, source_file, symbol, stack, uncertain)
+                self._statement(
+                    body, closure_env, source_file, symbol, stack, uncertain, branch_guarded
+                )
         return Value()
 
     def _call_name(self, node: Node, source: bytes) -> tuple[str, str | None]:
@@ -416,6 +584,7 @@ class TaintAnalyzer:
         symbol: str,
         stack: tuple[str, ...],
         uncertain: bool,
+        branch_guarded: bool = False,
     ) -> Value:
         """Propagate taint through real calls and record matching sinks."""
         source = source_file.source
@@ -423,7 +592,9 @@ class TaintAnalyzer:
         arguments_node = node.child_by_field_name("arguments")
         arguments = (
             [
-                self._expression(child, environment, source_file, symbol, stack, uncertain)
+                self._expression(
+                    child, environment, source_file, symbol, stack, uncertain, branch_guarded
+                )
                 for child in arguments_node.named_children
             ]
             if arguments_node
@@ -432,6 +603,32 @@ class TaintAnalyzer:
         source_value = self.semantics.source_call(name, receiver, node, source_file, self._location)
         if source_value is not None:
             return source_value
+        if (
+            self.view.language == "php"
+            and not receiver
+            and name.lower() == "extract"
+            and arguments
+        ):
+            if arguments[0].sources:
+                step = self._location(node, source_file, "call")
+                extracted = arguments[0].with_step(step)
+                arg_texts = (
+                    [node_text(child, source) for child in arguments_node.named_children]
+                    if arguments_node
+                    else []
+                )
+                skip_existing = len(arg_texts) >= 2 and "EXTR_SKIP" in arg_texts[1]
+                if not skip_existing:
+                    for key in [
+                        k
+                        for k, val in environment.items()
+                        if k != _EXTRACTED_ENV_KEY and not val.sources
+                    ]:
+                        del environment[key]
+                environment[_EXTRACTED_ENV_KEY] = combine(
+                    [environment.get(_EXTRACTED_ENV_KEY, Value()), extracted]
+                )
+            return Value()
         evaluate_call = getattr(self.semantics, "evaluate_call", None)
         if callable(evaluate_call):
             arg_texts = (
@@ -452,7 +649,9 @@ class TaintAnalyzer:
             return combine(arguments)
         cwe = self.semantics.sink_cwe(name, receiver, node.type)
         if cwe:
-            self._sink(node, source_file, symbol, cwe, combine(arguments), uncertain)
+            self._sink(
+                node, source_file, symbol, cwe, combine(arguments), uncertain, branch_guarded
+            )
         qualified = f"{receiver}.{name}" if receiver else name
         definitions = self._resolve_call(
             name, receiver, source_file, symbol, len(arguments), node.type
@@ -467,7 +666,7 @@ class TaintAnalyzer:
             passed = [
                 argument.with_step(step) if argument.sources else argument for argument in arguments
             ]
-            return self._function(definitions[0], passed, stack, uncertain)
+            return self._function(definitions[0], passed, stack, uncertain, branch_guarded)
         if not cwe and any(argument.sources for argument in arguments):
             self._diagnose(node, source_file, f"Unresolved call with tainted input: {qualified}")
             step = self._location(node, source_file, "call")
@@ -489,6 +688,7 @@ class TaintAnalyzer:
         cwe: str,
         value: Value,
         uncertain: bool,
+        branch_guarded: bool = False,
     ) -> None:
         """Emit a candidate only when a real source reaches a recognized sink."""
         if not value.sources:
@@ -504,9 +704,22 @@ class TaintAnalyzer:
         elif cwe in value.sanitized:
             return
         location = self._location(node, source_file, "sink")
-        incomplete = uncertain or value.incomplete
+        truly_incomplete = uncertain or value.incomplete
+        is_branch_guarded = branch_guarded or value.branch_guarded
+        incomplete = truly_incomplete or is_branch_guarded
+        if truly_incomplete:
+            unresolved = [{"reason": "unresolved_call_or_limit", **location}]
+        elif is_branch_guarded:
+            unresolved = [{"reason": "conditional_branch_guard", **location}]
+        else:
+            unresolved = []
         entry_context_fn = getattr(self.semantics, "entry_context", None)
-        entry_context = entry_context_fn(value.sources) if callable(entry_context_fn) else None
+        entry_context = None
+        if callable(entry_context_fn):
+            try:
+                entry_context = entry_context_fn(value.sources, value.parameter_hints)
+            except TypeError:
+                entry_context = entry_context_fn(value.sources)
         self.result.findings.append(
             Finding(
                 language=self.view.language,
@@ -530,7 +743,7 @@ class TaintAnalyzer:
                 ],
                 evidence=[*value.sources, location],
                 paths=[{"steps": [*value.steps, location], "complete": not incomplete}],
-                unresolved=[{"reason": "branch or call limit", **location}] if incomplete else [],
+                unresolved=unresolved,
                 entry_context=entry_context,
                 provenance=[
                     {

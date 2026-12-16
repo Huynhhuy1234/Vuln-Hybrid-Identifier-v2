@@ -6,8 +6,12 @@ import re
 
 from module_ai_agent.schemas import TestPlan
 from module_sandbox.config.settings import Settings
+from module_sandbox.input.plan_adapter import is_blocking_prerequisite, parse_http_setup
 from module_sandbox.sandbox.lab_registry import LabConfig
 from module_sandbox.validation.target_policy import validate_target
+
+_PRIMARY_PARAM_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,63}")
+_AUX_PARAM_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_.\-]{0,63}")
 
 SQL_COMMENT = re.compile(r"/\*[\s\S]*?\*/")
 UNSAFE_INPUT = re.compile(
@@ -55,8 +59,29 @@ def admit_plan(plan: TestPlan, lab: LabConfig, settings: Settings) -> str | None
         validate_target(plan.target.method, plan.target.route, lab)
     except ValueError as exc:
         return str(exc)
-    if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,63}", plan.target.parameter):
+    if not _PRIMARY_PARAM_RE.fullmatch(plan.target.parameter):
         return "invalid_parameter"
+    for raw_prereq in plan.prerequisites:
+        if is_blocking_prerequisite(raw_prereq):
+            return "prerequisite_unsatisfied"
+        try:
+            setup_spec = parse_http_setup(raw_prereq)
+        except ValueError as exc:
+            return str(exc)
+        if setup_spec is not None:
+            try:
+                validate_target(setup_spec.method, setup_spec.route, lab)
+            except ValueError as exc:
+                return str(exc)
+            setup_bytes = 0
+            for key, val in setup_spec.inputs:
+                if not _AUX_PARAM_RE.fullmatch(key):
+                    return "invalid_parameter"
+                if _is_unsafe_input(val):
+                    return "unsafe_or_oversized_input"
+                setup_bytes += len(val.encode("utf-8"))
+            if setup_bytes > settings.max_request_bytes:
+                return "unsafe_or_oversized_input"
     if (
         len(plan.test_cases) < 2
         or plan.test_cases[0].kind != "baseline"
@@ -65,9 +90,15 @@ def admit_plan(plan: TestPlan, lab: LabConfig, settings: Settings) -> str | None
         return "missing_target_or_test_fields"
     known = {item.evidence_id for item in plan.evidence_catalog}
     for case in plan.test_cases:
-        if set(case.input) != {plan.target.parameter} or not set(case.evidence_ids) <= known:
+        if plan.target.parameter not in case.input or not set(case.evidence_ids) <= known:
             return "invalid_test_fields"
-        value = case.input[plan.target.parameter]
-        if _is_unsafe_input(value) or len(value.encode("utf-8")) > settings.max_request_bytes:
+        total_bytes = 0
+        for key, value in case.input.items():
+            if not _AUX_PARAM_RE.fullmatch(key):
+                return "invalid_parameter"
+            if _is_unsafe_input(value):
+                return "unsafe_or_oversized_input"
+            total_bytes += len(value.encode("utf-8"))
+        if total_bytes > settings.max_request_bytes:
             return "unsafe_or_oversized_input"
     return None

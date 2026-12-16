@@ -2,12 +2,25 @@
 
 from __future__ import annotations
 
+import re
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Any, Protocol
 
 import httpx
+
+_HEADER_CONTROL_RE = re.compile(r"[\x00-\x1f\x7f]")
+
+
+def _sanitize_content_type(raw: str | None) -> str | None:
+    """Return a bounded, control-character-free Content-Type header value."""
+    if not raw:
+        return None
+    cleaned = _HEADER_CONTROL_RE.sub("", raw).strip()
+    if not cleaned:
+        return None
+    return cleaned[:128]
 
 
 @dataclass(frozen=True)
@@ -18,6 +31,7 @@ class TransportResult:
     body: bytes
     elapsed_ms: float
     truncated: bool
+    content_type: str | None = None
 
 
 class Transport(Protocol):
@@ -34,6 +48,7 @@ class Transport(Protocol):
         value: str,
         timeout_seconds: float,
         max_response_bytes: int,
+        extra_params: Mapping[str, str] | None = None,
     ) -> TransportResult:
         """Send one request without following redirects."""
 
@@ -76,15 +91,16 @@ class HttpxTransport:
         value: str,
         timeout_seconds: float,
         max_response_bytes: int,
+        extra_params: Mapping[str, str] | None = None,
     ) -> TransportResult:
         """Send one bounded form or query request and stream at most N+1 bytes."""
         if self._client is None:
             raise RuntimeError("transport session is not open")
         if timeout_seconds <= 0:
             raise httpx.ReadTimeout("request timeout budget exhausted")
-        options: dict[str, Any] = (
-            {"params": {parameter: value}} if method == "GET" else {"data": {parameter: value}}
-        )
+        payload: dict[str, str] = dict(extra_params) if extra_params else {}
+        payload[parameter] = value
+        options: dict[str, Any] = {"params": payload} if method == "GET" else {"data": payload}
         started = self._clock()
         with self._client.stream(method, url, timeout=timeout_seconds, **options) as response:
             chunks = bytearray()
@@ -103,6 +119,7 @@ class HttpxTransport:
                 bytes(chunks[:max_response_bytes]),
                 max(0.0, elapsed * 1000),
                 len(chunks) > max_response_bytes,
+                content_type=_sanitize_content_type(response.headers.get("content-type")),
             )
 
     def close(self) -> None:

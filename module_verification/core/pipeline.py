@@ -15,6 +15,7 @@ from module_verification.evidence.normalizer import normalize, sanitize_text
 from module_verification.evidence.provenance import classify_provenance
 from module_verification.input.correlator import CorrelatedFinding, correlate
 from module_verification.input.loader import LoadedInputs, load_inputs
+from module_verification.monitoring.provider import extract_lab_sql_oracle
 from module_verification.reporting.metrics import verdict_counts
 from module_verification.schemas.contracts import (
     ObservationSummary,
@@ -114,15 +115,50 @@ def _finding(join: CorrelatedFinding, trace: ExecutionEnvelope) -> VerifiedFindi
         for probe_record, probe_obs in probe_pairs:
             comp = compare(baseline, probe_obs)
             assess = None
+            effective_provenance = provenance
+            effective_comp = comp
+            oracle = None
+            if (
+                cwe_id == "CWE-89"
+                and plan is not None
+                and baseline is not None
+                and (comp.comparable or comp.reasons == ("truncated_capture",))
+            ):
+                oracle = extract_lab_sql_oracle(trace, baseline, probe_obs)
+                if oracle is not None:
+                    effective_provenance = "real_lab"
+                    if not comp.comparable and comp.reasons == ("truncated_capture",):
+                        effective_comp = compare(
+                            baseline,
+                            probe_obs,
+                        )
+                        from module_verification.evidence.comparator import Comparison
+
+                        effective_comp = Comparison(
+                            True,
+                            baseline.status_code != probe_obs.status_code,
+                            baseline.body_sha256 != probe_obs.body_sha256,
+                            probe_obs.elapsed_ms - baseline.elapsed_ms
+                            if probe_obs.elapsed_ms is not None
+                            and baseline.elapsed_ms is not None
+                            else None,
+                            (),
+                        )
             if (
                 cwe_id is not None
                 and cwe_id in RULES
                 and plan is not None
                 and baseline is not None
-                and comp.comparable
+                and effective_comp.comparable
             ):
                 context = RuleContext(
-                    trace.run_id, candidate.id, plan.plan_id, baseline, probe_obs, comp
+                    trace.run_id,
+                    candidate.id,
+                    plan.plan_id,
+                    baseline,
+                    probe_obs,
+                    effective_comp,
+                    oracle=oracle,
                 )
                 assess = RULES[cwe_id](context)
             dec = decide(
@@ -130,14 +166,14 @@ def _finding(join: CorrelatedFinding, trace: ExecutionEnvelope) -> VerifiedFindi
                 readiness=plan.readiness if plan else None,
                 baseline_status=baseline.status if baseline else None,
                 probe_status=probe_obs.status,
-                comparison=comp,
+                comparison=effective_comp,
                 assessment=assess,
-                provenance=provenance,
+                provenance=effective_provenance,
                 runtime_record_error=record_defect or unrecorded_failure,
                 probe_transport_error=probe_record.transport_error is not None,
                 cwe_status=cwe_status,
             )
-            evaluations.append((probe_obs, comp, assess, dec))
+            evaluations.append((probe_obs, effective_comp, assess, dec))
 
         top_verdict_rank = max(_VERDICT_PRIORITY[item[3].verdict] for item in evaluations)
         winners = [
@@ -242,10 +278,17 @@ def verify(
     digest = hashlib.sha256(
         "".join(inputs.hashes[name] for name in sorted(inputs.hashes)).encode()
     ).hexdigest()
-    limitations = [
-        "Module 3 has no trusted CWE-specific browser, database, process or file oracle.",
-        "HTTP and application log observations alone cannot establish verification.",
-    ]
+    has_verified = any(item.verdict == "verified" for item in findings)
+    if has_verified:
+        limitations = [
+            "Only instrumented lab oracles (e.g., DB error telemetry) can establish verification; "
+            "uninstrumented CWE classes remain inconclusive without a dedicated oracle.",
+        ]
+    else:
+        limitations = [
+            "Module 3 has no trusted CWE-specific browser, database, process or file oracle.",
+            "HTTP and application log observations alone cannot establish verification.",
+        ]
     if inputs.traces.execution_mode == "dry_run":
         limitations.append("Dry run made no HTTP requests; skipped probes are not tested.")
     if classify_provenance(inputs.traces) == "unknown":

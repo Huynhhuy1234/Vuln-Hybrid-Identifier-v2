@@ -8,6 +8,7 @@ import re
 from module_ai_agent.input.intake import CandidateContext, redact_data
 from module_ai_agent.llm.providers import Provider, ProviderError
 from module_ai_agent.schemas import ReasoningResult
+from module_ai_agent.schemas.contracts import is_branch_guarded_static_candidate
 
 PROMPT_VERSION = "reasoning-v2"
 
@@ -18,7 +19,11 @@ REASONING_INSTRUCTIONS = (
     "Distinguish observed facts from hypotheses. Cite only listed evidence_id values. "
     "For hypotheses, use origin='static' only for CWEs listed in cwe_hypotheses, and "
     "origin='ai' only when exploratory is true and supported by cited source evidence. "
-    "Keep incomplete paths, empty paths, guards/sanitizers, and unresolved calls uncertain. "
+    "Keep truly incomplete paths (unresolved calls, missing entry context), empty paths, "
+    "and guards/sanitizers uncertain. When a candidate has a resolved static source-to-sink "
+    "path with valid entry_context and its only unresolved item is 'conditional_branch_guard' "
+    "(no unresolved calls or sanitizers), set disposition='plausible' so the authorized sandbox "
+    "can verify branch reachability at runtime. "
     "Never claim runtime execution, verification, or exploitation."
 )
 
@@ -54,6 +59,7 @@ def reason(
             "evidence": [item.model_dump() for item in context.evidence],
             "paths": [item.model_dump() for item in candidate.paths],
             "unresolved": candidate.unresolved,
+            "entry_context": candidate.entry_context,
             "excerpts": list(context.excerpts),
             "limitations": list(context.limitations),
             "has_essential_source_error": context.has_essential_source_error,
@@ -77,11 +83,17 @@ def reason(
             raise ProviderError("Reasoning invented a Module 1 CWE")
         if claim.origin == "ai" and (not exploratory or not result.supporting_evidence_ids):
             raise ProviderError("Ungrounded exploratory hypothesis")
+    branch_guarded_only = is_branch_guarded_static_candidate(candidate)
     if (
-        candidate.analysis_status != "suspected"
-        or not candidate.paths
-        or any(not item.complete for item in candidate.paths)
-        or candidate.unresolved
+        (
+            not branch_guarded_only
+            and (
+                candidate.analysis_status != "suspected"
+                or not candidate.paths
+                or any(not item.complete for item in candidate.paths)
+                or candidate.unresolved
+            )
+        )
         or context.has_essential_source_error
         or not result.supporting_evidence_ids
         or not any(item.kind == "static" for item in candidate.signals)

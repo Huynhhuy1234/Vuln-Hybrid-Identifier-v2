@@ -23,7 +23,13 @@ Location = Callable[[Node, SourceFile, str], dict[str, Any]]
 INPUT_SUPERGLOBALS = {"$_GET", "$_POST", "$_REQUEST", "$_COOKIE", "$_FILES"}
 SERVER_SOURCE_KEYS = {"REQUEST_URI", "QUERY_STRING"}
 MEMBER_CALL_TYPES = {"member_call_expression", "nullsafe_member_call_expression"}
-REST_SOURCE_METHODS = {"get_param", "get_params", "get_json_params"}
+REST_SOURCE_METHODS = {
+    "get_param",
+    "get_params",
+    "get_query_params",
+    "get_body_params",
+    "get_json_params",
+}
 MEMBER_SQL_SINKS = {"query", "exec", "get_results", "get_row", "get_var", "get_col"}
 SANITIZERS: dict[str, str] = {
     "htmlspecialchars": "CWE-79",
@@ -57,6 +63,8 @@ PASSTHROUGH_FUNCTIONS = {
     "stripslashes_deep",
     "sanitize_text_field",
     "realpath",
+    "wp_parse_args",
+    "shortcode_atts",
 }
 NON_PROPAGATING_CALLS = {
     "isset",
@@ -82,6 +90,7 @@ _SUPERGLOBAL_PARAM_RE = re.compile(r"^\$_(GET|POST|REQUEST)\s*\[\s*(['\"])([^'\"
 _HTTP_METHODS = {"GET": "GET", "POST": "POST", "REQUEST": "ANY"}
 _WPDB_PLACEHOLDER_RE = re.compile(r"(?<!%)%(?:\d+\$)?[sdfi]")
 _REST_PARAM_RE = re.compile(r"->\s*get_param\s*\(\s*(['\"])([^'\"]+)\1\s*\)$")
+_PARAM_HINT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,63}$")
 _REST_SERVER_METHODS = {
     "READABLE": "GET",
     "CREATABLE": "POST",
@@ -244,6 +253,8 @@ class PhpTaintSemantics:
             return value
         if not receiver and name in NON_PROPAGATING_CALLS:
             return Value()
+        if not receiver and name.lower() == "date" and arguments and not arguments[0].sources:
+            return Value()
         return None
 
     def sanitizer(self, name: str) -> str | None:
@@ -273,7 +284,9 @@ class PhpTaintSemantics:
             return "CWE-22"
         return None
 
-    def entry_context(self, sources: list[dict[str, Any]]) -> dict[str, Any] | None:
+    def entry_context(
+        self, sources: list[dict[str, Any]], parameter_hints: Iterable[str] = ()
+    ) -> dict[str, Any] | None:
         """Extract HTTP entry metadata from REST callbacks and direct superglobal accesses."""
         rest_matched: set[tuple[str, str, str | None]] = set()
         matched: set[tuple[str, str]] = set()
@@ -302,11 +315,29 @@ class PhpTaintSemantics:
             if len(candidates) != 1:
                 return None
             route, method, parameter = next(iter(candidates))
+            if parameter is not None:
+                return {
+                    "entry_type": "http",
+                    "method": method,
+                    "route": route,
+                    "parameter": parameter,
+                    "basis": "register_rest_route callback",
+                }
+            hints: list[str] = []
+            for hint in parameter_hints:
+                if (
+                    isinstance(hint, str)
+                    and _PARAM_HINT_RE.fullmatch(hint)
+                    and hint not in hints
+                ):
+                    hints.append(hint)
             return {
                 "entry_type": "http",
                 "method": method,
                 "route": route,
-                "parameter": parameter,
+                "parameter": None,
+                "parameter_mode": "dynamic",
+                "parameter_candidates": hints,
                 "basis": "register_rest_route callback",
             }
         if len(matched) != 1:
@@ -488,6 +519,20 @@ class PhpTaintSemantics:
                 item
                 for item in self.view.resolve(name, arity)
                 if "\\" in name or item.symbol == name
+            ]
+        if not definitions and "\\" not in name:
+            lowered = name.lower()
+            definitions = [
+                item
+                for key, group in self.view.functions.items()
+                if key.lower() == lowered
+                for item in group
+                if item.symbol.lower() == lowered
+                and (
+                    (item.min_arity if item.min_arity is not None else len(item.parameters))
+                    <= arity
+                    <= len(item.parameters)
+                )
             ]
         return [
             item

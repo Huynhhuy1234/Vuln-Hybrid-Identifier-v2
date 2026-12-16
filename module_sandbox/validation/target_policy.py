@@ -41,6 +41,9 @@ def validate_target(method: str, route: str, lab: LabConfig) -> tuple[str, str]:
         or decoded != route
     ):
         raise TargetPolicyError("unsafe_route")
-    if route not in lab.allowed_routes:
+    if route not in lab.allowed_routes and not any(
+        route.startswith(prefix) and len(route) > len(prefix)
+        for prefix in lab.allowed_route_prefixes
+    ):
         raise TargetPolicyError("route_not_allowlisted")
     return upper, route

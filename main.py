@@ -102,16 +102,11 @@ def _build_parser() -> argparse.ArgumentParser:
         default="php-mini-lab",
         help="Module 3 allowlisted lab ID (default: php-mini-lab)",
     )
-    gate = run.add_mutually_exclusive_group()
-    gate.add_argument(
-        "--dry-run",
-        action="store_true",
-        help="Run Module 3 offline without Docker (default)",
-    )
-    gate.add_argument(
-        "--allow-docker",
-        action="store_true",
-        help="Explicitly opt in to Module 3 live Docker execution",
+    run.add_argument(
+        "--mount-source",
+        type=Path,
+        default=None,
+        help="Optional host directory mounted read-only into an allow_mount lab",
     )
 
     # Delegated stage and Module 1 compatibility subcommands (for --help visibility)
@@ -186,7 +181,7 @@ def _run_pipeline(args: argparse.Namespace) -> int:
     if code != 0 or args.stop_after == "m2":
         return code
 
-    # Stage 3: Bounded sandbox execution (defaults to offline --dry-run)
+    # Stage 3: Bounded Docker sandbox execution
     m3_argv = [
         "run",
         "--plans",
@@ -196,10 +191,17 @@ def _run_pipeline(args: argparse.Namespace) -> int:
         "--output",
         str(trace_path),
     ]
-    if args.allow_docker:
-        m3_argv.append("--allow-docker")
-    else:
-        m3_argv.append("--dry-run")
+    mount_source = args.mount_source
+    if mount_source is None:
+        from module_sandbox.sandbox.lab_registry import get_lab
+
+        try:
+            if get_lab(args.lab).allow_mount:
+                mount_source = args.project
+        except ValueError:
+            pass
+    if mount_source is not None:
+        m3_argv.extend(["--mount-source", str(mount_source)])
 
     code = m3_cli.main(m3_argv)
     if code != 0 or args.stop_after == "m3":

@@ -29,8 +29,9 @@ def schedule(
         if reason:
             rejected[plan.plan_id] = reason
             continue
-        if len(tasks) + len(plan.test_cases) > settings.max_tests:
+        planned = adapt_plan(plan, len(tasks))
+        if len(tasks) + len(planned) > settings.max_tests:
             rejected[plan.plan_id] = "test_budget_exceeded"
             continue
-        tasks.extend(adapt_plan(plan, len(tasks)))
+        tasks.extend(planned)
     return tasks, rejected

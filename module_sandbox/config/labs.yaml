@@ -38,6 +38,28 @@
         "/wp-json/bookstore/v1/books/export"
       ],
       "allowed_methods": ["GET", "POST"]
+    },
+    "wp-plugin-lab": {
+      "build_context": "labs/wp-plugin-lab",
+      "image_ref": "vuln-hybrid/wp-plugin-lab:1.0",
+      "prebuilt": true,
+      "container_port": 8080,
+      "health_path": "/health.php",
+      "health_expect": "ok",
+      "health_timeout_seconds": 30.0,
+      "mem_limit": "512m",
+      "tmpfs_size": "64m",
+      "pids_limit": 64,
+      "allow_mount": true,
+      "mount_target": "/var/www/html/wp-content/plugins/target-plugin",
+      "allowed_routes": [
+        "/",
+        "/wp-admin/admin-ajax.php"
+      ],
+      "allowed_route_prefixes": [
+        "/wp-json/"
+      ],
+      "allowed_methods": ["GET", "POST"]
     }
   }
 }
