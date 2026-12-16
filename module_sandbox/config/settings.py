@@ -10,7 +10,7 @@ class Settings(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    max_plan_bytes: int = Field(default=2 * 1024 * 1024, gt=0, le=2 * 1024 * 1024)
+    max_plan_bytes: int = Field(default=16 * 1024 * 1024, gt=0, le=32 * 1024 * 1024)
     max_tests: int = Field(default=20, gt=0, le=100)
     max_request_bytes: int = Field(default=1024, gt=0, le=1024)
     max_response_bytes: int = Field(default=4096, gt=0, le=4096)

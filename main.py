@@ -59,6 +59,12 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Module 1 glob pattern to exclude (repeatable)",
     )
     run.add_argument("--timeout", type=float, default=None, help="Module 1 scan timeout in seconds")
+    run.add_argument(
+        "--max-ml-candidates",
+        type=int,
+        default=None,
+        help="Module 1 cap on ML-only candidates per language (default: 100, 0 = unlimited)",
+    )
     # Module 2 options
     run.add_argument(
         "--provider",
@@ -147,6 +153,8 @@ def _run_pipeline(args: argparse.Namespace) -> int:
         m1_argv.extend(["--ignore", pattern])
     if args.timeout is not None:
         m1_argv.extend(["--timeout", str(args.timeout)])
+    if args.max_ml_candidates is not None:
+        m1_argv.extend(["--max-ml-candidates", str(args.max_ml_candidates)])
 
     code = m1_cli.main(m1_argv)
     if code != 0 or args.stop_after == "m1":

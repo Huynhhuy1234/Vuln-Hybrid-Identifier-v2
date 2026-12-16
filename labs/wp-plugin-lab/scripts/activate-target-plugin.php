@@ -13,11 +13,20 @@ $_SERVER['REQUEST_METHOD']  = 'GET';
 $plugin_dir = '/var/www/html/wp-content/plugins/target-plugin';
 $candidates = glob($plugin_dir . '/*.php') ?: [];
 $entry_file = null;
+$required_plugins = [];
 
 foreach ($candidates as $file) {
     $head = @file_get_contents($file, false, null, 0, 8192);
     if ($head !== false && preg_match('/^\s*\*?\s*Plugin Name\s*:/mi', $head)) {
         $entry_file = 'target-plugin/' . basename($file);
+        if (preg_match('/^\s*\*?\s*Requires Plugins\s*:\s*(.+)$/mi', $head, $m)) {
+            foreach (explode(',', $m[1]) as $slug) {
+                $slug = trim($slug);
+                if ($slug !== '') {
+                    $required_plugins[] = $slug;
+                }
+            }
+        }
         break;
     }
 }
@@ -29,6 +38,20 @@ if ($entry_file === null) {
 
 require_once '/var/www/html/wp-load.php';
 require_once '/var/www/html/wp-admin/includes/plugin.php';
+
+foreach ($required_plugins as $dep_slug) {
+    $dep_file = $dep_slug . '/' . $dep_slug . '.php';
+    if (file_exists('/var/www/html/wp-content/plugins/' . $dep_file)) {
+        $dep_res = activate_plugin($dep_file, '', false, true);
+        if (is_wp_error($dep_res)) {
+            fwrite(STDERR, "[WP_LAB_ENV] dependency_activation_failed={$dep_slug}: " . $dep_res->get_error_message() . "\n");
+        } else {
+            fwrite(STDOUT, "wp-plugin-lab: activated dependency {$dep_file}\n");
+        }
+    } else {
+        fwrite(STDERR, "[WP_LAB_ENV] missing_dependency={$dep_slug}\n");
+    }
+}
 
 $result = activate_plugin($entry_file, '', false, true);
 if (is_wp_error($result)) {

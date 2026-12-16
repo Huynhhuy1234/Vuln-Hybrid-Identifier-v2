@@ -25,10 +25,11 @@ def scan_project(
     max_bytes: int = 2_000_000,
     max_total_bytes: int = 50_000_000,
     timeout_seconds: float = 30.0,
+    max_ml_candidates: int = 100,
 ) -> dict[str, Any]:
     """Produce one Candidate V2 envelope for registered source languages."""
-    deadline = time.monotonic() + timeout_seconds
     registry = LanguageRegistry.discover()
+    discovery_timeout = timeout_seconds
     inventory = discover(
         project,
         registry=registry,
@@ -36,8 +37,19 @@ def scan_project(
         max_files=max_files,
         max_bytes=max_bytes,
         max_total_bytes=max_total_bytes,
-        timeout_seconds=timeout_seconds,
+        timeout_seconds=discovery_timeout,
     )
+    total_discovered = sum(len(group) for group in inventory.files.values())
+    # Scale phase budgets for large multi-hundred-file projects unless caller set a strict small timeout.
+    if timeout_seconds >= 10.0 and total_discovered > 200:
+        effective_timeout = max(timeout_seconds, min(300.0, 30.0 + 0.08 * total_discovered))
+    else:
+        effective_timeout = timeout_seconds
+    # Reserve separate phase budgets so parsing/indexing cannot starve analysis or ML.
+    index_budget = effective_timeout * 0.45
+    analysis_budget = effective_timeout * 0.40
+    ml_budget = effective_timeout * 0.15
+    overall_deadline = time.monotonic() + effective_timeout
     findings = []
     diagnostics: list[Diagnostic] = inventory.diagnostics[:]
     diagnostics.extend(Diagnostic("plugin", error, "error") for error in registry.errors)
@@ -66,7 +78,7 @@ def scan_project(
         if not files:
             ml_status[language] = "not_applicable"
             continue
-        if time.monotonic() > deadline:
+        if time.monotonic() > overall_deadline:
             diagnostics.append(
                 Diagnostic(
                     "analysis",
@@ -80,8 +92,10 @@ def scan_project(
             continue
         try:
             if isinstance(plugin, SourcePlugin):
-                view = plugin.build_index(inventory.root, files, deadline=deadline)
-                static = plugin.analyze(view, deadline=deadline)
+                index_deadline = min(overall_deadline, time.monotonic() + index_budget)
+                view = plugin.build_index(inventory.root, files, deadline=index_deadline)
+                analysis_deadline = min(overall_deadline, time.monotonic() + analysis_budget)
+                static = plugin.analyze(view, deadline=analysis_deadline)
             else:
                 view = plugin.build_index(inventory.root, files)
                 static = plugin.analyze(view)
@@ -134,7 +148,7 @@ def scan_project(
         if sast_only or not getattr(plugin, "ml_enabled", False):
             ml_status[language] = "disabled"
             continue
-        if time.monotonic() > deadline:
+        if time.monotonic() > overall_deadline:
             diagnostics.append(
                 Diagnostic(
                     "ml",
@@ -146,6 +160,7 @@ def scan_project(
             )
             ml_status[language] = "timeout"
             continue
+        _ = ml_budget
         try:
             bundle = load_model(
                 models_root,
@@ -170,7 +185,26 @@ def scan_project(
             ml_status[language] = status
         else:
             ml_status[language] = "available"
-            findings.extend(ml_result.findings)
+            ml_findings = list(ml_result.findings)
+            if max_ml_candidates > 0 and len(ml_findings) > max_ml_candidates:
+                total_ml = len(ml_findings)
+                ml_findings.sort(
+                    key=lambda item: (
+                        -(float(item.signals[0].get("score") or 0.0) if item.signals else 0.0),
+                        str(item.anchor.get("file_path") or ""),
+                        int(item.anchor.get("start_line") or 0),
+                    )
+                )
+                ml_findings = ml_findings[:max_ml_candidates]
+                diagnostics.append(
+                    Diagnostic(
+                        "ml",
+                        f"Capped ML findings to top {max_ml_candidates} of {total_ml}",
+                        "info",
+                        language,
+                    )
+                )
+            findings.extend(ml_findings)
             diagnostics.extend(ml_result.diagnostics)
     for finding in findings:
         if finding.language not in registry.plugins:

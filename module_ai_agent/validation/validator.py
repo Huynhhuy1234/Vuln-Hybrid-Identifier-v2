@@ -15,7 +15,8 @@ from module_ai_agent.schemas import (
 from module_ai_agent.schemas.contracts import is_branch_guarded_static_candidate
 
 SQL_COMMENT = re.compile(r"/\*[\s\S]*?\*/")
-PARAM_NAME_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,63}$")
+PARAM_NAME_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_-]{0,47}(?:\[[A-Za-z0-9_-]{1,32}\])?$")
+_WP_ADMIN_LOGIN_SETUP = "HTTP_SETUP:POST /wp-login.php log=admin&pwd=admin&wp-submit=Log+In&testcookie=1"
 _ROUTE_UNSAFE_RE = re.compile(r"(?i)(?:://|//|\.\.|%2e|[?#\\]|[\x00-\x1f\x7f])")
 _DYNAMIC_SOURCE_MARKERS = (
     "get_params(",
@@ -188,17 +189,59 @@ def validate_plan(
     if len({case.test_id for case in draft.test_cases}) != len(draft.test_cases):
         raise PlanValidationError("Duplicate test case ID")
 
-    for index, case in enumerate(draft.test_cases, 1):
-        if case.test_id != f"TEST-{index:03d}":
-            raise PlanValidationError("Test case IDs must be deterministic")
-        if not set(case.evidence_ids).issubset(allowed_ids):
-            raise PlanValidationError("Test case cites unknown evidence ID")
-        if not draft.target.parameter or set(case.input) != {draft.target.parameter}:
-            raise PlanValidationError("Test input does not match known parameter")
-        if any(_is_blocked_payload(value) for value in case.input.values()):
-            raise PlanValidationError("Test input violates safety limits")
-        if len(case.expected_observation) > 500:
-            raise PlanValidationError("Expected observation exceeds limit")
+    raw_fixed = known.get("fixed_params")
+    fixed_params: dict[str, str] = (
+        {
+            str(k): str(v)
+            for k, v in raw_fixed.items()
+            if isinstance(k, str) and isinstance(v, str) and PARAM_NAME_RE.fullmatch(k)
+        }
+        if isinstance(raw_fixed, dict)
+        else {}
+    )
+    allowed_input_keys = ({draft.target.parameter} if draft.target.parameter else set()) | set(
+        fixed_params
+    )
+    normalized_cases = []
+    if known.get("route") is None and draft.test_cases and not draft.target.parameter:
+        extra_diagnostics.append(
+            "Discarded generated test cases: entry_context lacks HTTP route and parameter"
+        )
+    else:
+        for index, case in enumerate(draft.test_cases, 1):
+            if case.test_id != f"TEST-{index:03d}":
+                raise PlanValidationError("Test case IDs must be deterministic")
+            if not set(case.evidence_ids).issubset(allowed_ids):
+                raise PlanValidationError("Test case cites unknown evidence ID")
+            if (
+                not draft.target.parameter
+                or draft.target.parameter not in case.input
+                or not set(case.input).issubset(allowed_input_keys)
+            ):
+                if known.get("route") is None:
+                    normalized_cases = []
+                    extra_diagnostics.append(
+                        "Discarded generated test cases: entry_context lacks HTTP route"
+                    )
+                    break
+                raise PlanValidationError("Test input does not match known parameter")
+            merged_input = dict(case.input)
+            for fk, fv in fixed_params.items():
+                if fk in merged_input and merged_input[fk] != fv:
+                    raise PlanValidationError(f"Fixed parameter {fk!r} does not match entry context")
+                merged_input.setdefault(fk, fv)
+            if any(_is_blocked_payload(value) for value in merged_input.values()):
+                raise PlanValidationError("Test input violates safety limits")
+            if len(case.expected_observation) > 500:
+                raise PlanValidationError("Expected observation exceeds limit")
+            normalized_cases.append(case.model_copy(update={"input": merged_input}))
+
+    prerequisites = list(draft.prerequisites)
+    if (
+        known.get("auth_required") is True
+        and not any(p.strip().lower().startswith("http_setup:") for p in prerequisites)
+    ):
+        prerequisites.append(_WP_ADMIN_LOGIN_SETUP)
 
     if draft.test_cases and draft.test_cases[0].kind != "baseline":
         raise PlanValidationError("Baseline test must precede probes")
@@ -277,9 +320,9 @@ def validate_plan(
         readiness=readiness,
         reasoning=reasoning,
         target=resolved_target,
-        prerequisites=draft.prerequisites,
+        prerequisites=prerequisites,
         test_cases=(
-            draft.test_cases
+            normalized_cases
             if readiness != "unsupported" and (static_supported or ai_supported)
             else []
         ),

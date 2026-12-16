@@ -716,8 +716,23 @@ class TaintAnalyzer:
         entry_context_fn = getattr(self.semantics, "entry_context", None)
         entry_context = None
         if callable(entry_context_fn):
+            sink_expr = str(location.get("expression") or "")
+            step_exprs = [str(step.get("expression") or "") for step in reversed(value.steps)]
+
+            def _hint_rank(item: tuple[int, str]) -> tuple[int, int]:
+                idx, hint = item
+                if hint and (f"${hint}" in sink_expr or hint in sink_expr):
+                    return (0, idx)
+                for step_pos, expr in enumerate(step_exprs, 1):
+                    if hint and (f"${hint}" in expr or hint in expr):
+                        return (step_pos, idx)
+                return (len(step_exprs) + 1, idx)
+
+            ranked_hints = [
+                hint for _, hint in sorted(enumerate(value.parameter_hints), key=_hint_rank)
+            ]
             try:
-                entry_context = entry_context_fn(value.sources, value.parameter_hints)
+                entry_context = entry_context_fn(value.sources, ranked_hints)
             except TypeError:
                 entry_context = entry_context_fn(value.sources)
         self.result.findings.append(

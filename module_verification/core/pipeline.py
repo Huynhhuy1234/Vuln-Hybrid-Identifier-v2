@@ -15,7 +15,7 @@ from module_verification.evidence.normalizer import normalize, sanitize_text
 from module_verification.evidence.provenance import classify_provenance
 from module_verification.input.correlator import CorrelatedFinding, correlate
 from module_verification.input.loader import LoadedInputs, load_inputs
-from module_verification.monitoring.provider import extract_lab_sql_oracle
+from module_verification.monitoring.provider import extract_lab_oracle
 from module_verification.reporting.metrics import verdict_counts
 from module_verification.schemas.contracts import (
     ObservationSummary,
@@ -119,12 +119,13 @@ def _finding(join: CorrelatedFinding, trace: ExecutionEnvelope) -> VerifiedFindi
             effective_comp = comp
             oracle = None
             if (
-                cwe_id == "CWE-89"
+                cwe_id is not None
+                and cwe_id in RULES
                 and plan is not None
                 and baseline is not None
                 and (comp.comparable or comp.reasons == ("truncated_capture",))
             ):
-                oracle = extract_lab_sql_oracle(trace, baseline, probe_obs)
+                oracle = extract_lab_oracle(cwe_id, trace, baseline, probe_obs)
                 if oracle is not None:
                     effective_provenance = "real_lab"
                     if not comp.comparable and comp.reasons == ("truncated_capture",):

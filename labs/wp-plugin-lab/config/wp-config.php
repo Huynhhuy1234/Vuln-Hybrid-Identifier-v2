@@ -3,17 +3,25 @@
  * WordPress configuration for the read-only SQLite configurable plugin lab.
  */
 
-$wp_sqlite_dir = rtrim(getenv('WP_SQLITE_DB_DIR') ?: '/tmp/wp-db', '/') . '/';
-define('DB_DIR', $wp_sqlite_dir);
-define('DB_FILE', 'wp.sqlite');
-define('FQDBDIR', DB_DIR);
-define('FQDB', DB_DIR . DB_FILE);
+$wp_db_backend = strtolower(getenv('WP_DB_BACKEND') ?: 'sqlite');
+if ($wp_db_backend === 'mysql') {
+    define('DB_NAME', getenv('WP_DB_NAME') ?: 'wp_plugin_lab');
+    define('DB_USER', getenv('WP_DB_USER') ?: 'lab');
+    define('DB_PASSWORD', getenv('WP_DB_PASSWORD') ?: 'lab');
+    define('DB_HOST', getenv('WP_DB_HOST') ?: '127.0.0.1');
+} else {
+    $wp_sqlite_dir = rtrim(getenv('WP_SQLITE_DB_DIR') ?: '/tmp/wp-db', '/') . '/';
+    define('DB_DIR', $wp_sqlite_dir);
+    define('DB_FILE', 'wp.sqlite');
+    define('FQDBDIR', DB_DIR);
+    define('FQDB', DB_DIR . DB_FILE);
 
-// Placeholder MySQL constants required by WordPress core bootstrap (unused by SQLite drop-in).
-define('DB_NAME', 'wp_plugin_lab');
-define('DB_USER', 'lab');
-define('DB_PASSWORD', 'lab');
-define('DB_HOST', 'localhost');
+    // Placeholder MySQL constants required by WordPress core bootstrap (unused by SQLite drop-in).
+    define('DB_NAME', 'wp_plugin_lab');
+    define('DB_USER', 'lab');
+    define('DB_PASSWORD', 'lab');
+    define('DB_HOST', 'localhost');
+}
 define('DB_CHARSET', 'utf8mb4');
 define('DB_COLLATE', '');
 

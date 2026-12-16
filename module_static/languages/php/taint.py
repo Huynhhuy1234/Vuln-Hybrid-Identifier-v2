@@ -90,7 +90,24 @@ _SUPERGLOBAL_PARAM_RE = re.compile(r"^\$_(GET|POST|REQUEST)\s*\[\s*(['\"])([^'\"
 _HTTP_METHODS = {"GET": "GET", "POST": "POST", "REQUEST": "ANY"}
 _WPDB_PLACEHOLDER_RE = re.compile(r"(?<!%)%(?:\d+\$)?[sdfi]")
 _REST_PARAM_RE = re.compile(r"->\s*get_param\s*\(\s*(['\"])([^'\"]+)\1\s*\)$")
-_PARAM_HINT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,63}$")
+_WRAPPER_PARAM_RE = re.compile(
+    r"(?:->|::)\s*(?:getVar|get|getString|getCmd|getWord|getArray|getRaw|getUserStateFromRequest)"
+    r"\s*\(\s*(['\"])([^'\"]+)\1"
+)
+_PARAM_HINT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_\[\]]{0,63}$")
+_INPUT_RECEIVER_HINTS = ("input", "req", "request")
+_INPUT_GETTER_METHODS = {
+    "get",
+    "getvar",
+    "getstring",
+    "getcmd",
+    "getword",
+    "getarray",
+    "getraw",
+    "getuserstatefromrequest",
+}
+_DB_RECEIVER_HINTS = ("db", "dbo", "wpdb", "pdo", "conn", "database")
+_SQL_QUERY_BUILDER_SINKS = {"setquery", "where", "andwhere", "orwhere", "order"}
 _REST_SERVER_METHODS = {
     "READABLE": "GET",
     "CREATABLE": "POST",
@@ -109,6 +126,18 @@ class RestEndpoint:
     end_line: int
     route: str
     method: str
+
+
+@dataclass(frozen=True)
+class AjaxEndpoint:
+    """Line range of a `wp_ajax_*` or `wp_ajax_nopriv_*` callback and its HTTP metadata."""
+
+    file_path: str
+    start_line: int
+    end_line: int
+    action: str | None
+    method: str
+    auth_required: bool
 
 
 def _literal(node: Node, source: bytes) -> str | None:
@@ -164,9 +193,87 @@ class PhpTaintSemantics:
     """Interpret the PHP and WordPress constructs supported by the bounded taint engine."""
 
     def __init__(self, view: ProjectIndex) -> None:
-        """Bind project symbols and literal include links."""
+        """Bind project symbols, literal include links, and inferred wrapper summaries."""
         self.view = view
         self._rest_endpoints: list[RestEndpoint] | None = None
+        self._ajax_endpoints_cache: list[AjaxEndpoint] | None = None
+        self._source_wrappers: set[tuple[str | None, str]] = set()
+        self._sql_sink_wrappers: set[tuple[str | None, str]] = set()
+        self._init_wrapper_summaries()
+
+    def _init_wrapper_summaries(self) -> None:
+        """Infer intra-project request-input source wrappers and SQL sink wrappers once."""
+        direct_sql_names = MEMBER_SQL_SINKS | {"mysqli_query", "mysql_query", "pg_query", "setquery"}
+        all_defs = [
+            definition
+            for group in self.view.functions.values()
+            for definition in group
+        ]
+        # Pass 1: direct superglobal source wrappers and direct SQL sink wrappers.
+        for definition in all_defs:
+            body_text = node_text(definition.body, definition.file.source)
+            short_cls = (
+                definition.class_name.rsplit("\\", 1)[-1].lower()
+                if definition.class_name
+                else None
+            )
+            method_lower = definition.name.lower()
+            # Source wrapper: reads superglobals and has a return statement (excluding setters/sanitizers).
+            if (
+                "return " in body_text
+                and not method_lower.startswith(("set", "is", "has", "check", "verify", "sanitize", "esc"))
+                and any(sg in body_text for sg in ("$_GET", "$_POST", "$_REQUEST"))
+            ):
+                if short_cls is not None and any(
+                    hint in short_cls for hint in ("req", "request", "input", "param")
+                ):
+                    self._source_wrappers.add((short_cls, method_lower))
+                elif short_cls is None and any(
+                    hint in method_lower for hint in ("get_var", "getvar", "get_param", "get_input", "request")
+                ):
+                    self._source_wrappers.add((None, method_lower))
+
+            # Direct SQL sink wrapper: takes >= 1 param and invokes a direct SQL sink (not just prepare).
+            if definition.parameters and method_lower not in {"prepare", "escape", "esc_sql", "quote", "q", "qn"}:
+                if any(
+                    f"->{sink}(" in body_text or f"->{sink} (" in body_text
+                    for sink in ("query", "get_results", "get_row", "get_var", "get_col", "setQuery")
+                ):
+                    if short_cls is not None and any(
+                        hint in short_cls for hint in ("db", "dbo", "table", "model", "dao", "store", "repo")
+                    ):
+                        self._sql_sink_wrappers.add((short_cls, method_lower))
+                    elif short_cls is None and any(
+                        hint in method_lower for hint in ("query", "sql", "db_")
+                    ):
+                        self._sql_sink_wrappers.add((None, method_lower))
+
+        # Pass 2: one-hop transitive SQL sink wrappers (e.g., Table::get -> Db::get).
+        if self._sql_sink_wrappers:
+            extra_sinks: set[tuple[str | None, str]] = set()
+            for definition in all_defs:
+                if not definition.parameters:
+                    continue
+                short_cls = (
+                    definition.class_name.rsplit("\\", 1)[-1].lower()
+                    if definition.class_name
+                    else None
+                )
+                method_lower = definition.name.lower()
+                if (short_cls, method_lower) in self._sql_sink_wrappers:
+                    continue
+                if short_cls is None or not any(
+                    hint in short_cls for hint in ("db", "dbo", "table", "model", "dao")
+                ):
+                    continue
+                body_text = node_text(definition.body, definition.file.source).lower()
+                if any(
+                    (f"{cls}::{meth}(" in body_text or f"self::{meth}(" in body_text)
+                    for cls, meth in self._sql_sink_wrappers
+                    if cls is not None and meth not in direct_sql_names
+                ):
+                    extra_sinks.add((short_cls, method_lower))
+            self._sql_sink_wrappers.update(extra_sinks)
 
     def top_level_nodes(self, source_file: SourceFile) -> Iterable[Node]:
         """Include executable PHP statements outside declared callables and types."""
@@ -215,8 +322,31 @@ class PhpTaintSemantics:
         source_file: SourceFile,
         location: Location,
     ) -> Value | None:
-        """Recognize WordPress `WP_REST_Request` parameter accessors as tainted sources."""
+        """Recognize WordPress `WP_REST_Request`, CMS input objects, and inferred source wrappers."""
         if node.type in MEMBER_CALL_TYPES and name in REST_SOURCE_METHODS and receiver:
+            evidence = location(node, source_file, "source")
+            return Value([evidence], [evidence])
+        lowered_name = name.lower()
+        short_receiver = (
+            receiver.lstrip("\\$").rsplit("\\", 1)[-1].lower() if receiver else None
+        )
+        if node.type == "scoped_call_expression" and short_receiver:
+            if (short_receiver, lowered_name) in self._source_wrappers:
+                evidence = location(node, source_file, "source")
+                return Value([evidence], [evidence])
+        if node.type in MEMBER_CALL_TYPES and short_receiver:
+            if (short_receiver, lowered_name) in self._source_wrappers:
+                evidence = location(node, source_file, "source")
+                return Value([evidence], [evidence])
+            if lowered_name in _INPUT_GETTER_METHODS and any(
+                hint in short_receiver for hint in _INPUT_RECEIVER_HINTS
+            ):
+                evidence = location(node, source_file, "source")
+                return Value([evidence], [evidence])
+            if lowered_name == "getuserstatefromrequest":
+                evidence = location(node, source_file, "source")
+                return Value([evidence], [evidence])
+        if not receiver and (None, lowered_name) in self._source_wrappers:
             evidence = location(node, source_file, "source")
             return Value([evidence], [evidence])
         return None
@@ -266,19 +396,32 @@ class PhpTaintSemantics:
         return name in PASSTHROUGH_FUNCTIONS
 
     def sink_cwe(self, name: str, receiver: str | None, node_type: str) -> str | None:
-        """Map selected PHP and WordPress sink APIs to CWE families."""
+        """Map selected PHP, WordPress, and inferred wrapper sink APIs to CWE families."""
         if name in {"system", "exec", "shell_exec", "passthru"} and not receiver:
             return "CWE-78"
         if name in {"mysqli_query", "mysql_query", "pg_query"} and not receiver:
             return "CWE-89"
         if node_type in MEMBER_CALL_TYPES and name in MEMBER_SQL_SINKS:
             return "CWE-89"
-        if (
-            node_type == "scoped_call_expression"
-            and name in {"query", "exec"}
-            and receiver
-            and receiver.lstrip("\\").upper() == "PDO"
-        ):
+        lowered_name = name.lower()
+        short_receiver = (
+            receiver.lstrip("\\$").rsplit("\\", 1)[-1].lower() if receiver else None
+        )
+        if node_type in MEMBER_CALL_TYPES and short_receiver:
+            if lowered_name == "setquery" and any(
+                hint in short_receiver for hint in _DB_RECEIVER_HINTS
+            ):
+                return "CWE-89"
+            if lowered_name in _SQL_QUERY_BUILDER_SINKS and short_receiver in {"q", "query", "sql"}:
+                return "CWE-89"
+            if (short_receiver, lowered_name) in self._sql_sink_wrappers:
+                return "CWE-89"
+        if node_type == "scoped_call_expression" and receiver:
+            if name in {"query", "exec"} and receiver.lstrip("\\").upper() == "PDO":
+                return "CWE-89"
+            if short_receiver and (short_receiver, lowered_name) in self._sql_sink_wrappers:
+                return "CWE-89"
+        if not receiver and (None, lowered_name) in self._sql_sink_wrappers:
             return "CWE-89"
         if name in {"file_get_contents", "fopen", "readfile"} and not receiver:
             return "CWE-22"
@@ -287,12 +430,14 @@ class PhpTaintSemantics:
     def entry_context(
         self, sources: list[dict[str, Any]], parameter_hints: Iterable[str] = ()
     ) -> dict[str, Any] | None:
-        """Extract HTTP entry metadata from REST callbacks and direct superglobal accesses."""
+        """Extract HTTP entry metadata from REST, wp_ajax callbacks, and direct superglobal accesses."""
         rest_matched: set[tuple[str, str, str | None]] = set()
+        ajax_matched: list[tuple[AjaxEndpoint, str, str | None]] = []
         matched: set[tuple[str, str]] = set()
         for item in sources:
             expression = str(item.get("expression") or "").strip()
             endpoint = self._rest_endpoint(item)
+            ajax_ep = self._ajax_endpoint(item) if endpoint is None else None
             hit = _SUPERGLOBAL_PARAM_RE.match(expression)
             if hit:
                 method = _HTTP_METHODS[hit.group(1)]
@@ -300,15 +445,23 @@ class PhpTaintSemantics:
                     if method == "ANY":
                         method = endpoint.method
                     rest_matched.add((endpoint.route, method, hit.group(3)))
+                elif ajax_ep is not None:
+                    ajax_matched.append((ajax_ep, method if method != "ANY" else ajax_ep.method, hit.group(3)))
                 else:
                     matched.add((method, hit.group(3)))
                 continue
-            if endpoint is None:
+            wrapper_hit = _WRAPPER_PARAM_RE.search(expression)
+            if endpoint is not None:
+                rest_hit = _REST_PARAM_RE.search(expression)
+                param = rest_hit.group(2) if rest_hit else (wrapper_hit.group(2) if wrapper_hit else None)
+                rest_matched.add((endpoint.route, endpoint.method, param))
                 continue
-            rest_hit = _REST_PARAM_RE.search(expression)
-            rest_matched.add(
-                (endpoint.route, endpoint.method, rest_hit.group(2) if rest_hit else None)
-            )
+            if ajax_ep is not None:
+                param = wrapper_hit.group(2) if wrapper_hit else None
+                ajax_matched.append((ajax_ep, ajax_ep.method, param))
+                continue
+            if wrapper_hit:
+                matched.add(("ANY", wrapper_hit.group(2)))
         if rest_matched:
             named = {entry for entry in rest_matched if entry[2] is not None}
             candidates = named or rest_matched
@@ -340,9 +493,67 @@ class PhpTaintSemantics:
                 "parameter_candidates": hints,
                 "basis": "register_rest_route callback",
             }
+        if ajax_matched:
+            unique_ajax = {
+                (ep.action, ep.auth_required, method, param)
+                for ep, method, param in ajax_matched
+            }
+            named_ajax = {entry for entry in unique_ajax if entry[3] is not None}
+            chosen_set = named_ajax or unique_ajax
+            if len(chosen_set) != 1:
+                return None
+            action, auth_required, method, parameter = next(iter(chosen_set))
+            basis = "wp_ajax_nopriv callback" if not auth_required else "wp_ajax callback"
+            ctx: dict[str, Any] = {
+                "entry_type": "http",
+                "method": method,
+                "route": "/wp-admin/admin-ajax.php",
+                "parameter": parameter,
+                "auth_required": auth_required,
+                "basis": basis,
+            }
+            if action:
+                ctx["fixed_params"] = {"action": action}
+            if parameter is None:
+                hints = []
+                for hint in parameter_hints:
+                    if (
+                        isinstance(hint, str)
+                        and _PARAM_HINT_RE.fullmatch(hint)
+                        and hint not in hints
+                    ):
+                        hints.append(hint)
+                ctx["parameter_mode"] = "dynamic"
+                ctx["parameter_candidates"] = hints
+            return ctx
         if len(matched) != 1:
             return None
         method, parameter = next(iter(matched))
+        # Front-controller AJAX dispatch fallback: when a project registers one unique global
+        # wp_ajax[_nopriv]_<slug> dispatcher and the source sits in a controller/view/model layer.
+        unique_global_actions = {
+            (ep.action, ep.auth_required)
+            for ep in self._ajax_endpoints()
+            if ep.action
+        }
+        if len(unique_global_actions) == 1:
+            action, auth_required = next(iter(unique_global_actions))
+            if any(
+                any(
+                    seg in str(item.get("file_path") or "").lower()
+                    for seg in ("controllers/", "views/", "models/")
+                )
+                for item in sources
+            ):
+                return {
+                    "entry_type": "http",
+                    "method": "POST" if method == "ANY" else method,
+                    "route": "/wp-admin/admin-ajax.php",
+                    "parameter": parameter,
+                    "fixed_params": {"action": action},
+                    "auth_required": auth_required,
+                    "basis": "wp_ajax front-controller dispatch",
+                }
         return {
             "entry_type": "http",
             "method": method,
@@ -350,6 +561,79 @@ class PhpTaintSemantics:
             "parameter": parameter,
             "basis": "direct superglobal usage",
         }
+
+    def _ajax_endpoint(self, source: dict[str, Any]) -> AjaxEndpoint | None:
+        """Return the innermost registered wp_ajax callback enclosing a source location."""
+        file_path = source.get("file_path")
+        line = source.get("line")
+        if not isinstance(line, int):
+            return None
+        hits = [
+            endpoint
+            for endpoint in self._ajax_endpoints()
+            if endpoint.file_path == file_path and endpoint.start_line <= line <= endpoint.end_line
+        ]
+        return min(hits, key=lambda item: item.end_line - item.start_line) if hits else None
+
+    def _ajax_endpoints(self) -> list[AjaxEndpoint]:
+        """Index `add_action('wp_ajax_...', ...)` callbacks across the project once."""
+        if self._ajax_endpoints_cache is None:
+            raw: list[AjaxEndpoint] = [
+                endpoint
+                for source_file in self.view.files
+                for node in descendants(source_file.tree.root_node)
+                if node.type == "function_call_expression"
+                for endpoint in self._register_ajax_hook(node, source_file)
+            ]
+            # Merge wp_ajax_ and wp_ajax_nopriv_ on identical callback spans so nopriv clears auth_required.
+            merged: dict[tuple[str, int, int, str | None], AjaxEndpoint] = {}
+            for ep in raw:
+                key = (ep.file_path, ep.start_line, ep.end_line, ep.action)
+                existing = merged.get(key)
+                if existing is None or (existing.auth_required and not ep.auth_required):
+                    merged[key] = ep
+            self._ajax_endpoints_cache = list(merged.values())
+        return self._ajax_endpoints_cache
+
+    def _register_ajax_hook(self, node: Node, source_file: SourceFile) -> list[AjaxEndpoint]:
+        """Record endpoints declared by `add_action('wp_ajax[_nopriv]_...', callback)`."""
+        source = source_file.source
+        function = node.child_by_field_name("function")
+        arguments = node.child_by_field_name("arguments")
+        if function is None or arguments is None:
+            return []
+        if node_text(function, source).lstrip("\\").lower() != "add_action":
+            return []
+        args = [child for child in arguments.named_children if child.type == "argument"]
+        if len(args) < 2:
+            return []
+        hook_lit = _literal(args[0], source)
+        action: str | None = None
+        auth_required = True
+        if hook_lit is not None:
+            if hook_lit.startswith("wp_ajax_nopriv_"):
+                action = hook_lit[len("wp_ajax_nopriv_") :]
+                auth_required = False
+            elif hook_lit.startswith("wp_ajax_"):
+                action = hook_lit[len("wp_ajax_") :]
+                auth_required = True
+            else:
+                return []
+        else:
+            hook_text = node_text(args[0], source)
+            if "wp_ajax_nopriv_" in hook_text:
+                auth_required = False
+            elif "wp_ajax_" in hook_text:
+                auth_required = True
+            else:
+                return []
+        callback = args[1]
+        if callback.type == "argument" and callback.named_children:
+            callback = callback.named_children[-1]
+        return [
+            AjaxEndpoint(path, start, end, action, "POST", auth_required)
+            for start, end, path in self._callback_ranges(callback, source_file)
+        ]
 
     def _rest_endpoint(self, source: dict[str, Any]) -> RestEndpoint | None:
         """Return the innermost registered REST callback enclosing a source location."""
@@ -501,14 +785,16 @@ class PhpTaintSemantics:
                 definitions = self.view.resolve(f"{owner}.{name}", arity)
             else:
                 definitions = []
-            return [item for item in definitions if item.file.relative_path in included]
+            in_scope = [item for item in definitions if item.file.relative_path in included]
+            return in_scope or (definitions if len(definitions) == 1 else [])
         if call_type == "scoped_call_expression":
             namespace = caller_symbol.rsplit("\\", 1)[0] if "\\" in caller_symbol else ""
             qualified = f"{namespace}\\{receiver}.{name}" if namespace else f"{receiver}.{name}"
             definitions = self.view.resolve(qualified, arity) or self.view.resolve(
                 f"{receiver}.{name}", arity
             )
-            return [item for item in definitions if item.file.relative_path in included]
+            in_scope = [item for item in definitions if item.file.relative_path in included]
+            return in_scope or (definitions if len(definitions) == 1 else [])
         if "\\" in caller_symbol and "\\" not in name:
             namespace = caller_symbol.rsplit("\\", 1)[0]
             definitions = self.view.resolve(f"{namespace}\\{name}", arity)

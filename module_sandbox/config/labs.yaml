@@ -56,6 +56,9 @@
         "/",
         "/wp-admin/admin-ajax.php"
       ],
+      "allowed_setup_routes": [
+        "/wp-login.php"
+      ],
       "allowed_route_prefixes": [
         "/wp-json/"
       ],

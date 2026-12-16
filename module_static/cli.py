@@ -35,6 +35,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     scan.add_argument("--max-bytes", type=int, default=2_000_000)
     scan.add_argument("--max-total-bytes", type=int, default=50_000_000)
     scan.add_argument("--timeout", type=float, default=30.0)
+    scan.add_argument(
+        "--max-ml-candidates",
+        type=int,
+        default=100,
+        help="Cap ML-only candidates per language to top-K by score (0 = unlimited)",
+    )
     args = parser.parse_args(list(argv) if argv is not None else None)
     registry = LanguageRegistry.discover()
     for error in registry.errors:
@@ -79,6 +85,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             max_bytes=args.max_bytes,
             max_total_bytes=args.max_total_bytes,
             timeout_seconds=args.timeout,
+            max_ml_candidates=max(0, args.max_ml_candidates),
         )
         write_envelope(envelope, args.output)
     except (OSError, ValueError, SchemaValidationError) as error:

@@ -10,8 +10,8 @@ from module_sandbox.input.plan_adapter import is_blocking_prerequisite, parse_ht
 from module_sandbox.sandbox.lab_registry import LabConfig
 from module_sandbox.validation.target_policy import validate_target
 
-_PRIMARY_PARAM_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,63}")
-_AUX_PARAM_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_.\-]{0,63}")
+_PRIMARY_PARAM_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_-]{0,47}(?:\[[A-Za-z0-9_-]{1,32}\])?")
+_AUX_PARAM_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_.\-]{0,47}(?:\[[A-Za-z0-9_.\-]{1,32}\])?")
 
 SQL_COMMENT = re.compile(r"/\*[\s\S]*?\*/")
 UNSAFE_INPUT = re.compile(
@@ -69,10 +69,15 @@ def admit_plan(plan: TestPlan, lab: LabConfig, settings: Settings) -> str | None
         except ValueError as exc:
             return str(exc)
         if setup_spec is not None:
-            try:
-                validate_target(setup_spec.method, setup_spec.route, lab)
-            except ValueError as exc:
-                return str(exc)
+            is_allowed_setup = (
+                setup_spec.method in lab.allowed_methods
+                and setup_spec.route in lab.allowed_setup_routes
+            )
+            if not is_allowed_setup:
+                try:
+                    validate_target(setup_spec.method, setup_spec.route, lab)
+                except ValueError as exc:
+                    return str(exc)
             setup_bytes = 0
             for key, val in setup_spec.inputs:
                 if not _AUX_PARAM_RE.fullmatch(key):

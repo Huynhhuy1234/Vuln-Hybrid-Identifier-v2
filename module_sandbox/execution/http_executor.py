@@ -130,7 +130,9 @@ def execute_task(
             source_evidence_ids=source_ids,
             transport_error=f"InvalidHTTPStatus_{response.status_code}",
         )
-    if 300 <= response.status_code < 400:
+    if 300 <= response.status_code < 400 and not (
+        task.role == "setup" and task.path == "/wp-login.php" and response.status_code == 302
+    ):
         return ExecutionRecord(
             plan_id=task.plan_id,
             candidate_id=task.candidate_id,

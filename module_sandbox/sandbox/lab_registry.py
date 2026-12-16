@@ -73,6 +73,7 @@ class _LabEntry(StrictModel):
     health_timeout_seconds: float = Field(default=15.0, gt=0, le=120.0)
     allowed_routes: tuple[str, ...] = Field(min_length=1)
     allowed_route_prefixes: tuple[str, ...] = ()
+    allowed_setup_routes: tuple[str, ...] = ()
     allowed_methods: tuple[Literal["GET", "POST"], ...] = Field(min_length=1)
     prebuilt: bool = False
     mem_limit: str = Field(default="128m", pattern=r"^(128|256|384|512|1024|2048)m$")
@@ -162,6 +163,7 @@ class LabConfig:
     allow_mount: bool = False
     mount_target: str | None = None
     allowed_route_prefixes: tuple[str, ...] = ()
+    allowed_setup_routes: tuple[str, ...] = ()
 
 
 def validate_mount_source(mount_source: Path) -> Path:
@@ -256,4 +258,5 @@ def get_lab(lab_id: str, registry_path: Path | None = None) -> LabConfig:
         allow_mount=entry.allow_mount,
         mount_target=entry.mount_target,
         allowed_route_prefixes=entry.allowed_route_prefixes,
+        allowed_setup_routes=entry.allowed_setup_routes,
     )
