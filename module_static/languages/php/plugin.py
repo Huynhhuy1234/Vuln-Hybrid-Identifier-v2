@@ -3,18 +3,22 @@
 import tree_sitter_php
 from tree_sitter import Language, Parser
 
+from module_static.core.contracts import AnalysisResult
 from module_static.languages.index import ProjectIndex, SourceFile
 from module_static.languages.php import indexer
+from module_static.languages.php.patterns import PATTERN_CWES, run_php_pattern_rules
+from module_static.languages.php.specs_loader import load_php_specs
 from module_static.languages.php.taint import PhpTaintSemantics
 from module_static.languages.plugin import SourcePlugin
+from module_static.languages.taint import TaintAnalyzer
 
 
 class PhpPlugin(SourcePlugin):
-    """Parse and analyze PHP project files with PHP-specific semantics."""
+    """Parse and analyze PHP project files with config-driven taint and AST pattern rules."""
 
     language_id = "php"
     extensions = (".php",)
-    cwes = ("CWE-79", "CWE-89", "CWE-78", "CWE-22")
+    cwes = tuple(sorted(set(load_php_specs().supported_cwes) | set(PATTERN_CWES)))
     ml_enabled = True
 
     def create_parser(self) -> Parser:
@@ -32,6 +36,17 @@ class PhpPlugin(SourcePlugin):
     def create_taint_semantics(self, view: ProjectIndex) -> PhpTaintSemantics:
         """Select PHP source, sink, and call semantics."""
         return PhpTaintSemantics(view)
+
+    def analyze(self, view: ProjectIndex, *, deadline: float | None = None) -> AnalysisResult:
+        """Run config-driven bounded taint analysis plus modular PHP/WordPress pattern rules."""
+        taint_result = TaintAnalyzer(
+            view, semantics=self.create_taint_semantics(view), deadline=deadline
+        ).analyze()
+        pattern_result = run_php_pattern_rules(view)
+        return AnalysisResult(
+            findings=[*taint_result.findings, *pattern_result.findings],
+            diagnostics=[*taint_result.diagnostics, *pattern_result.diagnostics],
+        )
 
     def prepare_ml_source(self, source: str) -> str:
         """Mask HTML comments and ensure bare PHP method snippets parse as PHP AST."""

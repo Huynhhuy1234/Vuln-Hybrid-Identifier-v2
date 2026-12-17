@@ -136,7 +136,9 @@ class TaintAnalyzer:
                 key = (function.file.relative_path, function.symbol)
                 if key not in visited:
                     visited.add(key)
-                    self._function(function, [], (), False)
+                    seed_fn = getattr(self.semantics, "seed_entry_arguments", None)
+                    seeded = seed_fn(function, self._location) if callable(seed_fn) else []
+                    self._function(function, seeded, (), False)
         for source_file in self.view.files:
             if self._check_deadline():
                 return self.result
@@ -506,6 +508,7 @@ class TaintAnalyzer:
         stack: tuple[str, ...],
         uncertain: bool,
         branch_guarded: bool = False,
+        seeded_params: list[Value] | None = None,
     ) -> Value:
         """Analyze a closure or arrow function body without tainting the callback object."""
         source = source_file.source
@@ -530,10 +533,17 @@ class TaintAnalyzer:
                                 closure_env[var_name] = environment[var_name]
         parameters = node.child_by_field_name("parameters")
         if parameters is not None:
+            param_index = 0
             for parameter in parameters.named_children:
                 param_name = parameter.child_by_field_name("name")
                 if param_name is not None:
-                    closure_env[node_text(param_name, source)] = Value()
+                    seeded = (
+                        seeded_params[param_index]
+                        if seeded_params and param_index < len(seeded_params)
+                        else Value()
+                    )
+                    closure_env[node_text(param_name, source)] = seeded
+                    param_index += 1
         body = node.child_by_field_name("body")
         if body is not None:
             if node.type == "arrow_function":
@@ -600,6 +610,33 @@ class TaintAnalyzer:
             if arguments_node
             else []
         )
+        if (
+            self.view.language == "php"
+            and not receiver
+            and name.lower() == "preg_replace_callback"
+            and arguments_node is not None
+            and len(arguments) >= 3
+            and arguments[2].sources
+        ):
+            raw_args = list(arguments_node.named_children)
+            if len(raw_args) >= 2:
+                cb_arg = raw_args[1]
+                cb_expr = cb_arg.named_children[-1] if cb_arg.type == "argument" and cb_arg.named_children else cb_arg
+                if cb_expr.type in {
+                    "anonymous_function",
+                    "anonymous_function_creation_expression",
+                    "arrow_function",
+                }:
+                    self._closure(
+                        cb_expr,
+                        environment,
+                        source_file,
+                        symbol,
+                        stack,
+                        uncertain,
+                        branch_guarded,
+                        seeded_params=[arguments[2]],
+                    )
         source_value = self.semantics.source_call(name, receiver, node, source_file, self._location)
         if source_value is not None:
             return source_value

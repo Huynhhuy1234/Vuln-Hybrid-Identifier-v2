@@ -1,0 +1,99 @@
+{
+  "spec_name": "wordpress",
+  "description": "WordPress API sources, hooks, sanitizers, passthrough helpers, and sinks",
+  "rest_source_methods": [
+    "get_param",
+    "get_params",
+    "get_query_params",
+    "get_body_params",
+    "get_json_params"
+  ],
+  "sanitizers": {
+    "esc_html": "CWE-79",
+    "esc_attr": "CWE-79",
+    "esc_url": "CWE-79",
+    "esc_url_raw": "CWE-79",
+    "esc_js": "CWE-79",
+    "esc_textarea": "CWE-79",
+    "wp_kses": "CWE-79",
+    "wp_kses_post": "CWE-79",
+    "absint": "CWE-89",
+    "esc_sql": "CWE-89",
+    "sanitize_file_name": "CWE-22",
+    "sanitize_key": "CWE-22",
+    "sanitize_html_class": "CWE-79",
+    "sanitize_hex_color": "CWE-79",
+    "sanitize_email": "CWE-79"
+  },
+  "passthrough_functions": [
+    "wp_unslash",
+    "stripslashes_deep",
+    "sanitize_text_field",
+    "sanitize_textarea_field",
+    "wp_parse_args",
+    "shortcode_atts",
+    "path_join"
+  ],
+  "non_propagating_calls": [
+    "current_user_can",
+    "wp_verify_nonce",
+    "check_admin_referer",
+    "check_ajax_referer",
+    "is_user_logged_in",
+    "is_admin",
+    "is_multisite",
+    "is_feed",
+    "is_email",
+    "post_type_exists"
+  ],
+  "function_sinks": {
+    "CWE-601": [
+      "wp_redirect"
+    ],
+    "CWE-918": [
+      "wp_remote_get",
+      "wp_remote_post",
+      "wp_remote_request",
+      "wp_remote_head"
+    ]
+  },
+  "wp_hook_entrypoints": {
+    "filters": {
+      "comment_text": {
+        "tainted_params": [0],
+        "auth_required": false,
+        "basis": "WordPress comment_text filter callback"
+      },
+      "pre_comment_content": {
+        "tainted_params": [0],
+        "auth_required": false,
+        "basis": "WordPress pre_comment_content filter callback"
+      },
+      "the_content": {
+        "tainted_params": [0],
+        "auth_required": true,
+        "basis": "WordPress the_content filter callback"
+      },
+      "the_excerpt": {
+        "tainted_params": [0],
+        "auth_required": true,
+        "basis": "WordPress the_excerpt filter callback"
+      },
+      "render_block": {
+        "tainted_params": [0],
+        "auth_required": true,
+        "basis": "WordPress render_block filter callback"
+      }
+    },
+    "shortcodes": {
+      "tainted_params": [0, 1],
+      "auth_required": true,
+      "basis": "WordPress add_shortcode callback"
+    },
+    "block_render_callbacks": {
+      "tainted_params": [0, 1],
+      "auth_required": true,
+      "basis": "WordPress register_block_type render_callback"
+    }
+  }
+}

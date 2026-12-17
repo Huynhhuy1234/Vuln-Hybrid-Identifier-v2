@@ -17,75 +17,21 @@ from module_static.languages.index import (
     descendants,
     node_text,
 )
+from module_static.languages.php.specs_loader import PhpRuleSpec, load_php_specs
 from module_static.languages.taint import Value, combine
 
+_DEFAULT_SPEC: PhpRuleSpec = load_php_specs()
 Location = Callable[[Node, SourceFile, str], dict[str, Any]]
-INPUT_SUPERGLOBALS = {"$_GET", "$_POST", "$_REQUEST", "$_COOKIE", "$_FILES"}
-SERVER_SOURCE_KEYS = {"REQUEST_URI", "QUERY_STRING"}
+INPUT_SUPERGLOBALS = _DEFAULT_SPEC.input_superglobals
+SERVER_SOURCE_KEYS = _DEFAULT_SPEC.server_source_keys
 MEMBER_CALL_TYPES = {"member_call_expression", "nullsafe_member_call_expression"}
-REST_SOURCE_METHODS = {
-    "get_param",
-    "get_params",
-    "get_query_params",
-    "get_body_params",
-    "get_json_params",
-}
-MEMBER_SQL_SINKS = {"query", "exec", "get_results", "get_row", "get_var", "get_col"}
-SANITIZERS: dict[str, str] = {
-    "htmlspecialchars": "CWE-79",
-    "htmlentities": "CWE-79",
-    "esc_html": "CWE-79",
-    "esc_attr": "CWE-79",
-    "esc_url": "CWE-79",
-    "esc_js": "CWE-79",
-    "esc_textarea": "CWE-79",
-    "wp_kses": "CWE-79",
-    "wp_kses_post": "CWE-79",
-    "intval": "CWE-89",
-    "absint": "CWE-89",
-    "esc_sql": "CWE-89",
-    "escapeshellarg": "CWE-78",
-    "escapeshellcmd": "CWE-78",
-    "basename": "CWE-22",
-}
-PASSTHROUGH_FUNCTIONS = {
-    "trim",
-    "ltrim",
-    "rtrim",
-    "strtolower",
-    "strtoupper",
-    "sprintf",
-    "str_replace",
-    "urldecode",
-    "rawurldecode",
-    "wp_unslash",
-    "stripslashes",
-    "stripslashes_deep",
-    "sanitize_text_field",
-    "realpath",
-    "wp_parse_args",
-    "shortcode_atts",
-}
-NON_PROPAGATING_CALLS = {
-    "isset",
-    "empty",
-    "mysqli_stmt_bind_param",
-    "strpos",
-    "stripos",
-    "strlen",
-    "str_starts_with",
-    "str_contains",
-    "str_ends_with",
-    "preg_match",
-    "in_array",
-    "is_string",
-    "is_int",
-    "is_numeric",
-    "is_array",
-    "file_exists",
-    "is_file",
-    "is_dir",
-}
+REST_SOURCE_METHODS = _DEFAULT_SPEC.rest_source_methods
+MEMBER_SQL_SINKS = frozenset(
+    name for name, cwe in _DEFAULT_SPEC.member_sinks.items() if cwe == "CWE-89"
+)
+SANITIZERS: dict[str, str] = _DEFAULT_SPEC.sanitizers
+PASSTHROUGH_FUNCTIONS = _DEFAULT_SPEC.passthrough_functions
+NON_PROPAGATING_CALLS = _DEFAULT_SPEC.non_propagating_calls
 _SUPERGLOBAL_PARAM_RE = re.compile(r"^\$_(GET|POST|REQUEST)\s*\[\s*(['\"])([^'\"]+)\2\s*\]$")
 _HTTP_METHODS = {"GET": "GET", "POST": "POST", "REQUEST": "ANY"}
 _WPDB_PLACEHOLDER_RE = re.compile(r"(?<!%)%(?:\d+\$)?[sdfi]")
@@ -192,14 +138,83 @@ def _rest_route(namespace: str, route: str) -> str:
 class PhpTaintSemantics:
     """Interpret the PHP and WordPress constructs supported by the bounded taint engine."""
 
-    def __init__(self, view: ProjectIndex) -> None:
-        """Bind project symbols, literal include links, and inferred wrapper summaries."""
+    def __init__(self, view: ProjectIndex, spec: PhpRuleSpec | None = None) -> None:
+        """Bind project symbols, declarative specs, literal include links, and inferred wrappers."""
         self.view = view
+        self.spec = spec or load_php_specs()
         self._rest_endpoints: list[RestEndpoint] | None = None
         self._ajax_endpoints_cache: list[AjaxEndpoint] | None = None
+        self._wp_hook_seeds_cache: dict[tuple[str, int], list[int]] | None = None
         self._source_wrappers: set[tuple[str | None, str]] = set()
         self._sql_sink_wrappers: set[tuple[str | None, str]] = set()
         self._init_wrapper_summaries()
+
+    def seed_entry_arguments(self, function: FunctionDef, location: Location) -> list[Value]:
+        """Seed tainted parameters for WordPress shortcode, content/comment filter, and block callbacks."""
+        seeds = self._wp_hook_seeds()
+        key = (function.file.relative_path, function.body.start_point.row + 1)
+        tainted_indices = seeds.get(key)
+        if not tainted_indices or not function.parameters:
+            return []
+        evidence = location(function.body, function.file, "source")
+        result: list[Value] = []
+        for idx, _param in enumerate(function.parameters):
+            if idx in tainted_indices:
+                result.append(Value([evidence], [evidence]))
+            else:
+                result.append(Value())
+        return result
+
+    def _wp_hook_seeds(self) -> dict[tuple[str, int], list[int]]:
+        """Index WordPress filter, shortcode, and block render callbacks to their tainted param indices."""
+        if self._wp_hook_seeds_cache is not None:
+            return self._wp_hook_seeds_cache
+        mapping: dict[tuple[str, int], set[int]] = {}
+        for source_file in self.view.files:
+            source = source_file.source
+            for node in descendants(source_file.tree.root_node):
+                if node.type != "function_call_expression":
+                    continue
+                fn_node = node.child_by_field_name("function")
+                args_node = node.child_by_field_name("arguments")
+                if fn_node is None or args_node is None:
+                    continue
+                fn_name = node_text(fn_node, source).lstrip("\\").lower()
+                args = [child for child in args_node.named_children if child.type == "argument"]
+                tainted_params: list[int] = []
+                callback: Node | None = None
+                if fn_name == "add_filter" and len(args) >= 2:
+                    hook = _literal(args[0], source)
+                    if hook and hook in self.spec.wp_filter_entrypoints:
+                        tainted_params = list(
+                            self.spec.wp_filter_entrypoints[hook].get("tainted_params", [0])
+                        )
+                        callback = args[1]
+                elif fn_name == "add_shortcode" and len(args) >= 2 and self.spec.wp_shortcode_entrypoint:
+                    tainted_params = list(
+                        self.spec.wp_shortcode_entrypoint.get("tainted_params", [0, 1])
+                    )
+                    callback = args[1]
+                elif (
+                    fn_name == "register_block_type"
+                    and len(args) >= 2
+                    and self.spec.wp_block_entrypoint
+                ):
+                    for key_node, val_node in _array_items(args[1]):
+                        if key_node is not None and _literal(key_node, source) == "render_callback":
+                            tainted_params = list(
+                                self.spec.wp_block_entrypoint.get("tainted_params", [0, 1])
+                            )
+                            callback = val_node
+                            break
+                if callback is None or not tainted_params:
+                    continue
+                if callback.type == "argument" and callback.named_children:
+                    callback = callback.named_children[-1]
+                for start_line, _end_line, path in self._callback_ranges(callback, source_file):
+                    mapping.setdefault((path, start_line), set()).update(tainted_params)
+        self._wp_hook_seeds_cache = {key: sorted(val) for key, val in mapping.items()}
+        return self._wp_hook_seeds_cache
 
     def _init_wrapper_summaries(self) -> None:
         """Infer intra-project request-input source wrappers and SQL sink wrappers once."""
@@ -389,20 +404,22 @@ class PhpTaintSemantics:
 
     def sanitizer(self, name: str) -> str | None:
         """Recognize context-specific PHP and WordPress escaping/sanitization APIs."""
-        return SANITIZERS.get(name)
+        return self.spec.sanitizers.get(name)
 
     def is_passthrough(self, name: str) -> bool:
         """Report whether a PHP or WordPress helper transforms text while retaining taint."""
-        return name in PASSTHROUGH_FUNCTIONS
+        return name in self.spec.passthrough_functions
 
     def sink_cwe(self, name: str, receiver: str | None, node_type: str) -> str | None:
-        """Map selected PHP, WordPress, and inferred wrapper sink APIs to CWE families."""
-        if name in {"system", "exec", "shell_exec", "passthru"} and not receiver:
-            return "CWE-78"
-        if name in {"mysqli_query", "mysql_query", "pg_query"} and not receiver:
-            return "CWE-89"
-        if node_type in MEMBER_CALL_TYPES and name in MEMBER_SQL_SINKS:
-            return "CWE-89"
+        """Map declarative spec PHP/WordPress sinks and inferred wrappers to CWE families."""
+        if not receiver:
+            spec_cwe = self.spec.function_sinks.get(name)
+            if spec_cwe:
+                return spec_cwe
+        if node_type in MEMBER_CALL_TYPES:
+            member_cwe = self.spec.member_sinks.get(name)
+            if member_cwe:
+                return member_cwe
         lowered_name = name.lower()
         short_receiver = (
             receiver.lstrip("\\$").rsplit("\\", 1)[-1].lower() if receiver else None
@@ -423,8 +440,6 @@ class PhpTaintSemantics:
                 return "CWE-89"
         if not receiver and (None, lowered_name) in self._sql_sink_wrappers:
             return "CWE-89"
-        if name in {"file_get_contents", "fopen", "readfile"} and not receiver:
-            return "CWE-22"
         return None
 
     def entry_context(

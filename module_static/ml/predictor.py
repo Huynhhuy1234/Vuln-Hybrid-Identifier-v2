@@ -13,7 +13,11 @@ import sklearn
 
 from module_static.core.contracts import AnalysisResult, Diagnostic, Finding
 from module_static.languages.index import ProjectIndex, node_text
-from module_static.ml.features.ast_ngrams import FEATURE_SCHEMA_VERSION, extract_features
+from module_static.ml.features.ast_ngrams import (
+    FEATURE_SCHEMA_VERSION,
+    SUPPORTED_FEATURE_SCHEMAS,
+    extract_features_for_schema,
+)
 
 
 @dataclass
@@ -40,7 +44,7 @@ def load_model(
         raise ValueError("Model language mismatch")
     if metadata.get("artifact_version") != version:
         raise ValueError("Model artifact version mismatch")
-    if metadata.get("feature_schema_version") != FEATURE_SCHEMA_VERSION:
+    if metadata.get("feature_schema_version") not in SUPPORTED_FEATURE_SCHEMAS:
         raise ValueError("Incompatible feature schema")
     if metadata.get("preprocessing") != {"ngrams": [1, 2, 3], "lowercase": False}:
         raise ValueError("Incompatible preprocessing configuration")
@@ -67,6 +71,7 @@ def predict_project(view: ProjectIndex, bundle: ModelBundle) -> AnalysisResult:
     result = AnalysisResult()
     visited: set[tuple[str, str]] = set()
     threshold = float(bundle.metadata["threshold"])
+    schema_version = str(bundle.metadata.get("feature_schema_version") or FEATURE_SCHEMA_VERSION)
     for definitions in view.functions.values():
         for function in definitions:
             key = (function.file.relative_path, function.symbol)
@@ -74,7 +79,9 @@ def predict_project(view: ProjectIndex, bundle: ModelBundle) -> AnalysisResult:
                 continue
             visited.add(key)
             method = function.body.parent or function.body
-            features = extract_features(node_text(method, function.file.source), view.language)
+            features = extract_features_for_schema(
+                node_text(method, function.file.source), view.language, schema_version
+            )
             vector = bundle.vectorizer.transform([features])
             probability = float(bundle.model.predict_proba(vector)[0][1])
             if probability < threshold:
@@ -110,6 +117,13 @@ def predict_project(view: ProjectIndex, bundle: ModelBundle) -> AnalysisResult:
                     ],
                 )
             )
+    result.findings.sort(
+        key=lambda item: (
+            -(float(item.signals[0].get("score") or 0.0) if item.signals else 0.0),
+            str(item.anchor.get("file_path") or ""),
+            int(item.anchor.get("start_line") or 0),
+        )
+    )
     return result
 
 

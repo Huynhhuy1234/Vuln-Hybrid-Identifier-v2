@@ -1,0 +1,138 @@
+{
+  "spec_name": "php_core",
+  "description": "Core PHP dataflow sources, sinks, sanitizers, and passthrough helpers",
+  "input_superglobals": [
+    "$_GET",
+    "$_POST",
+    "$_REQUEST",
+    "$_COOKIE",
+    "$_FILES"
+  ],
+  "server_source_keys": [
+    "REQUEST_URI",
+    "QUERY_STRING",
+    "PATH_INFO",
+    "PHP_SELF"
+  ],
+  "sanitizers": {
+    "htmlspecialchars": "CWE-79",
+    "htmlentities": "CWE-79",
+    "intval": "CWE-89",
+    "floatval": "CWE-89",
+    "escapeshellarg": "CWE-78",
+    "escapeshellcmd": "CWE-78",
+    "basename": "CWE-22"
+  },
+  "passthrough_functions": [
+    "trim",
+    "ltrim",
+    "rtrim",
+    "strtolower",
+    "strtoupper",
+    "sprintf",
+    "str_replace",
+    "str_ireplace",
+    "urldecode",
+    "rawurldecode",
+    "stripslashes",
+    "realpath",
+    "explode",
+    "implode",
+    "substr",
+    "mb_substr",
+    "strtr",
+    "html_entity_decode",
+    "base64_decode",
+    "preg_replace",
+    "preg_replace_callback",
+    "preg_match_all",
+    "array_merge",
+    "array_pad",
+    "array_values",
+    "array_keys",
+    "array_filter",
+    "array_map"
+  ],
+  "non_propagating_calls": [
+    "isset",
+    "empty",
+    "mysqli_stmt_bind_param",
+    "strpos",
+    "stripos",
+    "strrpos",
+    "strlen",
+    "mb_strlen",
+    "str_starts_with",
+    "str_contains",
+    "str_ends_with",
+    "preg_match",
+    "in_array",
+    "is_string",
+    "is_int",
+    "is_numeric",
+    "is_array",
+    "is_bool",
+    "is_null",
+    "is_object",
+    "file_exists",
+    "is_file",
+    "is_dir",
+    "is_readable",
+    "count",
+    "sizeof",
+    "hash_equals",
+    "version_compare",
+    "function_exists",
+    "class_exists",
+    "abs",
+    "round",
+    "min",
+    "max"
+  ],
+  "function_sinks": {
+    "CWE-78": [
+      "system",
+      "exec",
+      "shell_exec",
+      "passthru",
+      "popen",
+      "proc_open"
+    ],
+    "CWE-89": [
+      "mysqli_query",
+      "mysql_query",
+      "pg_query"
+    ],
+    "CWE-22": [
+      "file_get_contents",
+      "fopen",
+      "readfile",
+      "file",
+      "unlink",
+      "copy",
+      "rename",
+      "move_uploaded_file"
+    ],
+    "CWE-94": [
+      "eval",
+      "assert",
+      "create_function"
+    ],
+    "CWE-502": [
+      "unserialize"
+    ],
+    "CWE-918": [
+      "curl_exec"
+    ]
+  },
+  "member_sinks": {
+    "CWE-89": [
+      "query",
+      "exec",
+      "get_results",
+      "get_row",
+      "get_var",
+      "get_col"
+    ]
+  }
+}
