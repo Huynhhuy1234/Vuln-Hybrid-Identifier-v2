@@ -14,18 +14,36 @@ if TYPE_CHECKING:
     from module_sandbox.schemas.contracts import ExecutionEnvelope
     from module_verification.evidence.normalizer import Observation
 
-OracleKind = Literal["sql_semantics", "browser_marker", "process_marker", "file_canary"]
+OracleKind = str
 LAB_DB_ORACLE_MARKER = "[WP_LAB_DB_ORACLE] sql_error="
 LAB_XSS_ORACLE_MARKER = "[WP_LAB_XSS_ORACLE] marker="
 LAB_FS_ORACLE_MARKER = "[WP_LAB_FS_ORACLE] canary="
 LAB_PROC_ORACLE_MARKER = "[WP_LAB_PROC_ORACLE] marker="
+LAB_DESER_ORACLE_MARKER = "[WP_LAB_DESER_ORACLE] marker="
+LAB_SSRF_ORACLE_MARKER = "[WP_LAB_SSRF_ORACLE] target="
+LAB_REDIRECT_ORACLE_MARKER = "[WP_LAB_REDIRECT_ORACLE] location="
+LAB_AUTHZ_ORACLE_MARKER = "[WP_LAB_AUTHZ_ORACLE] action="
+LAB_GENERIC_ORACLE_PREFIX = "[WP_LAB_GENERIC_ORACLE] cwe="
 
 _CWE_ORACLE_SPECS: dict[str, tuple[OracleKind, str, str]] = {
     "CWE-89": ("sql_semantics", LAB_DB_ORACLE_MARKER, "lab-db-oracle"),
     "CWE-79": ("browser_marker", LAB_XSS_ORACLE_MARKER, "lab-xss-oracle"),
     "CWE-22": ("file_canary", LAB_FS_ORACLE_MARKER, "lab-fs-oracle"),
     "CWE-78": ("process_marker", LAB_PROC_ORACLE_MARKER, "lab-proc-oracle"),
+    "CWE-502": ("deserialization_marker", LAB_DESER_ORACLE_MARKER, "lab-deser-oracle"),
+    "CWE-918": ("ssrf_marker", LAB_SSRF_ORACLE_MARKER, "lab-ssrf-oracle"),
+    "CWE-601": ("redirect_marker", LAB_REDIRECT_ORACLE_MARKER, "lab-redirect-oracle"),
+    "CWE-862": ("authz_marker", LAB_AUTHZ_ORACLE_MARKER, "lab-authz-oracle"),
 }
+
+
+def register_oracle_spec(
+    cwe_id: str, oracle_kind: OracleKind, marker: str, producer_prefix: str
+) -> None:
+    """Register a trusted owned-lab telemetry oracle marker for an additional CWE."""
+    if not cwe_id.startswith("CWE-") or not cwe_id[4:].isdigit():
+        raise ValueError(f"Invalid CWE identifier: {cwe_id!r}")
+    _CWE_ORACLE_SPECS[cwe_id] = (oracle_kind, marker, producer_prefix)
 _IMAGE_DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 _SOURCE_SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
@@ -55,7 +73,7 @@ def extract_lab_oracle(
     """Build a CWE-specific TrustedOracle from structured owned-lab telemetry."""
     spec = _CWE_ORACLE_SPECS.get(cwe_id)
     if spec is None:
-        return None
+        spec = ("generic_marker", f"{LAB_GENERIC_ORACLE_PREFIX}{cwe_id}", "lab-generic-oracle")
     oracle_kind, marker, producer_prefix = spec
     if trace.execution_mode != "docker" or trace.sandbox.runtime != "docker":
         return None

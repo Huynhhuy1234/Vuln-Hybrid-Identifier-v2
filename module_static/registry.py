@@ -49,9 +49,15 @@ class LanguageRegistry:
         if not isinstance(ml_enabled, bool):
             raise PluginError(f"{origin}: ml_enabled must be a boolean")
         if ml_enabled:
-            for method in ("create_parser", "prepare_ml_source"):
-                if not callable(getattr(plugin, method, None)):
-                    raise PluginError(f"{origin}: ML plugin requires {method}()")
+            has_custom_ml = callable(getattr(plugin, "predict_ml", None))
+            has_shared_ml = all(
+                callable(getattr(plugin, method, None))
+                for method in ("create_parser", "prepare_ml_source")
+            )
+            if not (has_custom_ml or has_shared_ml):
+                raise PluginError(
+                    f"{origin}: ML plugin requires predict_ml() or both create_parser() and prepare_ml_source()"
+                )
         if language_id in self.plugins:
             raise PluginError(f"{origin}: duplicate language_id {language_id!r}")
         for ext in declared:

@@ -41,6 +41,25 @@ class SourcePlugin:
         """Prepare source for the shared AST n-gram extractor."""
         return source
 
+    def extract_ml_slices(self, method_source: str, *, base_line: int = 1) -> list[object]:
+        """Optionally return sink-driven code slices for slice-based ML schemas."""
+        return []
+
+    def extract_ml_features(self, source: str, schema_version: str) -> str:
+        """Extract features for the shared ML pipeline; languages may override per schema."""
+        from module_static.ml.features.ast_ngrams import extract_features_for_schema
+
+        return extract_features_for_schema(source, self.language_id, schema_version)
+
+    def predict_ml(
+        self, view: ProjectIndex, models_root: Path, model_version: str
+    ) -> AnalysisResult:
+        """Run ML inference for this language; override to plug in a custom model/algorithm."""
+        from module_static.ml.predictor import load_model, predict_project
+
+        bundle = load_model(models_root, self.language_id, model_version)
+        return predict_project(view, bundle, plugin=self)
+
     def create_taint_semantics(self, view: ProjectIndex) -> object:
         """Return language-specific taint semantics for the shared engine."""
         raise NotImplementedError

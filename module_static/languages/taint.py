@@ -108,6 +108,7 @@ class TaintAnalyzer:
         self._diagnostic_keys: set[tuple[str, int, str]] = set()
         self._timed_out = False
         self._scope_globals: list[set[str]] = []
+        self._html_return_entry_stack: list[bool] = []
 
     def _check_deadline(self) -> bool:
         """Stop gracefully once the scan timeout deadline has elapsed."""
@@ -189,6 +190,12 @@ class TaintAnalyzer:
             for parameter, argument in zip(function.parameters, arguments, strict=False)
         }
         self._scope_globals.append(set())
+        is_html_return = False
+        if not stack:
+            html_return_fn = getattr(self.semantics, "is_html_return_entrypoint", None)
+            if callable(html_return_fn):
+                is_html_return = bool(html_return_fn(function))
+        self._html_return_entry_stack.append(is_html_return)
         try:
             return self._statement(
                 function.body,
@@ -200,6 +207,7 @@ class TaintAnalyzer:
                 branch_guarded,
             )
         finally:
+            self._html_return_entry_stack.pop()
             self._scope_globals.pop()
 
     def _statement(
@@ -223,6 +231,14 @@ class TaintAnalyzer:
             returned = combine(values).with_step(self._location(node, source_file, "return"))
             returned.incomplete = returned.incomplete or uncertain
             returned.branch_guarded = returned.branch_guarded or branch_guarded
+            if (
+                self._html_return_entry_stack
+                and self._html_return_entry_stack[-1]
+                and returned.sources
+            ):
+                self._sink(
+                    node, source_file, symbol, "CWE-79", returned, uncertain, branch_guarded
+                )
             return returned
         if node.type == "if_statement":
             condition_nodes = [

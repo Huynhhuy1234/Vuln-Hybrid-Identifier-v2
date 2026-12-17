@@ -27,8 +27,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     scan.add_argument("--output", type=Path, default=Path("outputs/candidates.json"))
     scan.add_argument("--sast-only", action="store_true")
     scan.add_argument("--models-root", type=Path, default=Path("models"))
-    scan.add_argument("--java-model", default="v1")
-    scan.add_argument("--php-model", default="v1")
+    scan.add_argument("--java-model", default=None)
+    scan.add_argument("--php-model", default=None)
     scan.add_argument("--model", action="append", default=[], metavar="LANGUAGE=VERSION")
     scan.add_argument("--ignore", action="append", default=[])
     scan.add_argument("--max-files", type=int, default=10_000)
@@ -66,7 +66,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
     if min(args.max_files, args.max_bytes, args.max_total_bytes, args.timeout) <= 0:
         parser.error("Resource limits must be positive")
-    versions = {"java": args.java_model, "php": args.php_model}
+    versions = {
+        lang: getattr(plugin, "default_model_version", "v1")
+        for lang, plugin in registry.plugins.items()
+    }
+    if args.java_model is not None:
+        versions["java"] = args.java_model
+    if args.php_model is not None:
+        versions["php"] = args.php_model
     for setting in args.model:
         language, separator, version = setting.partition("=")
         if not separator or language not in registry.plugins or not version.isidentifier():

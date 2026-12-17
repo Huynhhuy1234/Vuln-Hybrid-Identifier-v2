@@ -39,4 +39,12 @@ def fuse(findings: list[Finding]) -> list[Finding]:
                     target.append(item)
         if finding.analysis_status == "incomplete":
             existing.analysis_status = "incomplete"
+        if finding.entry_context is not None and (
+            existing.entry_context is None
+            or (
+                existing.entry_context.get("route") is None
+                and finding.entry_context.get("route") is not None
+            )
+        ):
+            existing.entry_context = finding.entry_context
     return [merged[key] for key in sorted(merged)]

@@ -15,6 +15,7 @@ from module_static.core.contracts import AnalysisResult, Diagnostic, Finding
 from module_static.languages.index import ProjectIndex, node_text
 from module_static.ml.features.ast_ngrams import (
     FEATURE_SCHEMA_VERSION,
+    FEATURE_SCHEMA_VERSION_V4,
     SUPPORTED_FEATURE_SCHEMAS,
     extract_features_for_schema,
 )
@@ -66,12 +67,27 @@ def load_model(
     return ModelBundle(model, vectorizer, metadata)
 
 
-def predict_project(view: ProjectIndex, bundle: ModelBundle) -> AnalysisResult:
-    """Classify each indexed method without fabricating CWE or sink paths."""
+def predict_project(
+    view: ProjectIndex, bundle: ModelBundle, *, plugin: Any = None
+) -> AnalysisResult:
+    """Classify each indexed method (or plugin-provided sink slices) without fabricating CWEs."""
     result = AnalysisResult()
     visited: set[tuple[str, str]] = set()
     threshold = float(bundle.metadata["threshold"])
     schema_version = str(bundle.metadata.get("feature_schema_version") or FEATURE_SCHEMA_VERSION)
+    if plugin is None:
+        from module_static.registry import LanguageRegistry
+
+        registry = LanguageRegistry.discover()
+        plugin = registry.plugins.get(view.language)
+    slice_extractor = getattr(plugin, "extract_ml_slices", None) if plugin is not None else None
+    feature_extractor = getattr(plugin, "extract_ml_features", None) if plugin is not None else None
+
+    def _extract(src: str) -> str:
+        if callable(feature_extractor):
+            return str(feature_extractor(src, schema_version))
+        return extract_features_for_schema(src, view.language, schema_version)
+
     for definitions in view.functions.values():
         for function in definitions:
             key = (function.file.relative_path, function.symbol)
@@ -79,9 +95,63 @@ def predict_project(view: ProjectIndex, bundle: ModelBundle) -> AnalysisResult:
                 continue
             visited.add(key)
             method = function.body.parent or function.body
-            features = extract_features_for_schema(
-                node_text(method, function.file.source), view.language, schema_version
-            )
+            method_source = node_text(method, function.file.source)
+            if schema_version == FEATURE_SCHEMA_VERSION_V4 and callable(slice_extractor):
+                slices = slice_extractor(method_source, base_line=method.start_point.row + 1)
+                if not slices:
+                    continue
+                best_prob = -1.0
+                best_slice = None
+                for item in slices:
+                    features = _extract(item.source)
+                    vector = bundle.vectorizer.transform([features])
+                    prob = float(bundle.model.predict_proba(vector)[0][1])
+                    if prob > best_prob:
+                        best_prob = prob
+                        best_slice = item
+                if best_slice is None or best_prob < threshold:
+                    continue
+                result.findings.append(
+                    Finding(
+                        language=view.language,
+                        anchor={
+                            "file_path": function.file.relative_path,
+                            "start_line": best_slice.sink_line,
+                            "end_line": best_slice.sink_end_line,
+                            "symbol": function.symbol,
+                            "granularity": "method",
+                        },
+                        cwe_hypotheses=[],
+                        analysis_status="suspected",
+                        signals=[
+                            {
+                                "backend_id": f"{view.language}-ml",
+                                "kind": "ml",
+                                "score": best_prob,
+                                "score_type": "model_probability",
+                                "calibrated": False,
+                            }
+                        ],
+                        evidence=[
+                            {
+                                "kind": "ml_sink_slice",
+                                "file_path": function.file.relative_path,
+                                "line": best_slice.sink_line,
+                                "expression": best_slice.sink_expression,
+                            }
+                        ],
+                        provenance=[
+                            {
+                                "backend_id": f"{view.language}-ml",
+                                "backend_version": "0.1.0",
+                                "rule_id": None,
+                                "model_id": bundle.metadata["model_id"],
+                            }
+                        ],
+                    )
+                )
+                continue
+            features = _extract(method_source)
             vector = bundle.vectorizer.transform([features])
             probability = float(bundle.model.predict_proba(vector)[0][1])
             if probability < threshold:

@@ -20,6 +20,7 @@ class PhpPlugin(SourcePlugin):
     extensions = (".php",)
     cwes = tuple(sorted(set(load_php_specs().supported_cwes) | set(PATTERN_CWES)))
     ml_enabled = True
+    default_model_version = "php_v4_slice_et"
 
     def create_parser(self) -> Parser:
         """Create the PHP Tree-sitter parser on demand."""
@@ -56,6 +57,12 @@ class PhpPlugin(SourcePlugin):
         if masked.strip() and "<?" not in masked:
             return f"<?php\n{masked}"
         return masked
+
+    def extract_ml_slices(self, method_source: str, *, base_line: int = 1) -> list[object]:
+        """Extract VulEye-inspired sink-driven backward slices for PHP ML schemas."""
+        from module_static.ml.slicer import extract_php_sink_slices
+
+        return extract_php_sink_slices(method_source, base_line=base_line)
 
 
 def create_plugin() -> PhpPlugin:

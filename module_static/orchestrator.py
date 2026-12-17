@@ -162,12 +162,15 @@ def scan_project(
             continue
         _ = ml_budget
         try:
-            bundle = load_model(
-                models_root,
-                language,
-                versions.get(language, getattr(plugin, "default_model_version", "v1")),
+            model_version = versions.get(
+                language, getattr(plugin, "default_model_version", "v1")
             )
-            ml_result = predict_project(view, bundle)
+            custom_predict = getattr(plugin, "predict_ml", None)
+            if callable(custom_predict):
+                ml_result = custom_predict(view, models_root, model_version)
+            else:
+                bundle = load_model(models_root, language, model_version)
+                ml_result = predict_project(view, bundle, plugin=plugin)
             if any(finding.language != language for finding in ml_result.findings):
                 raise ValueError("ML finding language differs from plugin")
             make_envelope(inventory.root.name, ml_result.findings, ml_result.diagnostics, [])

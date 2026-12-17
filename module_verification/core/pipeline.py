@@ -32,11 +32,15 @@ def _resolve_cwe(candidate: Candidate, plan: TestPlan | None) -> tuple[str | Non
     candidate_cwes = {item.cwe for item in candidate.cwe_hypotheses if item.cwe}
     selected = candidate_cwes
     if plan is not None:
-        selected = {
-            item.cwe
-            for item in plan.hypothesized_cwes
-            if item.origin == "static" and item.cwe in candidate_cwes
-        }
+        if candidate_cwes:
+            selected = {
+                item.cwe
+                for item in plan.hypothesized_cwes
+                if item.origin == "static" and item.cwe in candidate_cwes
+            }
+        else:
+            # Allow ML-only or exploratory candidates where Module 2 proposed a concrete CWE.
+            selected = {item.cwe for item in plan.hypothesized_cwes if item.cwe}
     if not selected:
         return None, "missing"
     if len(selected) > 1:
@@ -204,14 +208,36 @@ def _finding(join: CorrelatedFinding, trace: ExecutionEnvelope) -> VerifiedFindi
         any_truncated = bool(
             (baseline and baseline.truncated) or any(obs.truncated for _, obs in probe_pairs)
         )
+        status_changed = selected_comparison.status_changed if selected_comparison else None
+        body_hash_changed = (
+            selected_comparison.body_hash_changed if selected_comparison else None
+        )
+        elapsed_ms_delta = selected_comparison.elapsed_ms_delta if selected_comparison else None
+        if baseline and selected_probe:
+            if (
+                status_changed is None
+                and baseline.status_code is not None
+                and selected_probe.status_code is not None
+            ):
+                status_changed = baseline.status_code != selected_probe.status_code
+            if (
+                body_hash_changed is None
+                and baseline.body_sha256 is not None
+                and selected_probe.body_sha256 is not None
+            ):
+                body_hash_changed = baseline.body_sha256 != selected_probe.body_sha256
+            if (
+                elapsed_ms_delta is None
+                and baseline.elapsed_ms is not None
+                and selected_probe.elapsed_ms is not None
+            ):
+                elapsed_ms_delta = selected_probe.elapsed_ms - baseline.elapsed_ms
         summary = ObservationSummary(
             baseline_status=baseline.status_code if baseline else None,
             probe_status=selected_probe.status_code if selected_probe else None,
-            status_changed=selected_comparison.status_changed if selected_comparison else None,
-            body_hash_changed=selected_comparison.body_hash_changed
-            if selected_comparison
-            else None,
-            elapsed_ms_delta=selected_comparison.elapsed_ms_delta if selected_comparison else None,
+            status_changed=status_changed,
+            body_hash_changed=body_hash_changed,
+            elapsed_ms_delta=elapsed_ms_delta,
             truncated=any_truncated,
         )
     supporting = sorted({identifier for item in observations for identifier in item.evidence_ids})

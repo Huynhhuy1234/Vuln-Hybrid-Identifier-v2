@@ -145,6 +145,7 @@ class PhpTaintSemantics:
         self._rest_endpoints: list[RestEndpoint] | None = None
         self._ajax_endpoints_cache: list[AjaxEndpoint] | None = None
         self._wp_hook_seeds_cache: dict[tuple[str, int], list[int]] | None = None
+        self._wp_html_return_entrypoints_cache: set[tuple[str, int]] | None = None
         self._source_wrappers: set[tuple[str | None, str]] = set()
         self._sql_sink_wrappers: set[tuple[str | None, str]] = set()
         self._init_wrapper_summaries()
@@ -165,11 +166,18 @@ class PhpTaintSemantics:
                 result.append(Value())
         return result
 
+    def is_html_return_entrypoint(self, function: FunctionDef) -> bool:
+        """Report whether a WordPress shortcode or block render callback returns rendered HTML."""
+        self._wp_hook_seeds()
+        key = (function.file.relative_path, function.body.start_point.row + 1)
+        return key in (self._wp_html_return_entrypoints_cache or set())
+
     def _wp_hook_seeds(self) -> dict[tuple[str, int], list[int]]:
         """Index WordPress filter, shortcode, and block render callbacks to their tainted param indices."""
         if self._wp_hook_seeds_cache is not None:
             return self._wp_hook_seeds_cache
         mapping: dict[tuple[str, int], set[int]] = {}
+        html_returns: set[tuple[str, int]] = set()
         for source_file in self.view.files:
             source = source_file.source
             for node in descendants(source_file.tree.root_node):
@@ -183,6 +191,7 @@ class PhpTaintSemantics:
                 args = [child for child in args_node.named_children if child.type == "argument"]
                 tainted_params: list[int] = []
                 callback: Node | None = None
+                is_html_return = False
                 if fn_name == "add_filter" and len(args) >= 2:
                     hook = _literal(args[0], source)
                     if hook and hook in self.spec.wp_filter_entrypoints:
@@ -195,6 +204,7 @@ class PhpTaintSemantics:
                         self.spec.wp_shortcode_entrypoint.get("tainted_params", [0, 1])
                     )
                     callback = args[1]
+                    is_html_return = True
                 elif (
                     fn_name == "register_block_type"
                     and len(args) >= 2
@@ -206,6 +216,7 @@ class PhpTaintSemantics:
                                 self.spec.wp_block_entrypoint.get("tainted_params", [0, 1])
                             )
                             callback = val_node
+                            is_html_return = True
                             break
                 if callback is None or not tainted_params:
                     continue
@@ -213,7 +224,10 @@ class PhpTaintSemantics:
                     callback = callback.named_children[-1]
                 for start_line, _end_line, path in self._callback_ranges(callback, source_file):
                     mapping.setdefault((path, start_line), set()).update(tainted_params)
+                    if is_html_return:
+                        html_returns.add((path, start_line))
         self._wp_hook_seeds_cache = {key: sorted(val) for key, val in mapping.items()}
+        self._wp_html_return_entrypoints_cache = html_returns
         return self._wp_hook_seeds_cache
 
     def _init_wrapper_summaries(self) -> None:
@@ -314,6 +328,13 @@ class PhpTaintSemantics:
         if node.type == "subscript_expression" and node.named_children:
             base = node.named_children[0]
             base_name = node_text(base, source)
+            if (
+                len(node.named_children) >= 2
+                and base_name.startswith("$_FILES")
+                and node_text(node.named_children[1], source).strip("'\"") == "tmp_name"
+            ):
+                evidence = location(node, source_file, "source")
+                return Value([evidence], [evidence])
             if base_name in INPUT_SUPERGLOBALS:
                 evidence = location(node, source_file, "source")
                 return Value([evidence], [evidence])
@@ -396,6 +417,26 @@ class PhpTaintSemantics:
                 else:
                     value.sanitized.discard("CWE-89")
             return value
+        if (
+            not receiver
+            and name.lower() in {"file_get_contents", "file"}
+            and arguments
+            and arguments[0].sources
+            and all(
+                "$_FILES" in str(src.get("expression") or "")
+                and "tmp_name" in str(src.get("expression") or "")
+                for src in arguments[0].sources
+            )
+        ):
+            src_val = arguments[0]
+            return Value(
+                src_val.sources[:],
+                src_val.steps[:],
+                sanitized=src_val.sanitized - {"CWE-22"},
+                incomplete=src_val.incomplete,
+                parameter_hints=src_val.parameter_hints[:],
+                branch_guarded=src_val.branch_guarded,
+            )
         if not receiver and name in NON_PROPAGATING_CALLS:
             return Value()
         if not receiver and name.lower() == "date" and arguments and not arguments[0].sources:
