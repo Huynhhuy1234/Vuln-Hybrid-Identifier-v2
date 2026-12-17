@@ -21,5 +21,62 @@
     "95": 1632,
     "98": 3264
   },
-  "note": "Labels derive only from explicit 'Safe sample'/'Unsafe sample' comments. Review unresolved rows and validate against authoritative dataset metadata before training. CWE comes from path, not verified ground truth."
+  "cwe_label_breakdown": {
+    "78": {
+      "unsafe": 624,
+      "safe": 1872
+    },
+    "79": {
+      "unsafe": 4352,
+      "safe": 5728
+    },
+    "89": {
+      "unsafe": 912,
+      "safe": 8640
+    },
+    "90": {
+      "unsafe": 2112,
+      "safe": 1728
+    },
+    "91": {
+      "unsafe": 1264,
+      "safe": 4784
+    },
+    "95": {
+      "unsafe": 336,
+      "safe": 1296
+    },
+    "98": {
+      "unsafe": 672,
+      "safe": 2592
+    },
+    "209": {
+      "unsafe": 3,
+      "safe": 5
+    },
+    "311": {
+      "unsafe": 2,
+      "safe": 2
+    },
+    "327": {
+      "unsafe": 5,
+      "safe": 3
+    },
+    "601": {
+      "unsafe": 2592,
+      "safe": 2208
+    },
+    "862": {
+      "unsafe": 80,
+      "safe": 400
+    }
+  },
+  "pipeline_audit": {
+    "unique_template_groups": 77,
+    "unique_code_sha256": 41701,
+    "duplicate_code_rows": 511,
+    "conflicting_code_hashes": 1,
+    "flaw_marker_vs_label_mismatch": 0
+  },
+  "note": "Labels derive from explicit 'Safe sample'/'Unsafe sample' comments. Use `template_group` or `code_sha256` for leak-free grouped train/test splits and deduplication."
 }
