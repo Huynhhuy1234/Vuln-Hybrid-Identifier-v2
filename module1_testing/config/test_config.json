@@ -1,0 +1,1 @@
+{"default_mode": "sast-only", "default_php_model": "v1", "target_cwes": ["CWE-79", "CWE-89", "CWE-78", "CWE-22"]}

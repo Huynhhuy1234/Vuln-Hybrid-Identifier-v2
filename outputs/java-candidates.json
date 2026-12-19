@@ -1,0 +1,278 @@
+{
+  "candidates": [
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 3,
+        "file_path": "C.java",
+        "granularity": "sink",
+        "start_line": 3,
+        "symbol": "C.sink"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-78",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "request.getParameter(\"cmd\")",
+          "file_path": "A.java",
+          "kind": "source",
+          "line": 3
+        },
+        {
+          "expression": "Runtime.getRuntime().exec(command)",
+          "file_path": "C.java",
+          "kind": "sink",
+          "line": 3
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-08829349C4494725",
+      "language": "java",
+      "paths": [
+        {
+          "complete": true,
+          "steps": [
+            {
+              "expression": "request.getParameter(\"cmd\")",
+              "file_path": "A.java",
+              "kind": "source",
+              "line": 3
+            },
+            {
+              "expression": "B.pass(input)",
+              "file_path": "A.java",
+              "kind": "call",
+              "line": 4
+            },
+            {
+              "expression": "C.sink(value)",
+              "file_path": "B.java",
+              "kind": "call",
+              "line": 3
+            },
+            {
+              "expression": "Runtime.getRuntime().exec(command)",
+              "file_path": "C.java",
+              "kind": "sink",
+              "line": 3
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "java-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "java-cwe-78"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "java-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "capabilities": [
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "file_path": null,
+      "impact": "SAST-only scan",
+      "language": "java",
+      "reason": "ML missing_model (FileNotFoundError)",
+      "severity": "warning",
+      "stage": "ml"
+    }
+  ],
+  "project": {
+    "name": "java",
+    "revision": null
+  },
+  "scan": {
+    "coverage": {
+      "detection": {
+        "java:CWE-78": 1
+      },
+      "discovery": {
+        "discovered": {
+          "java": 3,
+          "php": 0
+        },
+        "excluded": []
+      },
+      "evaluation": "not_evaluated",
+      "semantic": {
+        "java": {
+          "indexed_functions": 3,
+          "parsed_files": 3,
+          "unresolved_diagnostics": 0
+        }
+      }
+    },
+    "ml_status": {
+      "java": "missing_model",
+      "php": "not_applicable"
+    },
+    "scan_id": "b5bd68098455ebd8",
+    "status": "completed_with_limits",
+    "tool_version": "0.1.0"
+  },
+  "schema_version": "2.0"
+}

@@ -1,0 +1,2041 @@
+{
+  "schema_version": "1.0",
+  "source_scan": {
+    "schema_version": "2.0",
+    "scan_id": "3993934a05b24faa"
+  },
+  "plans": [
+    {
+      "plan_id": "PLAN-0CA0C4B7FFED7AD0",
+      "candidate_id": "CAND-0CA0C4B7FFED7AD0",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-89",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [
+          "Module 1 reports source at ev-001",
+          "Module 1 reports sink at ev-002"
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-89",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [],
+        "uncertainties": [],
+        "missing_context": [],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/stage1/v1/sp-sqli-any",
+        "parameter": "item"
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "item": "1"
+          },
+          "expected_observation": "Record ordinary sandbox response for comparison",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "item": "1'"
+          },
+          "expected_observation": "Compare query handling and errors with baseline",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "sp_04_sqli_request_any.php",
+          "line": 26,
+          "expression": "$_REQUEST['item']"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "sp_04_sqli_request_any.php",
+          "line": 29,
+          "expression": "$wpdb->get_var(\"SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_name = '\" . $item . \"'\")"
+        }
+      ],
+      "diagnostics": [],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-0EA52DB0B060E354",
+      "candidate_id": "CAND-0EA52DB0B060E354",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-0F972200A924329C",
+      "candidate_id": "CAND-0F972200A924329C",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-2215472B7A3A14FE",
+      "candidate_id": "CAND-2215472B7A3A14FE",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-89",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [
+          "Module 1 reports source at ev-001",
+          "Module 1 reports sink at ev-002"
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-89",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [],
+        "uncertainties": [],
+        "missing_context": [],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/stage1/v1/tp-sqli",
+        "parameter": "id"
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "id": "1"
+          },
+          "expected_observation": "Record ordinary sandbox response for comparison",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "id": "1'"
+          },
+          "expected_observation": "Compare query handling and errors with baseline",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "tp_01_sqli.php",
+          "line": 25,
+          "expression": "$request->get_param('id')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "tp_01_sqli.php",
+          "line": 28,
+          "expression": "$wpdb->get_results(\"SELECT ID, post_title FROM {$wpdb->posts} WHERE ID = \" . $id)"
+        }
+      ],
+      "diagnostics": [],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-2516E8D0BEBABDCB",
+      "candidate_id": "CAND-2516E8D0BEBABDCB",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-2601B807F9680810",
+      "candidate_id": "CAND-2601B807F9680810",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-2BF0582884CB07C9",
+      "candidate_id": "CAND-2BF0582884CB07C9",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-2F17649B22146200",
+      "candidate_id": "CAND-2F17649B22146200",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-3125B1F986102AD0",
+      "candidate_id": "CAND-3125B1F986102AD0",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-3538F0B4A9BA7174",
+      "candidate_id": "CAND-3538F0B4A9BA7174",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-4C62E149FA64A94C",
+      "candidate_id": "CAND-4C62E149FA64A94C",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-79",
+          "origin": "static"
+        }
+      ],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [
+          "Module 1 reports source at ev-001",
+          "Module 1 reports sink at ev-002"
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-79",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [],
+        "uncertainties": [],
+        "missing_context": [],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": null,
+        "parameter": "notice"
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "notice": "m2-marker"
+          },
+          "expected_observation": "Record ordinary sandbox response for comparison",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "notice": "<b>m2-marker</b>"
+          },
+          "expected_observation": "Compare encoded and rendered marker in response",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "edge_02_non_rest_hook.php",
+          "line": 17,
+          "expression": "$_GET['notice']"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "edge_02_non_rest_hook.php",
+          "line": 20,
+          "expression": "echo '<div class=\"s1-notice\">' . $notice . '</div>';"
+        }
+      ],
+      "diagnostics": [
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-52AF460063B7467C",
+      "candidate_id": "CAND-52AF460063B7467C",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-57177B6DF6783EE0",
+      "candidate_id": "CAND-57177B6DF6783EE0",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-5C5916BDC2404DF3",
+      "candidate_id": "CAND-5C5916BDC2404DF3",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-648DF2E29F6F481B",
+      "candidate_id": "CAND-648DF2E29F6F481B",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-79",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [
+          "Module 1 reports source at ev-001",
+          "Module 1 reports sink at ev-002"
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-79",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [],
+        "uncertainties": [],
+        "missing_context": [],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/stage1/v1/sp-xss-script",
+        "parameter": "term"
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "term": "m2-marker"
+          },
+          "expected_observation": "Record ordinary sandbox response for comparison",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "term": "<b>m2-marker</b>"
+          },
+          "expected_observation": "Compare encoded and rendered marker in response",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "sp_03_xss_script_context.php",
+          "line": 23,
+          "expression": "$request->get_param('term')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "sp_03_xss_script_context.php",
+          "line": 27,
+          "expression": "echo '<script>var q = \"' . $term . '\";</script>';"
+        }
+      ],
+      "diagnostics": [],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-673D32907E0067B2",
+      "candidate_id": "CAND-673D32907E0067B2",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-79",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [
+          "Module 1 reports source at ev-001",
+          "Module 1 reports sink at ev-002"
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-79",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [],
+        "uncertainties": [],
+        "missing_context": [],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/stage1/v1/sp-xss-passthrough",
+        "parameter": "q"
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "q": "m2-marker"
+          },
+          "expected_observation": "Record ordinary sandbox response for comparison",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "q": "<b>m2-marker</b>"
+          },
+          "expected_observation": "Compare encoded and rendered marker in response",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "sp_02_xss_passthrough.php",
+          "line": 23,
+          "expression": "$request->get_param('q')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "sp_02_xss_passthrough.php",
+          "line": 28,
+          "expression": "echo '<p>Results for: ' . $q . '</p>';"
+        }
+      ],
+      "diagnostics": [],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-6FA6524771EB0AB2",
+      "candidate_id": "CAND-6FA6524771EB0AB2",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-75BB39A148DD1B7B",
+      "candidate_id": "CAND-75BB39A148DD1B7B",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-7608B4D7B4F12596",
+      "candidate_id": "CAND-7608B4D7B4F12596",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-8433D4E3BDFE94B9",
+      "candidate_id": "CAND-8433D4E3BDFE94B9",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-89",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [
+          "Module 1 reports source at ev-001",
+          "Module 1 reports sink at ev-002"
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-89",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [],
+        "uncertainties": [],
+        "missing_context": [],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/stage1/v1/sp-sqli-prepare",
+        "parameter": "title"
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "title": "1"
+          },
+          "expected_observation": "Record ordinary sandbox response for comparison",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "title": "1'"
+          },
+          "expected_observation": "Compare query handling and errors with baseline",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "sp_01_sqli_bad_prepare.php",
+          "line": 25,
+          "expression": "$request->get_param('title')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "sp_01_sqli_bad_prepare.php",
+          "line": 29,
+          "expression": "$wpdb->get_results($sql)"
+        }
+      ],
+      "diagnostics": [],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-848A59CD37C4B87E",
+      "candidate_id": "CAND-848A59CD37C4B87E",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-949A60F2CC38BD4C",
+      "candidate_id": "CAND-949A60F2CC38BD4C",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-79",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [
+          "Module 1 reports source at ev-001",
+          "Module 1 reports sink at ev-002"
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-79",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [],
+        "uncertainties": [],
+        "missing_context": [],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/stage1/v1/sp-xss-passthrough",
+        "parameter": "q"
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "q": "m2-marker"
+          },
+          "expected_observation": "Record ordinary sandbox response for comparison",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "q": "<b>m2-marker</b>"
+          },
+          "expected_observation": "Compare encoded and rendered marker in response",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "sp_02_xss_passthrough.php",
+          "line": 23,
+          "expression": "$request->get_param('q')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "sp_02_xss_passthrough.php",
+          "line": 27,
+          "expression": "echo '<input type=\"search\" name=\"q\" value=\"' . $q . '\">';"
+        }
+      ],
+      "diagnostics": [],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-A1DEA84BEAD89425",
+      "candidate_id": "CAND-A1DEA84BEAD89425",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-A652454F9C77A70A",
+      "candidate_id": "CAND-A652454F9C77A70A",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-AE4BC6473919E7E1",
+      "candidate_id": "CAND-AE4BC6473919E7E1",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-B99735A3F4BBF86E",
+      "candidate_id": "CAND-B99735A3F4BBF86E",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-BA27D9C56DC447D9",
+      "candidate_id": "CAND-BA27D9C56DC447D9",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-C298D0A943905642",
+      "candidate_id": "CAND-C298D0A943905642",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-C40ED6BAB87D7407",
+      "candidate_id": "CAND-C40ED6BAB87D7407",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-C548871B6A3DB14B",
+      "candidate_id": "CAND-C548871B6A3DB14B",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-C98A26A642FC06CE",
+      "candidate_id": "CAND-C98A26A642FC06CE",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-E18071A7D54A70B4",
+      "candidate_id": "CAND-E18071A7D54A70B4",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-EF242BF0CE265E34",
+      "candidate_id": "CAND-EF242BF0CE265E34",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-EFEAD2613C6EE680",
+      "candidate_id": "CAND-EFEAD2613C6EE680",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-22",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [
+          "Module 1 reports source at ev-001",
+          "Module 1 reports sink at ev-002"
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-22",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [],
+        "uncertainties": [],
+        "missing_context": [],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/stage1/v1/tp-path",
+        "parameter": "file"
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "file": "m2-marker.txt"
+          },
+          "expected_observation": "Record ordinary sandbox response for comparison",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "file": "../m2-marker.txt"
+          },
+          "expected_observation": "Compare path handling and access checks with baseline",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "tp_04_path_traversal.php",
+          "line": 23,
+          "expression": "$request->get_param('file')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "tp_04_path_traversal.php",
+          "line": 26,
+          "expression": "file_get_contents('/var/www/html/wp-content/uploads/' . $file)"
+        }
+      ],
+      "diagnostics": [],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-F24D58845B385268",
+      "candidate_id": "CAND-F24D58845B385268",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-79",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [
+          "Module 1 reports source at ev-001",
+          "Module 1 reports sink at ev-002"
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-79",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [],
+        "uncertainties": [],
+        "missing_context": [],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/stage1/v1/tp-xss",
+        "parameter": "name"
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "name": "m2-marker"
+          },
+          "expected_observation": "Record ordinary sandbox response for comparison",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "name": "<b>m2-marker</b>"
+          },
+          "expected_observation": "Compare encoded and rendered marker in response",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "tp_02_xss.php",
+          "line": 23,
+          "expression": "$request->get_param('name')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "tp_02_xss.php",
+          "line": 27,
+          "expression": "echo '<div class=\"greeting\">Hello, ' . $name . '</div>';"
+        }
+      ],
+      "diagnostics": [],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-F30467BFF919104C",
+      "candidate_id": "CAND-F30467BFF919104C",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No complete source-to-sink evidence in packet"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No supported CWE hypothesis",
+        "Known route or parameter is missing"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-F6F73A4923A007DD",
+      "candidate_id": "CAND-F6F73A4923A007DD",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-78",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [
+          "Module 1 reports source at ev-001",
+          "Module 1 reports sink at ev-002"
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-78",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [],
+        "uncertainties": [],
+        "missing_context": [],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/stage1/v1/tp-cmdi",
+        "parameter": "target"
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "target": "m2-marker"
+          },
+          "expected_observation": "Record ordinary sandbox response for comparison",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "target": "m2-marker; echo m2-marker"
+          },
+          "expected_observation": "Compare handling of command separators with baseline",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "tp_03_cmdi.php",
+          "line": 23,
+          "expression": "$request->get_param('target')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "tp_03_cmdi.php",
+          "line": 26,
+          "expression": "shell_exec(\"echo \" . $target)"
+        }
+      ],
+      "diagnostics": [],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-FA4BED6AA4796D81",
+      "candidate_id": "CAND-FA4BED6AA4796D81",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-79",
+          "origin": "static"
+        }
+      ],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [
+          "Module 1 reports source at ev-001",
+          "Module 1 reports sink at ev-002"
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-79",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [],
+        "uncertainties": [
+          "Module 1 taint path is incomplete",
+          "Module 1 has unresolved semantics"
+        ],
+        "missing_context": [
+          "source-to-sink proof"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/stage1/v1/edge-dynamic",
+        "parameter": "input"
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "input": "m2-marker"
+          },
+          "expected_observation": "Record ordinary sandbox response for comparison",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "input": "<b>m2-marker</b>"
+          },
+          "expected_observation": "Compare encoded and rendered marker in response",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "edge_01_dynamic_dispatch.php",
+          "line": 23,
+          "expression": "$request->get_param('input')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "edge_01_dynamic_dispatch.php",
+          "line": 32,
+          "expression": "echo '<div class=\"result\">' . $result . '</div>';"
+        }
+      ],
+      "diagnostics": [
+        "Module 1 taint path is incomplete",
+        "Module 1 has unresolved semantics"
+      ],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    }
+  ],
+  "diagnostics": []
+}

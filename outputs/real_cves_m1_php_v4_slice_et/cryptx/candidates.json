@@ -1,0 +1,1884 @@
+{
+  "candidates": [
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2808,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 2808,
+        "symbol": "CryptX\\CryptX.rewriteOpeningAnchorTag"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "return $html;",
+          "file_path": "classes/CryptX.php",
+          "kind": "ml_sink_slice",
+          "line": 2808
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-0667974DE777CD2C",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6993169221311907,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2778,
+        "file_path": "classes/CryptX.php",
+        "granularity": "sink",
+        "start_line": 2773,
+        "symbol": "CryptX\\CryptX.addClassToAnchor"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-116",
+          "score": 0.8,
+          "score_type": "rule_confidence"
+        }
+      ],
+      "entry_context": null,
+      "evidence": [
+        {
+          "detail": "Dynamic variable concatenated into preg_replace() replacement string alongside PCRE backreferences without escaping '$' / '\\'",
+          "expression": "preg_replace(\n                                '/((?:^|\\s)class\\s*=\\s*([\"\\']))(.*?)\\2/i',\n                                '$1$3 ' . $class . '$2',\n              ",
+          "file_path": "classes/CryptX.php",
+          "kind": "pattern_match",
+          "line": 2773
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-19146370ED359971",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-pattern:cwe116-preg-replace-backref"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "rule_id": "php-pattern:cwe116-preg-replace-backref",
+          "score": 0.8,
+          "score_type": "rule_confidence"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "incomplete",
+      "anchor": {
+        "end_line": 796,
+        "file_path": "classes/CryptX.php",
+        "granularity": "sink",
+        "start_line": 796,
+        "symbol": "CryptX\\CryptX.cryptXShortcode"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-79",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "{\n        // Decode attributes if needed\n        $attributes = $this->decodeAttributes($atts);\n        $attributes = array_change_key_case($attributes, CASE_LOW",
+          "file_path": "classes/CryptX.php",
+          "kind": "source",
+          "line": 729
+        },
+        {
+          "expression": "return $processedContent;",
+          "file_path": "classes/CryptX.php",
+          "kind": "sink",
+          "line": 796
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-23E4FF71B81D9AB5",
+      "language": "php",
+      "paths": [
+        {
+          "complete": false,
+          "steps": [
+            {
+              "expression": "{\n        // Decode attributes if needed\n        $attributes = $this->decodeAttributes($atts);\n        $attributes = array_change_key_case($attributes, CASE_LOW",
+              "file_path": "classes/CryptX.php",
+              "kind": "source",
+              "line": 729
+            },
+            {
+              "expression": "$this->addLinkToEmailAddresses($content, true)",
+              "file_path": "classes/CryptX.php",
+              "kind": "call",
+              "line": 775
+            },
+            {
+              "expression": "return $content;",
+              "file_path": "classes/CryptX.php",
+              "kind": "return",
+              "line": 1650
+            },
+            {
+              "expression": "return $content;",
+              "file_path": "classes/CryptX.php",
+              "kind": "return",
+              "line": 1657
+            },
+            {
+              "expression": "return $content;",
+              "file_path": "classes/CryptX.php",
+              "kind": "return",
+              "line": 1668
+            },
+            {
+              "expression": "$this->withShortcodesProtected($content, function (string $masked) use ($src, $tar): string {\n            // Exempt addresses are set aside for the duration. Th",
+              "file_path": "classes/CryptX.php",
+              "kind": "call",
+              "line": 1710
+            },
+            {
+              "expression": "$process($content)",
+              "file_path": "classes/CryptX.php",
+              "kind": "call",
+              "line": 558
+            },
+            {
+              "expression": "return $process($content);",
+              "file_path": "classes/CryptX.php",
+              "kind": "return",
+              "line": 558
+            },
+            {
+              "expression": "$process($content)",
+              "file_path": "classes/CryptX.php",
+              "kind": "call",
+              "line": 580
+            },
+            {
+              "expression": "return $process($content);",
+              "file_path": "classes/CryptX.php",
+              "kind": "return",
+              "line": 580
+            },
+            {
+              "expression": "$process($content)",
+              "file_path": "classes/CryptX.php",
+              "kind": "call",
+              "line": 617
+            },
+            {
+              "expression": "return $process($content);",
+              "file_path": "classes/CryptX.php",
+              "kind": "return",
+              "line": 617
+            },
+            {
+              "expression": "$process($masked)",
+              "file_path": "classes/CryptX.php",
+              "kind": "call",
+              "line": 620
+            },
+            {
+              "expression": "return str_replace($tokens, $store, $result);",
+              "file_path": "classes/CryptX.php",
+              "kind": "return",
+              "line": 642
+            },
+            {
+              "expression": "return $this->withShortcodesProtected($content, function (string $masked) use ($src, $tar): string {\n            // Exempt addresses are set aside for the durat",
+              "file_path": "classes/CryptX.php",
+              "kind": "return",
+              "line": 1710
+            },
+            {
+              "expression": "$this->addQueryToMailtoLinks($content, $mailQuery)",
+              "file_path": "classes/CryptX.php",
+              "kind": "call",
+              "line": 782
+            },
+            {
+              "expression": "return $result ?? $content;",
+              "file_path": "classes/CryptX.php",
+              "kind": "return",
+              "line": 702
+            },
+            {
+              "expression": "$this->findEmailAddressesInContent($content, true)",
+              "file_path": "classes/CryptX.php",
+              "kind": "call",
+              "line": 785
+            },
+            {
+              "expression": "return $content;",
+              "file_path": "classes/CryptX.php",
+              "kind": "return",
+              "line": 1552
+            },
+            {
+              "expression": "return $content;",
+              "file_path": "classes/CryptX.php",
+              "kind": "return",
+              "line": 1561
+            },
+            {
+              "expression": "$this->withShortcodesProtected($content, static function (string $masked) use ($mailtoRegex, $that): string {\n                $result = preg_replace_callback($m",
+              "file_path": "classes/CryptX.php",
+              "kind": "call",
+              "line": 1581
+            },
+            {
+              "expression": "return $content;",
+              "file_path": "classes/CryptX.php",
+              "kind": "return",
+              "line": 1591
+            },
+            {
+              "expression": "$this->replaceEmailInContent($content, true)",
+              "file_path": "classes/CryptX.php",
+              "kind": "call",
+              "line": 786
+            },
+            {
+              "expression": "return $content;",
+              "file_path": "classes/CryptX.php",
+              "kind": "return",
+              "line": 1082
+            },
+            {
+              "expression": "return $content;",
+              "file_path": "classes/CryptX.php",
+              "kind": "return",
+              "line": 1088
+            },
+            {
+              "expression": "$this->withShortcodesProtected(\n                $content,\n                fn(string $masked): string => $this->replaceEmailWithLinkText($masked)\n            )",
+              "file_path": "classes/CryptX.php",
+              "kind": "call",
+              "line": 1099
+            },
+            {
+              "expression": "return $content;",
+              "file_path": "classes/CryptX.php",
+              "kind": "return",
+              "line": 1105
+            },
+            {
+              "expression": "return $processedContent;",
+              "file_path": "classes/CryptX.php",
+              "kind": "return",
+              "line": 796
+            },
+            {
+              "expression": "return $processedContent;",
+              "file_path": "classes/CryptX.php",
+              "kind": "sink",
+              "line": 796
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-79"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": [
+        {
+          "expression": "return $processedContent;",
+          "file_path": "classes/CryptX.php",
+          "kind": "sink",
+          "line": 796,
+          "reason": "unresolved_call_or_limit"
+        }
+      ]
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2843,
+        "file_path": "classes/CryptX.php",
+        "granularity": "sink",
+        "start_line": 2843,
+        "symbol": "CryptX\\CryptX.addIdToAnchor"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-116",
+          "score": 0.8,
+          "score_type": "rule_confidence"
+        }
+      ],
+      "entry_context": null,
+      "evidence": [
+        {
+          "detail": "Dynamic variable concatenated into preg_replace() replacement string alongside PCRE backreferences without escaping '$' / '\\'",
+          "expression": "preg_replace('/(\\s*\\/?>)$/', ' id=\"' . $id . '\"$1', $tag, 1)",
+          "file_path": "classes/CryptX.php",
+          "kind": "pattern_match",
+          "line": 2843
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-254BBF658DED2D7D",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-pattern:cwe116-preg-replace-backref"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "rule_id": "php-pattern:cwe116-preg-replace-backref",
+          "score": 0.8,
+          "score_type": "rule_confidence"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 167,
+        "file_path": "classes/Exposure.php",
+        "granularity": "method",
+        "start_line": 167,
+        "symbol": "CryptX\\Exposure.cleanAddress"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "$cleaned = preg_replace(self::INVISIBLE_PATTERN, '', $value);",
+          "file_path": "classes/Exposure.php",
+          "kind": "ml_sink_slice",
+          "line": 167
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-4B34E6E2FF33F5EE",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.657970932426444,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2781,
+        "file_path": "classes/CryptX.php",
+        "granularity": "sink",
+        "start_line": 2781,
+        "symbol": "CryptX\\CryptX.addClassToAnchor"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-116",
+          "score": 0.8,
+          "score_type": "rule_confidence"
+        }
+      ],
+      "entry_context": null,
+      "evidence": [
+        {
+          "detail": "Dynamic variable concatenated into preg_replace() replacement string alongside PCRE backreferences without escaping '$' / '\\'",
+          "expression": "preg_replace('/(\\s*\\/?>)$/', ' class=\"' . $class . '\"$1', $tag, 1)",
+          "file_path": "classes/CryptX.php",
+          "kind": "pattern_match",
+          "line": 2781
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-4DF3950534C22E15",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-pattern:cwe116-preg-replace-backref"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "rule_id": "php-pattern:cwe116-preg-replace-backref",
+          "score": 0.8,
+          "score_type": "rule_confidence"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2224,
+        "file_path": "classes/CryptX.php",
+        "granularity": "sink",
+        "start_line": 2224,
+        "symbol": "CryptX\\CryptX.convertArrayToArgumentString"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-74",
+          "score": 0.78,
+          "score_type": "rule_confidence"
+        }
+      ],
+      "entry_context": null,
+      "evidence": [
+        {
+          "detail": "Attribute key $key is interpolated unescaped into shortcode/HTML attribute string while only the value is escaped",
+          "expression": "sprintf(\" %s=\\\"%s\\\"\", $key,",
+          "file_path": "classes/CryptX.php",
+          "kind": "pattern_match",
+          "line": 2224
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-4E7BF37178ABB455",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-pattern:cwe74-shortcode-key-injection"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "rule_id": "php-pattern:cwe74-shortcode-key-injection",
+          "score": 0.78,
+          "score_type": "rule_confidence"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2845,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 2830,
+        "symbol": "CryptX\\CryptX.addIdToAnchor"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "return $this->rewriteOpeningAnchorTag(\n                $html,\n                function (string $tag) use ($id): string {\n                    // Same reasoning a",
+          "file_path": "classes/CryptX.php",
+          "kind": "ml_sink_slice",
+          "line": 2830
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-5052A551E66223B0",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5746024876802723,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 938,
+        "file_path": "classes/CryptX.php",
+        "granularity": "sink",
+        "start_line": 938,
+        "symbol": "CryptX\\CryptX.cryptXtinyUrl"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-400",
+          "score": 0.78,
+          "score_type": "rule_confidence"
+        }
+      ],
+      "entry_context": {
+        "auth_required": false,
+        "basis": "REQUEST_URI image endpoint on init hook",
+        "entry_type": "http",
+        "method": "GET",
+        "route": "/<md5(site_url)>/<token_or_email>"
+      },
+      "evidence": [
+        {
+          "detail": "Unauthenticated dynamic PNG rendering (imagecreatetruecolor/imagettftext) triggered from REQUEST_URI without rate limiting and guarded only by predictable md5(get_bloginfo()) route hash (CWE-328)",
+          "expression": "imagecreatetruecolor(...) / imagettftext(...)",
+          "file_path": "classes/CryptX.php",
+          "kind": "pattern_match",
+          "line": 938
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-53A7021423BA1357",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-pattern:cwe400-unauth-image-render"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "rule_id": "php-pattern:cwe400-unauth-image-render",
+          "score": 0.78,
+          "score_type": "rule_confidence"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2745,
+        "file_path": "classes/CryptX.php",
+        "granularity": "sink",
+        "start_line": 2745,
+        "symbol": "CryptX\\CryptX.addAttributesToAnchor"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-116",
+          "score": 0.8,
+          "score_type": "rule_confidence"
+        }
+      ],
+      "entry_context": null,
+      "evidence": [
+        {
+          "detail": "Dynamic variable concatenated into preg_replace() replacement string alongside PCRE backreferences without escaping '$' / '\\'",
+          "expression": "preg_replace('/(\\s*\\/?>)$/', $attributes . '$1', $tag, 1)",
+          "file_path": "classes/CryptX.php",
+          "kind": "pattern_match",
+          "line": 2745
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-5A8D98A426B00DA9",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-pattern:cwe116-preg-replace-backref"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "rule_id": "php-pattern:cwe116-preg-replace-backref",
+          "score": 0.8,
+          "score_type": "rule_confidence"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1782,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 1778,
+        "symbol": "CryptX\\CryptX.installCryptX"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "$excludes = $wpdb->get_results($wpdb->prepare(\n                    \"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value = %s\",\n            ",
+          "file_path": "classes/CryptX.php",
+          "kind": "ml_sink_slice",
+          "line": 1778
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-607AB8211F8734D2",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.568202894284391,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2840,
+        "file_path": "classes/CryptX.php",
+        "granularity": "sink",
+        "start_line": 2835,
+        "symbol": "CryptX\\CryptX.addIdToAnchor"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-116",
+          "score": 0.8,
+          "score_type": "rule_confidence"
+        }
+      ],
+      "entry_context": null,
+      "evidence": [
+        {
+          "detail": "Dynamic variable concatenated into preg_replace() replacement string alongside PCRE backreferences without escaping '$' / '\\'",
+          "expression": "preg_replace(\n                                '/((?:^|\\s)id\\s*=\\s*([\"\\']))(.*?)\\2/i',\n                                '$1$3 ' . $id . '$2',\n                    ",
+          "file_path": "classes/CryptX.php",
+          "kind": "pattern_match",
+          "line": 2835
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-62527F6B8A401C87",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-pattern:cwe116-preg-replace-backref"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "rule_id": "php-pattern:cwe116-preg-replace-backref",
+          "score": 0.8,
+          "score_type": "rule_confidence"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 210,
+        "file_path": "classes/Admin/SettingsPage.php",
+        "granularity": "method",
+        "start_line": 207,
+        "symbol": "CryptX\\Admin\\SettingsPage.renderRoot"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "printf(\n            '<div class=\"wrap cryptx-settings-root\" id=\"cryptx-settings-root\" data-cryptx-scope=\"%s\">',\n            esc_attr($scope)\n        );",
+          "file_path": "classes/Admin/SettingsPage.php",
+          "kind": "ml_sink_slice",
+          "line": 207
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-728B8CA9EDD6D5EB",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7386244189990149,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 36,
+        "file_path": "classes/Admin/Changelog.php",
+        "granularity": "method",
+        "start_line": 36,
+        "symbol": "CryptX\\Admin\\Changelog.recent"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "$contents = file_get_contents($path);",
+          "file_path": "classes/Admin/Changelog.php",
+          "kind": "ml_sink_slice",
+          "line": 36
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-753E54A4B96E7FB6",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6306687894111304,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 165,
+        "file_path": "classes/Admin/SettingsPage.php",
+        "granularity": "method",
+        "start_line": 165,
+        "symbol": "CryptX\\Admin\\SettingsPage.renderMissingBuildNotice"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo esc_html__('CryptX: the settings screen could not be loaded because its built assets are missing. If you installed CryptX from a source checkout, run \"npm ",
+          "file_path": "classes/Admin/SettingsPage.php",
+          "kind": "ml_sink_slice",
+          "line": 165
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-7A0AA501629D6834",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7632001287150607,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 499,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 499,
+        "symbol": "CryptX\\CryptX.loadCryptXOptionsWithDefaults"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "return wp_parse_args($currentOptions, $defaultValues);",
+          "file_path": "classes/CryptX.php",
+          "kind": "ml_sink_slice",
+          "line": 499
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-86FAEC1CF6520EAD",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6733167764188358,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 123,
+        "file_path": "classes/Admin/SettingsPage.php",
+        "granularity": "method",
+        "start_line": 123,
+        "symbol": "CryptX\\Admin\\SettingsPage.enqueueAssets"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "$asset = require $assetFile;",
+          "file_path": "classes/Admin/SettingsPage.php",
+          "kind": "ml_sink_slice",
+          "line": 123
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-8AECCA4BF39762A7",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7593086722510314,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "incomplete",
+      "anchor": {
+        "end_line": 182,
+        "file_path": "classes/Block.php",
+        "granularity": "sink",
+        "start_line": 178,
+        "symbol": "CryptX\\Block.render"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-79",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "{\n        // Cleaned before it is judged, and the cleaned form is what gets\n        // rendered -- so what the editor accepted and what the page shows are\n     ",
+          "file_path": "classes/Block.php",
+          "kind": "source",
+          "line": 111
+        },
+        {
+          "expression": "return sprintf(\n            '<div%s>%s</div>',\n            $wrapper === '' ? '' : ' ' . $wrapper,\n            $markup\n        );",
+          "file_path": "classes/Block.php",
+          "kind": "sink",
+          "line": 178
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-D51529FF40C38A89",
+      "language": "php",
+      "paths": [
+        {
+          "complete": false,
+          "steps": [
+            {
+              "expression": "{\n        // Cleaned before it is judged, and the cleaned form is what gets\n        // rendered -- so what the editor accepted and what the page shows are\n     ",
+              "file_path": "classes/Block.php",
+              "kind": "source",
+              "line": 111
+            },
+            {
+              "expression": "Exposure::cleanAddress($raw)",
+              "file_path": "classes/Block.php",
+              "kind": "call",
+              "line": 123
+            },
+            {
+              "expression": "return $cleaned ?? $value;",
+              "file_path": "classes/Exposure.php",
+              "kind": "return",
+              "line": 170
+            },
+            {
+              "expression": "CryptX::get_instance()->cryptXShortcode($atts, $address, 'cryptx')",
+              "file_path": "classes/Block.php",
+              "kind": "call",
+              "line": 168
+            },
+            {
+              "expression": "return sprintf(\n            '<div%s>%s</div>',\n            $wrapper === '' ? '' : ' ' . $wrapper,\n            $markup\n        );",
+              "file_path": "classes/Block.php",
+              "kind": "return",
+              "line": 178
+            },
+            {
+              "expression": "return sprintf(\n            '<div%s>%s</div>',\n            $wrapper === '' ? '' : ' ' . $wrapper,\n            $markup\n        );",
+              "file_path": "classes/Block.php",
+              "kind": "sink",
+              "line": 178
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-79"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": [
+        {
+          "expression": "return sprintf(\n            '<div%s>%s</div>',\n            $wrapper === '' ? '' : ' ' . $wrapper,\n            $markup\n        );",
+          "file_path": "classes/Block.php",
+          "kind": "sink",
+          "line": 178,
+          "reason": "unresolved_call_or_limit"
+        }
+      ]
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2783,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 2761,
+        "symbol": "CryptX\\CryptX.addClassToAnchor"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "return $this->rewriteOpeningAnchorTag(\n                $html,\n                function (string $tag) use ($class): string {\n                    // (?:^|\\s) rath",
+          "file_path": "classes/CryptX.php",
+          "kind": "ml_sink_slice",
+          "line": 2761
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-F0EE9A3DE067B441",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5781079813955688,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "capabilities": [
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-116",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-400",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-502",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-601",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-74",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-862",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-918",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-94",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-116",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-400",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-502",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-601",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-74",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-862",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-918",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-94",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "file_path": "classes/Admin/SettingsPage.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "cryptx.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "classes/Admin/Changelog.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/Changelog.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/SettingsSchema.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/SettingsSchema.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/SettingsSchema.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/RestController.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Block.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Block.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: self.text",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Block.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: self.text",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Block.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: CryptX::get_instance().cryptXShortcode",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/ReviewNotice.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/ReviewNotice.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/SettingsSchema.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/SettingsSchema.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/SettingsSchema.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/SiteHealth.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Cli.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Cli.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Cli.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Config.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: array_change_key_case",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: rawurlencode",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: array_diff_key",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $process",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $process",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $process",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $process",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/ImageToken.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/ImageToken.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: openssl_decrypt",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: imagettfbbox",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: imagettftext",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/SecureEncryption.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "cryptx.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "uninstall.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "uninstall.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "uninstall.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "cryptx.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "uninstall.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    }
+  ],
+  "project": {
+    "name": "cryptx",
+    "revision": null
+  },
+  "scan": {
+    "coverage": {
+      "detection": {
+        "php:CWE-116": 5,
+        "php:CWE-400": 1,
+        "php:CWE-74": 1,
+        "php:CWE-79": 2
+      },
+      "discovery": {
+        "discovered": {
+          "java": 0,
+          "php": 16
+        },
+        "excluded": [
+          {
+            "path": "build",
+            "reason": "ignored"
+          }
+        ]
+      },
+      "evaluation": "not_evaluated",
+      "semantic": {
+        "php": {
+          "indexed_functions": 199,
+          "parsed_files": 16,
+          "unresolved_diagnostics": 15
+        }
+      }
+    },
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "scan_id": "8abf18f45e172b42",
+    "status": "completed_with_limits",
+    "tool_version": "0.1.0"
+  },
+  "schema_version": "2.0"
+}

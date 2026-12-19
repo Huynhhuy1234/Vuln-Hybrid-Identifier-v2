@@ -1,0 +1,362 @@
+{
+  "schema_version": "1.0",
+  "source_scan": {
+    "schema_version": "2.0",
+    "scan_id": "193c43579930d2c5"
+  },
+  "plans": [
+    {
+      "plan_id": "PLAN-28086D909E3971AB",
+      "candidate_id": "CAND-28086D909E3971AB",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-22",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [
+          "Module 1 reports source at ev-001",
+          "Module 1 reports sink at ev-002"
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-22",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [],
+        "uncertainties": [],
+        "missing_context": [],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/bookstore/v1/books/preview",
+        "parameter": "file"
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "file": "m2-marker.txt"
+          },
+          "expected_observation": "Record ordinary sandbox response for comparison",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "file": "../m2-marker.txt"
+          },
+          "expected_observation": "Compare path handling and access checks with baseline",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "bookstore-demo.php",
+          "line": 71,
+          "expression": "$request->get_param('file')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "includes/invoice-helper.php",
+          "line": 13,
+          "expression": "file_get_contents('/var/www/html/wp-content/uploads/books/' . $file)"
+        }
+      ],
+      "diagnostics": [],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-826C42C806618A8A",
+      "candidate_id": "CAND-826C42C806618A8A",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-78",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [
+          "Module 1 reports source at ev-001",
+          "Module 1 reports sink at ev-002"
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-78",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [],
+        "uncertainties": [],
+        "missing_context": [],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "POST",
+        "route": "/wp-json/bookstore/v1/books/export",
+        "parameter": "format"
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "format": "m2-marker"
+          },
+          "expected_observation": "Record ordinary sandbox response for comparison",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "format": "m2-marker; echo m2-marker"
+          },
+          "expected_observation": "Compare handling of command separators with baseline",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "bookstore-demo.php",
+          "line": 77,
+          "expression": "$request->get_param('format')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "includes/stock-exporter.php",
+          "line": 13,
+          "expression": "shell_exec(\"echo export-\" . $format)"
+        }
+      ],
+      "diagnostics": [],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-9DFE2274AE4E29AC",
+      "candidate_id": "CAND-9DFE2274AE4E29AC",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-79",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [
+          "Module 1 reports source at ev-001",
+          "Module 1 reports sink at ev-002"
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-79",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [],
+        "uncertainties": [],
+        "missing_context": [],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/bookstore/v1/books/review",
+        "parameter": "author"
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "author": "m2-marker"
+          },
+          "expected_observation": "Record ordinary sandbox response for comparison",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "author": "<b>m2-marker</b>"
+          },
+          "expected_observation": "Compare encoded and rendered marker in response",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "bookstore-demo.php",
+          "line": 65,
+          "expression": "$request->get_param('author')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "includes/review-renderer.php",
+          "line": 17,
+          "expression": "echo '<input type=\"text\" name=\"author\" value=\"' . $clean_author . '\">';"
+        }
+      ],
+      "diagnostics": [],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-BF2580C3F46E8E58",
+      "candidate_id": "CAND-BF2580C3F46E8E58",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-89",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "Candidate requires controlled review; no runtime verification performed",
+        "observed_facts": [
+          "Module 1 reports source at ev-001",
+          "Module 1 reports sink at ev-002"
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-89",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [],
+        "uncertainties": [],
+        "missing_context": [],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/bookstore/v1/books/search",
+        "parameter": "q"
+      },
+      "prerequisites": [
+        "Authorized isolated sandbox and known baseline data"
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "q": "1"
+          },
+          "expected_observation": "Record ordinary sandbox response for comparison",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "q": "1'"
+          },
+          "expected_observation": "Compare query handling and errors with baseline",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "bookstore-demo.php",
+          "line": 53,
+          "expression": "$request->get_param('q')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "includes/book-repository.php",
+          "line": 15,
+          "expression": "$wpdb->get_results(\n        \"SELECT ID, post_title FROM {$wpdb->posts} WHERE post_title LIKE '%\" . $q . \"%'\"\n    )"
+        }
+      ],
+      "diagnostics": [],
+      "provider": "mock",
+      "model_id": "deterministic-v1",
+      "prompt_version": "reasoning-v2+generation-v2"
+    }
+  ],
+  "diagnostics": []
+}

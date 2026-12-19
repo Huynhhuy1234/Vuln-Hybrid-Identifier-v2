@@ -1,0 +1,1548 @@
+{
+  "schema_version": "1.0",
+  "source_scan": {
+    "schema_version": "2.0",
+    "scan_id": "0284ad21b636bcbd"
+  },
+  "plans": [
+    {
+      "plan_id": "PLAN-01E65A60C9A8E5DE",
+      "candidate_id": "CAND-01E65A60C9A8E5DE",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+          "line": 3204,
+          "expression": "return preg_replace( '/DECIMAL\\([\\d]*,[\\d]*\\)\\(20,3\\)/', 'DECIMAL(20,3)', $where );"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-04C5E324AAF62433",
+      "candidate_id": "CAND-04C5E324AAF62433",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/class-woobewoo-pf-html.php",
+          "line": 846,
+          "expression": "echo '<div class=\"button chooseLoaderIcon\">' . esc_html__( 'Choose Icon', 'woo-product-filter' ) . '</div>';"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-05BD1A5B95105D2B",
+      "candidate_id": "CAND-05BD1A5B95105D2B",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "functions.php",
+          "line": 235,
+          "expression": "$string = preg_replace( '/[^a-zA-Z0-9\\s]/', ' ', $string );"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-0B541E8B8EC1FDE3",
+      "candidate_id": "CAND-0B541E8B8EC1FDE3",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/class-woobewoo-pf-errors.php",
+          "line": 74,
+          "expression": "echo '<div class=\"error notice is-dismissible\"><p><strong>' . esc_html( $error ) . '</strong></p></div>';"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-11D799F7BAB31D31",
+      "candidate_id": "CAND-11D799F7BAB31D31",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+          "line": 3929,
+          "expression": "return ' id=\"' . self::$blockId . '\" data-order-key=\"' . self::$filterOrderKey . '\" ';"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-161C9C3A0978FE06",
+      "candidate_id": "CAND-161C9C3A0978FE06",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/class-woobewoo-pf-html.php",
+          "line": 240,
+          "expression": "echo wp_kses( $html, self::getAllowedHtmlTags() );"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-1F0FBBD8DD75D53A",
+      "candidate_id": "CAND-1F0FBBD8DD75D53A",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/class-woobewoo-pf-utils.php",
+          "line": 484,
+          "expression": "$blog_id = $wpdb->get_col( \"SELECT blog_id FROM $wpdb->blogs\" );"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-220218E4E0E263DE",
+      "candidate_id": "CAND-220218E4E0E263DE",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/class-woobewoo-pf-html.php",
+          "line": 643,
+          "expression": "echo '<label>' . esc_html( $val ) . '&nbsp;';"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-23D8DCC9FEEE2524",
+      "candidate_id": "CAND-23D8DCC9FEEE2524",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/class-woobewoo-pf-module.php",
+          "line": 153,
+          "expression": "return $controller->exec( $task );"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-2D308FE48187C51D",
+      "candidate_id": "CAND-2D308FE48187C51D",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-79",
+          "origin": "static"
+        }
+      ],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "The analysis identifies a potential sink at line 3300 in modules/woofilters/class-woobewoo-pf-woofilters.php where apply_filters is invoked. The path is incomplete due to unresolved semantics of the WordPress filter mechanism and file size limitations.",
+        "observed_facts": [
+          "The code at line 3295 initializes an array $p with an integer-cast ID.",
+          "The function apply_filters is called at line 3300 with the $p array as an argument.",
+          "The analysis is incomplete due to unresolved call semantics for apply_filters."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-79",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The filter 'woobewoo_pf_render_selected_filters' may eventually output data to the browser without proper escaping."
+        ],
+        "uncertainties": [
+          "The actual implementation of the hooked functions for 'woobewoo_pf_render_selected_filters' is unknown.",
+          "It is unclear if the data passed through the filter is sanitized before rendering."
+        ],
+        "missing_context": [
+          "Full implementation of all functions hooked into 'woobewoo_pf_render_selected_filters'.",
+          "Entry context for the renderSelectedFilters method."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+          "line": 3295,
+          "expression": "{\n\t\t$p = array(\n\t\t\t'id' => ( isset( $params['id'] ) ? (int) $params['id'] : 0 ),\n\t\t);\n\n\t\treturn apply_filters( 'woobewoo_pf_render_selected_filters', '', $p );"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+          "line": 3300,
+          "expression": "return apply_filters( 'woobewoo_pf_render_selected_filters', '', $p );"
+        }
+      ],
+      "diagnostics": [
+        "source unavailable at modules/woofilters/class-woobewoo-pf-woofilters.php:3295: source file exceeds 64000 bytes: modules/woofilters/class-woobewoo-pf-woofilters.php",
+        "Module 1 taint path is incomplete",
+        "Module 1 has unresolved semantics",
+        "The provided untrusted candidate lacks an entry_context, making it impossible to determine a valid target route, method, or parameter for security probing.",
+        "The analysis of the filter 'woobewoo_pf_render_selected_filters' is inconclusive without a concrete entry point or sink implementation."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-55E78E99CFF4626E",
+      "candidate_id": "CAND-55E78E99CFF4626E",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/class-woobewoo-pf-html.php",
+          "line": 538,
+          "expression": "echo '<select name=\"' . esc_attr( $name ) . '\" ';"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-56D9C46916C15C8C",
+      "candidate_id": "CAND-56D9C46916C15C8C",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/class-woobewoo-pf-mod-Installer.php",
+          "line": 336,
+          "expression": "echo '<b class=\"woobewoo-error\">' . esc_html( $e ) . '</b><br />';"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-7066A760EFBC3876",
+      "candidate_id": "CAND-7066A760EFBC3876",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/class-woobewoo-pf-installer.php",
+          "line": 259,
+          "expression": "$wpdb->query( 'DROP TABLE IF EXISTS `' . $wpdb->prefix . esc_sql( WPF_DB_PREF ) . 'modules`' );"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-722188E4D8AE4862",
+      "candidate_id": "CAND-722188E4D8AE4862",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-89",
+          "origin": "static"
+        }
+      ],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "The analysis identifies a potential SQL injection vulnerability where user-controlled input from HTTP requests is passed to a database query sink. The taint path is incomplete due to file size limitations and unresolved method calls within the WooBeWoo_PF_Woofilters class.",
+        "observed_facts": [
+          "User input is retrieved via WooBeWoo_PF_Req::getVar and WooBeWoo_PF_Req::get.",
+          "The retrieved input flows through various internal method calls including getFilterExistsItems and getExistsMore.",
+          "The sink WooBeWoo_PF_Db::get is invoked at line 4865 with a query variable that may contain tainted data."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002",
+          "ev-003"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-89",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The WooBeWoo_PF_Db::get method executes raw SQL queries without sufficient parameterization or sanitization.",
+          "The input retrieved from WooBeWoo_PF_Req is not sanitized before reaching the database sink."
+        ],
+        "uncertainties": [
+          "The exact content of the $query variable at line 4865 is unknown due to unresolved method calls.",
+          "It is unclear if any intermediate sanitization occurs within the methods not fully analyzed due to file size limits."
+        ],
+        "missing_context": [
+          "Full source code analysis of the WooBeWoo_PF_Woofilters class is restricted by file size limits.",
+          "The implementation details of WooBeWoo_PF_Db::get are not provided."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": "GET",
+        "route": null,
+        "parameter": "get"
+      },
+      "prerequisites": [
+        "HTTP_SETUP"
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "get": "1"
+          },
+          "expected_observation": "The application processes the request normally without errors.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002",
+            "ev-003"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "get": "1' OR '1'='1"
+          },
+          "expected_observation": "The application returns a database error or unexpected data indicating potential SQL injection.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002",
+            "ev-003"
+          ]
+        },
+        {
+          "test_id": "TEST-003",
+          "kind": "security_probe",
+          "input": {
+            "get": "1 AND SLEEP(5)"
+          },
+          "expected_observation": "The application exhibits a time delay in response, suggesting successful SQL injection.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002",
+            "ev-003"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+          "line": 1745,
+          "expression": "WooBeWoo_PF_Req::getVar( 'wpf_filter_cat_' . $key )"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "source",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+          "line": 3456,
+          "expression": "WooBeWoo_PF_Req::get( 'get' )"
+        },
+        {
+          "evidence_id": "ev-003",
+          "kind": "sink",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+          "line": 4865,
+          "expression": "WooBeWoo_PF_Db::get( $query )"
+        }
+      ],
+      "diagnostics": [
+        "source unavailable at modules/woofilters/class-woobewoo-pf-woofilters.php:1745: source file exceeds 64000 bytes: modules/woofilters/class-woobewoo-pf-woofilters.php",
+        "Module 1 taint path is incomplete",
+        "Module 1 has unresolved semantics",
+        "The target route is null, indicating the entry point is dynamic or context-dependent.",
+        "The parameter 'get' was selected based on the provided entry_context.",
+        "The analysis assumes the sink WooBeWoo_PF_Db::get is vulnerable to SQL injection as per CWE-89."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-77FB9D7FE9BF2793",
+      "candidate_id": "CAND-77FB9D7FE9BF2793",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+          "line": 759,
+          "expression": "return $res->ajaxExec();"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-83A457B5100AAE5A",
+      "candidate_id": "CAND-83A457B5100AAE5A",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/class-woobewoo-pf-db.php",
+          "line": 48,
+          "expression": "$res = $wpdb->get_var( $wpdb->wpf_prepared_query );"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-984F46B2A6A1DAE0",
+      "candidate_id": "CAND-984F46B2A6A1DAE0",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/class-woobewoo-pf-html.php",
+          "line": 599,
+          "expression": "echo '>' . esc_html( $params['value'] ) . '</button>';"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-9904DD63AD084EE8",
+      "candidate_id": "CAND-9904DD63AD084EE8",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/class-woobewoo-pf-req.php",
+          "line": 187,
+          "expression": "echo esc_html__( 'Security check', 'woo-product-filter' );"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-A1D1DE8174C18CE7",
+      "candidate_id": "CAND-A1D1DE8174C18CE7",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/class-woobewoo-pf-html.php",
+          "line": 610,
+          "expression": "echo '>' . esc_html( $params['value'] ) . '</a>';"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-A71B8D5DC45AB134",
+      "candidate_id": "CAND-A71B8D5DC45AB134",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+          "line": 5375,
+          "expression": "$param    = preg_replace( '/(_\\d+)$/', '', $param );"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-B179EFB12ECE4BF3",
+      "candidate_id": "CAND-B179EFB12ECE4BF3",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/class-woobewoo-pf-req.php",
+          "line": 96,
+          "expression": "echo esc_html__( 'Security check', 'woo-product-filter' );"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-B489FB439AE4642E",
+      "candidate_id": "CAND-B489FB439AE4642E",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "functions.php",
+          "line": 328,
+          "expression": "printf(\n\t\t\t\t/* translators: %s: plugin name */\n\t\t\t\tesc_html__( 'The plugin %s started indexing the product database metadata. If you have a large database, this"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-CB544C2E117E4254",
+      "candidate_id": "CAND-CB544C2E117E4254",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/class-woobewoo-pf-html.php",
+          "line": 249,
+          "expression": "return $output;"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-D55E01DEE156F44A",
+      "candidate_id": "CAND-D55E01DEE156F44A",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+          "line": 5144,
+          "expression": "echo '<span class=\"wpfHidden\" data-shortcode-attribute=\"' . esc_html( $shortcodeAttr ) . '\"></span>';"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-D71F1EB3CDA98F68",
+      "candidate_id": "CAND-D71F1EB3CDA98F68",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+          "line": 5243,
+          "expression": "echo '<p class=\"woocommerce-info\">' . esc_html__( 'No products were found matching your selection.', 'woo-product-filter' ) . '</p>';"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-DA5BC39BCDC90C6E",
+      "candidate_id": "CAND-DA5BC39BCDC90C6E",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "modules/overview/views/class-woobewoo-pf-overview-view.php",
+          "line": 42,
+          "expression": "$api = $wpdb->get_var( \"SELECT 1 FROM {$wpdb->prefix}woocommerce_api_keys\" );"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-DDA35E7F83DF17D0",
+      "candidate_id": "CAND-DDA35E7F83DF17D0",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/class-woobewoo-pf-html.php",
+          "line": 291,
+          "expression": "echo '<textarea name=\"' . esc_attr( $name ) . '\" ';"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-EC79340D6AC05567",
+      "candidate_id": "CAND-EC79340D6AC05567",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/class-woobewoo-pf-html.php",
+          "line": 691,
+          "expression": "echo '<form name=\"' . esc_attr( $name ) . '\" action=\"' . esc_attr( $params['action'] ) . '\" method=\"' . esc_attr( $params['method'] ) . '\" ';"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-ECC1F52E996A58CE",
+      "candidate_id": "CAND-ECC1F52E996A58CE",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "functions.php",
+          "line": 53,
+          "expression": "$classFile = preg_replace( '/' . WPF_CODE . '/i', '', $classFile );"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-EFF7854405715740",
+      "candidate_id": "CAND-EFF7854405715740",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/class-woobewoo-pf-db.php",
+          "line": 79,
+          "expression": "return (\n\t\t$affected ?\n\t\t\t$wpdb->query( $wpdb->wpf_prepared_query ) : // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQ"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-F7E42307556E904C",
+      "candidate_id": "CAND-F7E42307556E904C",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/class-woobewoo-pf-view.php",
+          "line": 137,
+          "expression": "return preg_replace( '/\\s+/', ' ', $this->getContent( $tpl ) );"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    }
+  ],
+  "diagnostics": []
+}

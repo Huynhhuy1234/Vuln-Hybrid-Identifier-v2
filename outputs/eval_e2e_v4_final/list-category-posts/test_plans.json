@@ -1,0 +1,470 @@
+{
+  "schema_version": "1.0",
+  "source_scan": {
+    "schema_version": "2.0",
+    "scan_id": "7b3511635e1c7970"
+  },
+  "plans": [
+    {
+      "plan_id": "PLAN-3D577F91D8993C14",
+      "candidate_id": "CAND-3D577F91D8993C14",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "include/lcp-catlistdisplayer.php",
+          "line": 99,
+          "expression": "return $this->catlist->get_inner_tag(\n      $single,\n      $this->parent,\n      $this->templater->inner_tag,\n      $css_class\n    );"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-4A6EC7D3E6598E44",
+      "candidate_id": "CAND-4A6EC7D3E6598E44",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "include/lcp-catlistdisplayer.php",
+          "line": 152,
+          "expression": "return $this->content_getter('posts_morelink', $single, null, $css_class);"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-4D6398111508D788",
+      "candidate_id": "CAND-4D6398111508D788",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "include/lcp-catlistdisplayer.php",
+          "line": 49,
+          "expression": "require $this->templater->get_template();"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-66737DFDB3A15A55",
+      "candidate_id": "CAND-66737DFDB3A15A55",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "include/lcp-options.php",
+          "line": 46,
+          "expression": "echo esc_attr( get_option('numberposts') );"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-6862F9A41BDEFCAC",
+      "candidate_id": "CAND-6862F9A41BDEFCAC",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "include/lcp-catlistdisplayer.php",
+          "line": 183,
+          "expression": "$info = preg_replace('/\\[.*\\]/', '', $info);"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-8EA2960DACE63D0F",
+      "candidate_id": "CAND-8EA2960DACE63D0F",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "include/lcp-catlistdisplayer.php",
+          "line": 144,
+          "expression": "return $this->content_getter('date', $single, $tag, $css_class);"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-AB2CD0C4685001DB",
+      "candidate_id": "CAND-AB2CD0C4685001DB",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "include/lcp-catlistdisplayer.php",
+          "line": 148,
+          "expression": "return $this->content_getter('thumbnail', $single, $tag, $css_class);"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-CE8534B4A0485DDF",
+      "candidate_id": "CAND-CE8534B4A0485DDF",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "include/lcp-widget.php",
+          "line": 95,
+          "expression": "echo $before_widget;"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-CF27B84C0049148B",
+      "candidate_id": "CAND-CF27B84C0049148B",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "include/lcp-catlistdisplayer.php",
+          "line": 140,
+          "expression": "return $this->content_getter('customfield', $single, $tag, $css_class);"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-F6B9202DDDDD0878",
+      "candidate_id": "CAND-F6B9202DDDDD0878",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "include/lcp-catlistdisplayer.php",
+          "line": 60,
+          "expression": "return $this->catlist->get_outer_tag($this->templater->outer_tag, $css_class);"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    }
+  ],
+  "diagnostics": []
+}

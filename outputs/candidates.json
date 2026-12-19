@@ -1,0 +1,269 @@
+{
+  "candidates": [
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 3,
+        "file_path": "c.php",
+        "granularity": "sink",
+        "start_line": 3,
+        "symbol": "sink"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-78",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "$_GET['cmd']",
+          "file_path": "a.php",
+          "kind": "source",
+          "line": 4
+        },
+        {
+          "expression": "system($command)",
+          "file_path": "c.php",
+          "kind": "sink",
+          "line": 3
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-8684E9F24CB4C799",
+      "language": "php",
+      "paths": [
+        {
+          "complete": true,
+          "steps": [
+            {
+              "expression": "$_GET['cmd']",
+              "file_path": "a.php",
+              "kind": "source",
+              "line": 4
+            },
+            {
+              "expression": "helper($command)",
+              "file_path": "a.php",
+              "kind": "call",
+              "line": 5
+            },
+            {
+              "expression": "sink($value)",
+              "file_path": "b.php",
+              "kind": "call",
+              "line": 4
+            },
+            {
+              "expression": "system($command)",
+              "file_path": "c.php",
+              "kind": "sink",
+              "line": 3
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-78"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "capabilities": [
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "project": {
+    "name": "php",
+    "revision": null
+  },
+  "scan": {
+    "coverage": {
+      "detection": {
+        "php:CWE-78": 1
+      },
+      "discovery": {
+        "discovered": {
+          "java": 0,
+          "php": 3
+        },
+        "excluded": []
+      },
+      "evaluation": "not_evaluated",
+      "semantic": {
+        "php": {
+          "indexed_functions": 3,
+          "parsed_files": 3,
+          "unresolved_diagnostics": 0
+        }
+      }
+    },
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "disabled"
+    },
+    "scan_id": "515410e63360df54",
+    "status": "completed",
+    "tool_version": "0.1.0"
+  },
+  "schema_version": "2.0"
+}

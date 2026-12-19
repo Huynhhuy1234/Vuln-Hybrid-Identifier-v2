@@ -1,0 +1,13 @@
+id,cwe,label,project_path,source_path,function,start_line,end_line
+wp_xss_direct,CWE-79,vulnerable,mini_plugins/wp_xss_direct,plugin.php,demo_xss,6,6
+wp_xss_escaped,CWE-79,safe,mini_plugins/wp_xss_escaped,plugin.php,demo_xss_safe,,
+wp_xss_sanitize_only,CWE-79,vulnerable,mini_plugins/wp_xss_sanitize_only,plugin.php,demo_xss_sanitize,6,6
+wp_sql_concat,CWE-89,vulnerable,mini_plugins/wp_sql_concat,plugin.php,demo_sql,7,7
+wp_sql_prepare,CWE-89,safe,mini_plugins/wp_sql_prepare,plugin.php,demo_sql_safe,,
+wp_sql_alias,CWE-89,vulnerable,mini_plugins/wp_sql_alias,plugin.php,demo_sql_alias,8,8
+wp_cmd_direct,CWE-78,vulnerable,mini_plugins/wp_cmd_direct,plugin.php,demo_cmd,6,6
+wp_cmd_safe,CWE-78,safe,mini_plugins/wp_cmd_safe,plugin.php,demo_cmd_safe,,
+wp_cmd_concat,CWE-78,vulnerable,mini_plugins/wp_cmd_concat,plugin.php,demo_cmd_concat,6,6
+wp_path_direct,CWE-22,vulnerable,mini_plugins/wp_path_direct,plugin.php,demo_path,6,6
+wp_path_safe,CWE-22,safe,mini_plugins/wp_path_safe,plugin.php,demo_path_safe,,
+wp_path_alias,CWE-22,vulnerable,mini_plugins/wp_path_alias,plugin.php,demo_path_alias,7,7

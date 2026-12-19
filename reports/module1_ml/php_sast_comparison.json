@@ -1,0 +1,89 @@
+{
+  "language": "php",
+  "samples": 300,
+  "scope": [
+    "CWE-78",
+    "CWE-79",
+    "CWE-89"
+  ],
+  "sampling": "seed=42, at most 50 per CWE and label from held-out test",
+  "matching": "SAST positive iff a Candidate V2 hypothesis has both the sample's relative file path and its benchmark CWE; ML positive iff file-level probability meets the validation-selected threshold; hybrid is OR.",
+  "sast": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "f1_micro": 0.5,
+    "f1_macro": 0.3333333333333333,
+    "mcc": 0.0,
+    "confusion_matrix": [
+      [
+        150,
+        0
+      ],
+      [
+        150,
+        0
+      ]
+    ],
+    "support": {
+      "negative": 150,
+      "positive": 150
+    },
+    "pr_auc": 0.5,
+    "f2": 0.0,
+    "fpr": 0.0
+  },
+  "ml": {
+    "precision": 0.7777777777777778,
+    "recall": 0.84,
+    "f1": 0.8076923076923077,
+    "f1_micro": 0.8,
+    "f1_macro": 0.7996794871794872,
+    "mcc": 0.601929265428846,
+    "confusion_matrix": [
+      [
+        114,
+        36
+      ],
+      [
+        24,
+        126
+      ]
+    ],
+    "support": {
+      "negative": 150,
+      "positive": 150
+    },
+    "pr_auc": 0.7333333333333334,
+    "f2": 0.8267716535433071,
+    "fpr": 0.24
+  },
+  "hybrid_or": {
+    "precision": 0.7777777777777778,
+    "recall": 0.84,
+    "f1": 0.8076923076923077,
+    "f1_micro": 0.8,
+    "f1_macro": 0.7996794871794872,
+    "mcc": 0.601929265428846,
+    "confusion_matrix": [
+      [
+        114,
+        36
+      ],
+      [
+        24,
+        126
+      ]
+    ],
+    "support": {
+      "negative": 150,
+      "positive": 150
+    },
+    "pr_auc": 0.7333333333333334,
+    "f2": 0.8267716535433071,
+    "fpr": 0.24
+  },
+  "sast_candidates": 0,
+  "sast_diagnostics": 100,
+  "scan_status": "completed_with_limits"
+}

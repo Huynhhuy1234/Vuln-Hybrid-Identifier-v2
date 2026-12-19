@@ -1,0 +1,1304 @@
+{
+  "candidates": [
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 371,
+        "file_path": "collapscatlist.php",
+        "granularity": "method",
+        "start_line": 366,
+        "symbol": "collapscat_replace_newlines"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-065A6ED0611AE760",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 565,
+        "file_path": "collapscatlist.php",
+        "granularity": "method",
+        "start_line": 414,
+        "symbol": "get_collapscat_fromdb"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-0D90420DAFC9CBA0",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 103,
+        "file_path": "collapscatlist.php",
+        "granularity": "method",
+        "start_line": 66,
+        "symbol": "miscPosts"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-158AA759E5B7ECAE",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 170,
+        "file_path": "collapscatlist.php",
+        "granularity": "method",
+        "start_line": 127,
+        "symbol": "getSubPosts"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-1FA575ACAA1F1A52",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 64,
+        "file_path": "collapscatlist.php",
+        "granularity": "method",
+        "start_line": 48,
+        "symbol": "getCollapsCatLink"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-249CBEA622845885",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 412,
+        "file_path": "collapscatlist.php",
+        "granularity": "method",
+        "start_line": 395,
+        "symbol": "collapscat_orderbyfilter"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-30F109CCCC0563F2",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 257,
+        "file_path": "collapscat.php",
+        "granularity": "method",
+        "start_line": 220,
+        "symbol": "collapsCat"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-33E11BAC557E5C63",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 46,
+        "file_path": "collapscatlist.php",
+        "granularity": "method",
+        "start_line": 26,
+        "symbol": "add_to_includes"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-387780FBD19C08F3",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 214,
+        "file_path": "collapscat.php",
+        "granularity": "method",
+        "start_line": 208,
+        "symbol": "CollapsCat.get_term_counts"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-3DE756F6BDEB312B",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 394,
+        "file_path": "collapscatlist.php",
+        "granularity": "method",
+        "start_line": 372,
+        "symbol": "collapscat_catfilter"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-4833B89DC43BA575",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 365,
+        "file_path": "collapscatlist.php",
+        "granularity": "method",
+        "start_line": 187,
+        "symbol": "get_sub_cat"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-48F0564F9632331D",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 94,
+        "file_path": "collapscat.php",
+        "granularity": "method",
+        "start_line": 85,
+        "symbol": "CollapsCat.phpArrayToJS"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-6A46131AD0B62482",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 280,
+        "file_path": "collapscat.php",
+        "granularity": "method",
+        "start_line": 278,
+        "symbol": "collapsing_categories_set_script_translations"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-869503B6499BDBBA",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 275,
+        "file_path": "collapscat.php",
+        "granularity": "method",
+        "start_line": 270,
+        "symbol": "create_block_collapscat_block_init"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-AD2599728711DB84",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 52,
+        "file_path": "collapscat.php",
+        "granularity": "method",
+        "start_line": 49,
+        "symbol": "CollapsCat.init_textdomain"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-BF9D3DD6BBBDE25D",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 82,
+        "file_path": "collapscat.php",
+        "granularity": "method",
+        "start_line": 54,
+        "symbol": "CollapsCat.init"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-C1C931DA6B2210A9",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 757,
+        "file_path": "collapscatlist.php",
+        "granularity": "method",
+        "start_line": 750,
+        "symbol": "get_count_from_categories"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-D53A0188C6323396",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 185,
+        "file_path": "collapscatlist.php",
+        "granularity": "method",
+        "start_line": 172,
+        "symbol": "addFeedLink"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-D75BA9DDCD9D7F25",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 149,
+        "file_path": "collapscat.php",
+        "granularity": "method",
+        "start_line": 139,
+        "symbol": "CollapsCat.get_all_parent_terms"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-DAD91F1249A8B216",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 206,
+        "file_path": "collapscat.php",
+        "granularity": "method",
+        "start_line": 161,
+        "symbol": "CollapsCat.map_term_counts"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-EAB3923CF4DACDA7",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 137,
+        "file_path": "collapscat.php",
+        "granularity": "method",
+        "start_line": 129,
+        "symbol": "CollapsCat.map_parent_terms"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-EDFA2CB42825D967",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 124,
+        "file_path": "collapscat.php",
+        "granularity": "method",
+        "start_line": 95,
+        "symbol": "CollapsCat.render_callback"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-F33D5346157FF474",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 121,
+        "file_path": "collapscatlist.php",
+        "granularity": "method",
+        "start_line": 111,
+        "symbol": "checkCurrentCat"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-F58A58C3B79041F8",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 261,
+        "file_path": "collapscat.php",
+        "granularity": "method",
+        "start_line": 258,
+        "symbol": "collapsing_categories_rest"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-FC549ED0D569F983",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 748,
+        "file_path": "collapscatlist.php",
+        "granularity": "method",
+        "start_line": 567,
+        "symbol": "list_categories"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-FE5BB8A9E8F6A26E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "capabilities": [
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "file_path": "collapscat.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscat.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscat.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscat.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscat.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscat.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscat.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscat.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: wp_parse_args",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: extract",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: array_merge",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: print_r",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    }
+  ],
+  "project": {
+    "name": "collapsing-categories",
+    "revision": null
+  },
+  "scan": {
+    "coverage": {
+      "detection": {},
+      "discovery": {
+        "discovered": {
+          "java": 0,
+          "php": 6
+        },
+        "excluded": [
+          {
+            "path": "build",
+            "reason": "ignored"
+          }
+        ]
+      },
+      "evaluation": "not_evaluated",
+      "semantic": {
+        "php": {
+          "indexed_functions": 25,
+          "parsed_files": 6,
+          "unresolved_diagnostics": 4
+        }
+      }
+    },
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "scan_id": "5cb9ea8346b00b11",
+    "status": "completed_with_limits",
+    "tool_version": "0.1.0"
+  },
+  "schema_version": "2.0"
+}

@@ -1,0 +1,1728 @@
+{
+  "candidates": [
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 191,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 67,
+        "symbol": "EasyWPSMTP.init_smtp"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-08E7479F9D9AA010",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.3914446655577612,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 448,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 437,
+        "symbol": "EasyWPSMTP.clear_log"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-132162F48B8D460E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6063064013451622,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 669,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 646,
+        "symbol": "EasyWPSMTP.self_destruct_handler"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-35DE2D77ACF3CAF6",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6740554830568849,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 678,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 674,
+        "symbol": "swpsmtp_uninstall"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-4532B25A2CFEB5BE",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7920529255527871,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 644,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 641,
+        "symbol": "EasyWPSMTP.deactivate"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-49F0831E23BB3E08",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.823257013840724,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 489,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 487,
+        "symbol": "EasyWPSMTP.plugins_loaded_handler"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-4B46E72F84656B71",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.46397617147830317,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 435,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 431,
+        "symbol": "EasyWPSMTP.get_log_file_path"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-504C8E590268208F",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.613589151027368,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 470,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 450,
+        "symbol": "EasyWPSMTP.log"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-56A00331E89C530F",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6751636321123033,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 404,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 300,
+        "symbol": "EasyWPSMTP.admin_init"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-586CCCE2F1185410",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.4841251937818293,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 59,
+        "file_path": "inc/Cryptor.php",
+        "granularity": "method",
+        "start_line": 45,
+        "symbol": "ioncube\\phpOpensslCryptor\\Cryptor.__construct"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-58F88059C644488B",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5012704523634656,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 478,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 472,
+        "symbol": "EasyWPSMTP.plugin_action_links"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-5E230F1339833B63",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7361117630057732,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 617,
+        "file_path": "class-easywpsmtp-admin.php",
+        "granularity": "method",
+        "start_line": 69,
+        "symbol": "swpsmtp_settings"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-5F722B058180D7E6",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.44666552377182683,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 485,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 480,
+        "symbol": "EasyWPSMTP.register_plugin_links"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-60DB30FC7A313F2F",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7051083721986462,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 44,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 24,
+        "symbol": "EasyWPSMTP.__construct"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-66608E6D84CEE64D",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5882032715679032,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 47,
+        "file_path": "class-easywpsmtp-utils.php",
+        "granularity": "method",
+        "start_line": 40,
+        "symbol": "EasyWPSMTP_Utils.encrypt_password"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-69AFFBA8262B84F4",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8919989093515943,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 8,
+        "file_path": "class-easywpsmtp-admin.php",
+        "granularity": "method",
+        "start_line": 5,
+        "symbol": "EasyWPSMTP_Admin.__construct"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-6DF09BB05B644C8B",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.697885095320793,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "incomplete",
+      "anchor": {
+        "end_line": 366,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "sink",
+        "start_line": 366,
+        "symbol": "EasyWPSMTP.admin_init"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-22",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "$_FILES['swpsmtp_import_settings_file']",
+          "file_path": "easy-wp-smtp.php",
+          "kind": "source",
+          "line": 366
+        },
+        {
+          "expression": "file_get_contents( $_FILES['swpsmtp_import_settings_file']['tmp_name'] )",
+          "file_path": "easy-wp-smtp.php",
+          "kind": "sink",
+          "line": 366
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-7692D625C6C03DDD",
+      "language": "php",
+      "paths": [
+        {
+          "complete": false,
+          "steps": [
+            {
+              "expression": "$_FILES['swpsmtp_import_settings_file']",
+              "file_path": "easy-wp-smtp.php",
+              "kind": "source",
+              "line": 366
+            },
+            {
+              "expression": "file_get_contents( $_FILES['swpsmtp_import_settings_file']['tmp_name'] )",
+              "file_path": "easy-wp-smtp.php",
+              "kind": "sink",
+              "line": 366
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-22"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": [
+        {
+          "expression": "file_get_contents( $_FILES['swpsmtp_import_settings_file']['tmp_name'] )",
+          "file_path": "easy-wp-smtp.php",
+          "kind": "sink",
+          "line": 366,
+          "reason": "conditional_branch_guard"
+        }
+      ]
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 577,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 561,
+        "symbol": "EasyWPSMTP.encrypt_password"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-777FD8A8159554C5",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.47905317525917895,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 65,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 53,
+        "symbol": "EasyWPSMTP.wp_mail"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-827C5CCE5F9204C8",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8706428370923206,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 559,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 516,
+        "symbol": "EasyWPSMTP.get_password"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-836F5FF3F2B6C299",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.3513015960280166,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 51,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 46,
+        "symbol": "EasyWPSMTP.get_instance"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-839CF9DA074ECB88",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.9024199731123421,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 7,
+        "file_path": "class-easywpsmtp-gag-mailer.php",
+        "granularity": "method",
+        "start_line": 5,
+        "symbol": "EasyWPSMTP_Gag_Mailer.Send"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-86ABF093A3EB7499",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7920529255527871,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 52,
+        "file_path": "class-easywpsmtp-utils.php",
+        "granularity": "method",
+        "start_line": 49,
+        "symbol": "EasyWPSMTP_Utils.decrypt_password"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-8D27FDA16D05EBF3",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.9231143081765383,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 588,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 579,
+        "symbol": "EasyWPSMTP.credentials_configured"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-8ECB5DF4E16D2823",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8855616427825707,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 429,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 406,
+        "symbol": "EasyWPSMTP.admin_notices"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-904549AA0F012A32",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.647376625293193,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 171,
+        "file_path": "inc/Cryptor.php",
+        "granularity": "method",
+        "start_line": 168,
+        "symbol": "ioncube\\phpOpensslCryptor\\Cryptor.Decrypt"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-9296373779871A61",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.9123654407276183,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 159,
+        "file_path": "inc/Cryptor.php",
+        "granularity": "method",
+        "start_line": 156,
+        "symbol": "ioncube\\phpOpensslCryptor\\Cryptor.Encrypt"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-93810956B72A4D74",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.9123654407276183,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 17,
+        "file_path": "class-easywpsmtp-admin.php",
+        "granularity": "method",
+        "start_line": 10,
+        "symbol": "EasyWPSMTP_Admin.remove_conflicting_scripts"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-9CCDFB12FAF11A0A",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.4801933965903135,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 639,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 590,
+        "symbol": "EasyWPSMTP.activate"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-A3C6792CAA520831",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6119029444009787,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 38,
+        "file_path": "class-easywpsmtp-utils.php",
+        "granularity": "method",
+        "start_line": 30,
+        "symbol": "EasyWPSMTP_Utils.base64_decode_maybe"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-BD1A92E10198693D",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7510788273198392,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 18,
+        "file_path": "class-easywpsmtp-utils.php",
+        "granularity": "method",
+        "start_line": 10,
+        "symbol": "EasyWPSMTP_Utils.__construct"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-C39E31BF46FD3B14",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.4621384758892913,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 60,
+        "file_path": "class-easywpsmtp-admin.php",
+        "granularity": "method",
+        "start_line": 58,
+        "symbol": "EasyWPSMTP_Admin.admin_menu"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-C86AFB65FF78D74F",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.3526948692545989,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 56,
+        "file_path": "class-easywpsmtp-admin.php",
+        "granularity": "method",
+        "start_line": 19,
+        "symbol": "EasyWPSMTP_Admin.admin_enqueue_scripts"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-CF219972277C507D",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5461712527870641,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 514,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 491,
+        "symbol": "EasyWPSMTP.is_domain_blocked"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-D9079EE5F06C6699",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.741732109988499,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 28,
+        "file_path": "class-easywpsmtp-utils.php",
+        "granularity": "method",
+        "start_line": 20,
+        "symbol": "EasyWPSMTP_Utils.get_instance"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-E7B7F13408255210",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.9024199731123421,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "capabilities": [
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-116",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-400",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-502",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-601",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-74",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-862",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-918",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-94",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-116",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-400",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-502",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-601",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-74",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-862",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-918",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-94",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "class-easywpsmtp-admin.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $easy_wp_smtp.encrypt_password",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "class-easywpsmtp-admin.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: base64_encode",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "class-easywpsmtp-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: wp_check_invalid_utf8",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "class-easywpsmtp-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: wp_pre_kses_less_than",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "class-easywpsmtp-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: wp_strip_all_tags",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "class-easywpsmtp-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "class-easywpsmtp-admin.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $easy_wp_smtp.test_mail",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    }
+  ],
+  "project": {
+    "name": "easy-wp-smtp",
+    "revision": null
+  },
+  "scan": {
+    "coverage": {
+      "detection": {
+        "php:CWE-22": 1
+      },
+      "discovery": {
+        "discovered": {
+          "java": 0,
+          "php": 5
+        },
+        "excluded": []
+      },
+      "evaluation": "not_evaluated",
+      "semantic": {
+        "php": {
+          "indexed_functions": 38,
+          "parsed_files": 5,
+          "unresolved_diagnostics": 10
+        }
+      }
+    },
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "scan_id": "56c08d8d47161d17",
+    "status": "completed_with_limits",
+    "tool_version": "0.1.0"
+  },
+  "schema_version": "2.0"
+}

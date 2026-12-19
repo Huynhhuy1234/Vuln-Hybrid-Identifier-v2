@@ -1,0 +1,306 @@
+{
+  "schema_version": "1.0",
+  "source_scan": {
+    "schema_version": "2.0",
+    "scan_id": "193c43579930d2c5"
+  },
+  "plans": [
+    {
+      "plan_id": "PLAN-28086D909E3971AB",
+      "candidate_id": "CAND-28086D909E3971AB",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-22",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "The application retrieves user input from a REST API request parameter and passes it directly to file_get_contents without sufficient validation or sanitization, leading to potential path traversal.",
+        "observed_facts": [
+          "Input is obtained via $request->get_param('file') in bookstore-demo.php at line 71.",
+          "The parameter is passed into bs_read_book_preview function.",
+          "file_get_contents is called with concatenated directory path and the untrusted $file variable in includes/invoice-helper.php at line 13."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-22",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The input parameter 'file' can contain path traversal sequences such as dot-dot-slash."
+        ],
+        "uncertainties": [
+          "It is uncertain whether upstream input sanitization or validation exists outside the visible scope."
+        ],
+        "missing_context": [
+          "Full route registration and any potential middleware sanitization functions."
+        ],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/bookstore/v1/books/preview",
+        "parameter": "file"
+      },
+      "prerequisites": [
+        "Ensure the target endpoint is reachable and active."
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "file": "sample.txt"
+          },
+          "expected_observation": "The application returns a normal preview response for the specified file.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "file": "../../../etc/passwd"
+          },
+          "expected_observation": "The application attempts to read a system file via relative path traversal.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "bookstore-demo.php",
+          "line": 71,
+          "expression": "$request->get_param('file')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "includes/invoice-helper.php",
+          "line": 13,
+          "expression": "file_get_contents('/var/www/html/wp-content/uploads/books/' . $file)"
+        }
+      ],
+      "diagnostics": [
+        "Target and parameters verified from untrusted candidate context."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-826C42C806618A8A",
+      "candidate_id": "CAND-826C42C806618A8A",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-826C42C806618A8A: ProviderError: Gemini response failed: ServerError (code 503): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "bookstore-demo.php",
+          "line": 77,
+          "expression": "$request->get_param('format')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "includes/stock-exporter.php",
+          "line": 13,
+          "expression": "shell_exec(\"echo export-\" . $format)"
+        }
+      ],
+      "diagnostics": [
+        "CAND-826C42C806618A8A: ProviderError: Gemini response failed: ServerError (code 503): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-9DFE2274AE4E29AC",
+      "candidate_id": "CAND-9DFE2274AE4E29AC",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-79",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "Data from a REST request parameter flows into a review renderer and is output within an HTML input attribute after sanitization.",
+        "observed_facts": [
+          "The source parameter is retrieved via $request->get_param('author') in bookstore-demo.php.",
+          "The parameter is passed to bs_render_review($author).",
+          "The function sanitize_text_field and wp_unslash are applied to the author variable before output.",
+          "The value is echoed inside an HTML input value attribute in includes/review-renderer.php."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-79",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The sanitization function prevents full cross-site scripting in this specific context."
+        ],
+        "uncertainties": [
+          "Whether sanitize_text_field is sufficient to prevent all forms of attribute-based XSS in the specific rendering context."
+        ],
+        "missing_context": [
+          "Complete security review of all sanitization and escaping functions used across the application templates."
+        ],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/bookstore/v1/books/review",
+        "parameter": "author"
+      },
+      "prerequisites": [
+        "Access to the WordPress REST API endpoint"
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "author": "test_author"
+          },
+          "expected_observation": "The input is reflected safely inside the response.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "author": "\"><script>alert(1)</script>"
+          },
+          "expected_observation": "Observe how the input is handled within the HTML input attribute.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "bookstore-demo.php",
+          "line": 65,
+          "expression": "$request->get_param('author')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "includes/review-renderer.php",
+          "line": 17,
+          "expression": "echo '<input type=\"text\" name=\"author\" value=\"' . $clean_author . '\">';"
+        }
+      ],
+      "diagnostics": [
+        "Analyzed data flow from REST request parameter to output renderer"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-BF2580C3F46E8E58",
+      "candidate_id": "CAND-BF2580C3F46E8E58",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-BF2580C3F46E8E58: PlanValidationError: Generated route is unsupported by Module 1 entry context"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "bookstore-demo.php",
+          "line": 53,
+          "expression": "$request->get_param('q')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "includes/book-repository.php",
+          "line": 15,
+          "expression": "$wpdb->get_results(\n        \"SELECT ID, post_title FROM {$wpdb->posts} WHERE post_title LIKE '%\" . $q . \"%'\"\n    )"
+        }
+      ],
+      "diagnostics": [
+        "CAND-BF2580C3F46E8E58: PlanValidationError: Generated route is unsupported by Module 1 entry context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    }
+  ],
+  "diagnostics": [
+    "CAND-826C42C806618A8A: ProviderError: Gemini response failed: ServerError (code 503): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "CAND-BF2580C3F46E8E58: PlanValidationError: Generated route is unsupported by Module 1 entry context"
+  ]
+}

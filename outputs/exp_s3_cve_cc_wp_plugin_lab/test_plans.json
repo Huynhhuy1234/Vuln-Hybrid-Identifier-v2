@@ -1,0 +1,965 @@
+{
+  "schema_version": "1.0",
+  "source_scan": {
+    "schema_version": "2.0",
+    "scan_id": "5cb9ea8346b00b11"
+  },
+  "plans": [
+    {
+      "plan_id": "PLAN-065A6ED0611AE760",
+      "candidate_id": "CAND-065A6ED0611AE760",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Analysis of the PHP function collapscat_replace_newlines in collapscatlist.php showing no evidence of listed CWE hypotheses from static sources.",
+        "observed_facts": [
+          "The function collapscat_replace_newlines checks for newline characters in text and uses preg_replace to substitute them with <br /> tags."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "No runtime execution or vulnerability verification has been performed."
+        ],
+        "uncertainties": [
+          "The complete data flow and usage context of collapscat_replace_newlines are uncertain due to lack of surrounding evidence."
+        ],
+        "missing_context": [
+          "Caller functions and input validation context."
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No target or entry context provided in untrusted data."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-0D90420DAFC9CBA0",
+      "candidate_id": "CAND-0D90420DAFC9CBA0",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-0D90420DAFC9CBA0: ProviderError: Gemini response failed: [provider=gemini][model=gemini-3.5-flash-lite][status=503][err_type=ServerError][retryable=true] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-0D90420DAFC9CBA0: ProviderError: Gemini response failed: [provider=gemini][model=gemini-3.5-flash-lite][status=503][err_type=ServerError][retryable=true] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-158AA759E5B7ECAE",
+      "candidate_id": "CAND-158AA759E5B7ECAE",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-158AA759E5B7ECAE: PlanValidationError: Test input does not match known parameter"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-158AA759E5B7ECAE: PlanValidationError: Test input does not match known parameter"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-1FA575ACAA1F1A52",
+      "candidate_id": "CAND-1FA575ACAA1F1A52",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-1FA575ACAA1F1A52: PlanValidationError: Test input does not match known parameter"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-1FA575ACAA1F1A52: PlanValidationError: Test input does not match known parameter"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-249CBEA622845885",
+      "candidate_id": "CAND-249CBEA622845885",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The provided candidate data contains a PHP function getCollapsCatLink in collapscatlist.php with an ML signal score, but no explicit evidence or hypotheses.",
+        "observed_facts": [
+          "The file collapscatlist.php defines the function getCollapsCatLink from line 48 to line 64.",
+          "An ML signal score of 0.8184678444646953 is present."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "No specific CWE hypothesis was provided in the candidate data."
+        ],
+        "uncertainties": [
+          "The exact security vulnerability is uncertain due to the lack of evidence and cwe_hypotheses."
+        ],
+        "missing_context": [
+          "Full function implementation and usage context."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-30F109CCCC0563F2",
+      "candidate_id": "CAND-30F109CCCC0563F2",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Analysis of collapscatlist.php around collapscat_orderbyfilter without sufficient evidence to confirm a vulnerability.",
+        "observed_facts": [
+          "The function collapscat_orderbyfilter uses extract($options) based on global options."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "Variable extraction might be safe depending on the source and sanitization of options."
+        ],
+        "uncertainties": [
+          "Exact data flow and sanitization of the options array are unknown."
+        ],
+        "missing_context": [
+          "Full definition and initialization of $options are missing."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "Insufficient evidence or missing entry context to generate test cases."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-33E11BAC557E5C63",
+      "candidate_id": "CAND-33E11BAC557E5C63",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-33E11BAC557E5C63: PlanValidationError: Test input does not match known parameter"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-33E11BAC557E5C63: PlanValidationError: Test input does not match known parameter"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-387780FBD19C08F3",
+      "candidate_id": "CAND-387780FBD19C08F3",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The provided candidate data contains a PHP function snippet in collapscatlist.php named add_to_includes with no explicit vulnerabilities or hypotheses listed.",
+        "observed_facts": [
+          "The function add_to_includes is defined in collapscatlist.php.",
+          "The function uses global variables and checks arrays using in_array."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "No runtime execution or verification has been performed."
+        ],
+        "uncertainties": [
+          "The complete function body and caller context are missing."
+        ],
+        "missing_context": [
+          "Full source file contents and usage references."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No target route, method, or parameter available from entry_context."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-3DE756F6BDEB312B",
+      "candidate_id": "CAND-3DE756F6BDEB312B",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-3DE756F6BDEB312B: PlanValidationError: Test input does not match known parameter"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-3DE756F6BDEB312B: PlanValidationError: Test input does not match known parameter"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-4833B89DC43BA575",
+      "candidate_id": "CAND-4833B89DC43BA575",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The provided candidate data contains a PHP function collapscat_catfilter in collapscatlist.php with an ML signal score, but lacks specific evidence or listed CWE hypotheses.",
+        "observed_facts": [
+          "The file path is collapscatlist.php.",
+          "The function symbol is collapscat_catfilter spanning lines 372 to 394.",
+          "An ML backend signal is present with a score of 0.8184678444646953."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "No specific security vulnerability has been verified or confirmed."
+        ],
+        "uncertainties": [
+          "Exact path flow, guards, and sanitizers are uncertain.",
+          "The specific vulnerability type cannot be determined without further context."
+        ],
+        "missing_context": [
+          "Full function implementation and usage context within collapscatlist.php."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "Insufficient evidence and missing target route/parameter context to construct test cases."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-48F0564F9632331D",
+      "candidate_id": "CAND-48F0564F9632331D",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-48F0564F9632331D: PlanValidationError: Test input does not match known parameter"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-48F0564F9632331D: PlanValidationError: Test input does not match known parameter"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-6A46131AD0B62482",
+      "candidate_id": "CAND-6A46131AD0B62482",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The method phpArrayToJS in collapscat.php generates JavaScript code from a PHP array, but lacks cited evidence and contextual details to confirm any specific vulnerability.",
+        "observed_facts": [
+          "The method phpArrayToJS is located in collapscat.php between lines 81 and 89.",
+          "The method generates JavaScript code to create an array from a PHP array."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "The input array is controlled by external users."
+        ],
+        "uncertainties": [
+          "It is uncertain how the generated script output is subsequently handled or rendered in the application.",
+          "It is uncertain whether appropriate escaping or sanitization is applied to array keys and values."
+        ],
+        "missing_context": [
+          "Full implementation details of phpArrayToJS beyond line 89.",
+          "Information on where the resulting script string is outputted or executed."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No target route or parameter provided in the entry context."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-869503B6499BDBBA",
+      "candidate_id": "CAND-869503B6499BDBBA",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-869503B6499BDBBA: PlanValidationError: Test input does not match known parameter"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-869503B6499BDBBA: PlanValidationError: Test input does not match known parameter"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-AD2599728711DB84",
+      "candidate_id": "CAND-AD2599728711DB84",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-AD2599728711DB84: PlanValidationError: Test input does not match known parameter"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-AD2599728711DB84: PlanValidationError: Test input does not match known parameter"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-BF9D3DD6BBBDE25D",
+      "candidate_id": "CAND-BF9D3DD6BBBDE25D",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The method CollapsCat.init_textdomain initializes the text domain for the collapsing-categories plugin.",
+        "observed_facts": [
+          "The class CollapsCat contains a static method init_textdomain located in collapscat.php between lines 49 and 52.",
+          "The method loads the plugin text domain using load_plugin_textdomain with WP_PLUGIN_DIR and a derived plugin directory path."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "No malicious input handling or untrusted data sink is present in this specific initialization method."
+        ],
+        "uncertainties": [
+          "It is uncertain whether other parts of the application introduce vulnerabilities related to path traversal or improper localization loading."
+        ],
+        "missing_context": [
+          "Complete source code of the wider plugin to verify all potential data flows and inputs."
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No valid entry context was provided for target construction."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-C1C931DA6B2210A9",
+      "candidate_id": "CAND-C1C931DA6B2210A9",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The analysis examines the init method in collapscat.php which includes a local file and retrieves options without explicit vulnerabilities or evidence provided.",
+        "observed_facts": [
+          "The method CollapsCat.init in collapscat.php includes 'collapsCatStyles.php' and calls get_option('collapsCatVersion')."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "The file inclusion path depends on static or relative locations."
+        ],
+        "uncertainties": [
+          "Whether the included file path can be manipulated by untrusted input remains uncertain."
+        ],
+        "missing_context": [
+          "Full source of collapscat.php and caller context."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No target route, method, or parameter was provided in the entry context."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-D53A0188C6323396",
+      "candidate_id": "CAND-D53A0188C6323396",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Analysis of get_count_from_categories function in collapscatlist.php showing iteration over categories to match term_id.",
+        "observed_facts": [
+          "The function get_count_from_categories takes categories and cat_id as arguments.",
+          "It iterates through the categories and checks if cat_id matches category->term_id."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "The input arguments are assumed to be structured as expected by the function logic."
+        ],
+        "uncertainties": [
+          "The broader context and callers of get_count_from_categories are not fully observed in the provided excerpt."
+        ],
+        "missing_context": [
+          "Complete file content and caller details."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No entry context was provided to establish a target route or method."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-D75BA9DDCD9D7F25",
+      "candidate_id": "CAND-D75BA9DDCD9D7F25",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The provided candidate analysis concerns the addFeedLink method in collapscatlist.php, but lacks sufficient evidence or hypotheses to confirm any specific vulnerability.",
+        "observed_facts": [
+          "The method addFeedLink is defined in collapscatlist.php between lines 172 and 185.",
+          "The excerpt shows the method handles $feed and $cat parameters to generate an RSS link using get_category_feed_link."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "No runtime execution or exploitation is assumed."
+        ],
+        "uncertainties": [
+          "Whether the output is properly escaped or sanitized remains uncertain without more source context."
+        ],
+        "missing_context": [
+          "Complete method body for addFeedLink",
+          "Caller context and variable sanitization details"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "Insufficient evidence or hypotheses to generate test cases."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-DAD91F1249A8B216",
+      "candidate_id": "CAND-DAD91F1249A8B216",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Analysis of the PHP method CollapsCat.get_all_parent_terms in collapscat.php with no specified CWE hypotheses.",
+        "observed_facts": [
+          "The method CollapsCat.get_all_parent_terms is located in collapscat.php between lines 139 and 149.",
+          "An ML backend signal with a score of 0.8184678444646953 was observed."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "No specific vulnerability or CWE can be confirmed based on the provided snippets alone."
+        ],
+        "uncertainties": [
+          "The complete data flow into get_all_parent_terms is uncertain.",
+          "It is uncertain whether any security guards or sanitizers are applied prior to this method."
+        ],
+        "missing_context": [
+          "Complete method implementation and usage context within collapscat.php."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No target route, method, or parameter was provided in the entry context."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-EAB3923CF4DACDA7",
+      "candidate_id": "CAND-EAB3923CF4DACDA7",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-EAB3923CF4DACDA7: PlanValidationError: Test input does not match known parameter"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-EAB3923CF4DACDA7: PlanValidationError: Test input does not match known parameter"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-EDFA2CB42825D967",
+      "candidate_id": "CAND-EDFA2CB42825D967",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The candidate points to a PHP method CollapsCat.map_parent_terms that iterates over terms and maps child IDs to parent IDs.",
+        "observed_facts": [
+          "The method CollapsCat.map_parent_terms processes a list of terms and constructs an associative array mapping term_id to parent."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "The input terms array contains valid objects with parent and term_id properties."
+        ],
+        "uncertainties": [
+          "It is uncertain how the resulting map is used elsewhere in the application."
+        ],
+        "missing_context": [
+          "Full implementation of CollapsCat.map_parent_terms and callers of this method."
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No entry context provided."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-F33D5346157FF474",
+      "candidate_id": "CAND-F33D5346157FF474",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-F33D5346157FF474: PlanValidationError: Test input does not match known parameter"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-F33D5346157FF474: PlanValidationError: Test input does not match known parameter"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-F58A58C3B79041F8",
+      "candidate_id": "CAND-F58A58C3B79041F8",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-F58A58C3B79041F8: PlanValidationError: Test input does not match known parameter"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-F58A58C3B79041F8: PlanValidationError: Test input does not match known parameter"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-FC549ED0D569F983",
+      "candidate_id": "CAND-FC549ED0D569F983",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-FC549ED0D569F983: PlanValidationError: Test input does not match known parameter"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-FC549ED0D569F983: PlanValidationError: Test input does not match known parameter"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-FE5BB8A9E8F6A26E",
+      "candidate_id": "CAND-FE5BB8A9E8F6A26E",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The candidate targets a function list_categories in collapscatlist.php with an ML signal score, but no explicit evidence or CWE hypotheses are provided.",
+        "observed_facts": [
+          "The target file is collapscatlist.php.",
+          "The function is list_categories.",
+          "Exploratory is false and cwe_hypotheses is empty."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "The untrusted input represents a static analysis candidate without specific vulnerability assertions."
+        ],
+        "uncertainties": [
+          "Specific vulnerability type and execution path are unknown."
+        ],
+        "missing_context": [
+          "Detailed source code showing data flow into list_categories."
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No entry context available from untrusted candidate json."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    }
+  ],
+  "diagnostics": [
+    "CAND-0D90420DAFC9CBA0: ProviderError: Gemini response failed: [provider=gemini][model=gemini-3.5-flash-lite][status=503][err_type=ServerError][retryable=true] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "CAND-158AA759E5B7ECAE: PlanValidationError: Test input does not match known parameter",
+    "CAND-1FA575ACAA1F1A52: PlanValidationError: Test input does not match known parameter",
+    "CAND-33E11BAC557E5C63: PlanValidationError: Test input does not match known parameter",
+    "CAND-3DE756F6BDEB312B: PlanValidationError: Test input does not match known parameter",
+    "CAND-48F0564F9632331D: PlanValidationError: Test input does not match known parameter",
+    "CAND-869503B6499BDBBA: PlanValidationError: Test input does not match known parameter",
+    "CAND-AD2599728711DB84: PlanValidationError: Test input does not match known parameter",
+    "CAND-EAB3923CF4DACDA7: PlanValidationError: Test input does not match known parameter",
+    "CAND-F33D5346157FF474: PlanValidationError: Test input does not match known parameter",
+    "CAND-F58A58C3B79041F8: PlanValidationError: Test input does not match known parameter",
+    "CAND-FC549ED0D569F983: PlanValidationError: Test input does not match known parameter"
+  ]
+}

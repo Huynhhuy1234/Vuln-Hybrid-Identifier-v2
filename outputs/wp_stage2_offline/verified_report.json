@@ -1,0 +1,153 @@
+{
+  "created_at": "2026-12-14T15:14:33.339037Z",
+  "findings": [
+    {
+      "candidate_id": "CAND-28086D909E3971AB",
+      "contradicting_evidence_ids": [],
+      "cwe_id": "CWE-22",
+      "evidence_strength": "none",
+      "missing_requirements": [],
+      "observation_summary": {
+        "baseline_status": null,
+        "body_hash_changed": null,
+        "elapsed_ms_delta": null,
+        "probe_status": null,
+        "status_changed": null,
+        "truncated": false
+      },
+      "plan_id": "PLAN-28086D909E3971AB",
+      "rationale": [
+        "No admissible completed probe was available."
+      ],
+      "reason_codes": [
+        "probe_not_executed"
+      ],
+      "source_location": "includes/invoice-helper.php:13",
+      "supporting_evidence_ids": [],
+      "test_ids": [
+        "TEST-001",
+        "TEST-002"
+      ],
+      "verdict": "not_tested"
+    },
+    {
+      "candidate_id": "CAND-826C42C806618A8A",
+      "contradicting_evidence_ids": [],
+      "cwe_id": "CWE-78",
+      "evidence_strength": "none",
+      "missing_requirements": [],
+      "observation_summary": {
+        "baseline_status": null,
+        "body_hash_changed": null,
+        "elapsed_ms_delta": null,
+        "probe_status": null,
+        "status_changed": null,
+        "truncated": false
+      },
+      "plan_id": "PLAN-826C42C806618A8A",
+      "rationale": [
+        "No admissible completed probe was available."
+      ],
+      "reason_codes": [
+        "probe_not_executed"
+      ],
+      "source_location": "includes/stock-exporter.php:13",
+      "supporting_evidence_ids": [],
+      "test_ids": [
+        "TEST-001",
+        "TEST-002"
+      ],
+      "verdict": "not_tested"
+    },
+    {
+      "candidate_id": "CAND-9DFE2274AE4E29AC",
+      "contradicting_evidence_ids": [],
+      "cwe_id": "CWE-79",
+      "evidence_strength": "none",
+      "missing_requirements": [],
+      "observation_summary": {
+        "baseline_status": null,
+        "body_hash_changed": null,
+        "elapsed_ms_delta": null,
+        "probe_status": null,
+        "status_changed": null,
+        "truncated": false
+      },
+      "plan_id": "PLAN-9DFE2274AE4E29AC",
+      "rationale": [
+        "No admissible completed probe was available."
+      ],
+      "reason_codes": [
+        "probe_not_executed"
+      ],
+      "source_location": "includes/review-renderer.php:17",
+      "supporting_evidence_ids": [],
+      "test_ids": [
+        "TEST-001",
+        "TEST-002"
+      ],
+      "verdict": "not_tested"
+    },
+    {
+      "candidate_id": "CAND-BF2580C3F46E8E58",
+      "contradicting_evidence_ids": [],
+      "cwe_id": "CWE-89",
+      "evidence_strength": "none",
+      "missing_requirements": [],
+      "observation_summary": {
+        "baseline_status": null,
+        "body_hash_changed": null,
+        "elapsed_ms_delta": null,
+        "probe_status": null,
+        "status_changed": null,
+        "truncated": false
+      },
+      "plan_id": "PLAN-BF2580C3F46E8E58",
+      "rationale": [
+        "No admissible completed probe was available."
+      ],
+      "reason_codes": [
+        "probe_not_executed"
+      ],
+      "source_location": "includes/book-repository.php:15",
+      "supporting_evidence_ids": [],
+      "test_ids": [
+        "TEST-001",
+        "TEST-002"
+      ],
+      "verdict": "not_tested"
+    }
+  ],
+  "limitations": [
+    "Module 3 has no trusted CWE-specific browser, database, process or file oracle.",
+    "HTTP and application log observations alone cannot establish verification.",
+    "Dry run made no HTTP requests; skipped probes are not tested."
+  ],
+  "schema_version": "1.0",
+  "source": {
+    "execution_mode": "dry_run",
+    "image_id": null,
+    "input_file_sha256": {
+      "candidates": "186b1ca1c233a57aca84c9205163a781b8739cf4f9c88760340361d0dc086279",
+      "plans": "e469ef549ffe47d2ff10218e05cf9f687b03e96c4311d246b8baee6dc207d2e8",
+      "traces": "691b60d7df2f62400116736903f7eb8f17b2ec01daf1b72875254dba1b473bfc"
+    },
+    "lab_id": "wp-mini-lab",
+    "provenance_class": "offline_mock",
+    "source_execution_run_id": "run-2532e4652eb4",
+    "source_scan_id": "193c43579930d2c5",
+    "source_schema_versions": {
+      "candidates": "2.0",
+      "plans": "1.0",
+      "traces": "1.0"
+    }
+  },
+  "summary": {
+    "error": 0,
+    "inconclusive": 0,
+    "not_reproduced": 0,
+    "not_tested": 4,
+    "verified": 0
+  },
+  "verification_run_id": "VER-7E5B5F4ECAFB64B1"
+}

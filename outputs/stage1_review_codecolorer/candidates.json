@@ -1,0 +1,951 @@
+{
+  "candidates": [],
+  "capabilities": [
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "file_path": "codecolorer-core.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "codecolorer-core.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "codecolorer-core.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "codecolorer.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "codecolorer.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "lib/geshi/xbasic.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unreadable UTF-8 source (UnicodeDecodeError)",
+      "severity": "warning",
+      "stage": "parse"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "codecolorer-admin.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "codecolorer-options.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "codecolorer-core.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "codecolorer-core.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "codecolorer-core.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "codecolorer-options.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "codecolorer.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: sanitize_key",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "codecolorer.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: check_admin_referer",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "codecolorer.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: update_option",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "lib/geshi.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": null,
+      "impact": "SAST-only scan",
+      "language": "php",
+      "reason": "ML missing_model (FileNotFoundError)",
+      "severity": "warning",
+      "stage": "ml"
+    }
+  ],
+  "project": {
+    "name": "codecolorer",
+    "revision": null
+  },
+  "scan": {
+    "coverage": {
+      "detection": {},
+      "discovery": {
+        "discovered": {
+          "java": 0,
+          "php": 262
+        },
+        "excluded": []
+      },
+      "evaluation": "not_evaluated",
+      "semantic": {
+        "php": {
+          "indexed_functions": 165,
+          "parsed_files": 261,
+          "unresolved_diagnostics": 10
+        }
+      }
+    },
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "missing_model"
+    },
+    "scan_id": "443160a5271ef177",
+    "status": "completed_with_limits",
+    "tool_version": "0.1.0"
+  },
+  "schema_version": "2.0"
+}

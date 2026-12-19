@@ -1,0 +1,27 @@
+{
+  "model_id": "php-php_exp_10",
+  "artifact_version": "php_exp_10",
+  "language": "php",
+  "feature_schema_version": "ast-node-ngram-v2",
+  "preprocessing": {
+    "ngrams": [
+      1,
+      2,
+      3
+    ],
+    "lowercase": false
+  },
+  "sklearn_version": "1.9.1",
+  "threshold": 0.65,
+  "synthetic_test_only": false,
+  "seed": 42,
+  "feature_count": 624,
+  "vocabulary_limit": 4000,
+  "algorithm": "LogisticRegression",
+  "vectorizer": "tfidf",
+  "hyperparameters": {
+    "C": 0.3,
+    "class_weight": "balanced",
+    "max_iter": 1000
+  }
+}

@@ -1,0 +1,698 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-495261ee2948",
+  "source_plan_schema_version": "1.0",
+  "source_scan_id": "512fafbb9333e486",
+  "lab_id": "wp-mini-lab",
+  "execution_mode": "docker",
+  "status": "completed",
+  "started_at": "2026-12-14T15:21:16.136967Z",
+  "finished_at": "2026-12-14T15:21:21.340969Z",
+  "sandbox": {
+    "runtime": "docker",
+    "image_ref": "vuln-hybrid/wp-mini-lab:1.0",
+    "image_digest": "sha256:e0f6fb85049e5a00fdb51d25bcd4eda3d95d4eacbc36a5b39a2e4cfecdb161cf",
+    "lab_config_sha256": "9273f9fd6c158783f97a687eef31bdca91feed6a8b76b3fee6d7c39025859dbe"
+  },
+  "records": [
+    {
+      "plan_id": "PLAN-0CA0C4B7FFED7AD0",
+      "candidate_id": "CAND-0CA0C4B7FFED7AD0",
+      "test_id": "TEST-001",
+      "role": "baseline",
+      "sequence_index": 0,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/stage1/v1/sp-sqli-any",
+        "parameter": "item"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 1000.0,
+        "body_bytes": 11,
+        "body_sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c",
+        "excerpt": "{\"count\":0}",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-2643FFE11E2B066B"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-0CA0C4B7FFED7AD0",
+      "candidate_id": "CAND-0CA0C4B7FFED7AD0",
+      "test_id": "TEST-002",
+      "role": "probe",
+      "sequence_index": 1,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/stage1/v1/sp-sqli-any",
+        "parameter": "item"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 47.0000000204891,
+        "body_bytes": 11,
+        "body_sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c",
+        "excerpt": "{\"count\":0}",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-9673AC57EB1298AD"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-2215472B7A3A14FE",
+      "candidate_id": "CAND-2215472B7A3A14FE",
+      "test_id": "TEST-001",
+      "role": "baseline",
+      "sequence_index": 2,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/stage1/v1/tp-sqli",
+        "parameter": "id"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 30.999999988125637,
+        "body_bytes": 40,
+        "body_sha256": "6e68eb83617e11342d279741586a9ee6224ba05ac607e9a289a956faf26c8ff5",
+        "excerpt": "[{\"ID\":\"1\",\"post_title\":\"Hello world!\"}]",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-149E5CEA09E18E4F"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-2215472B7A3A14FE",
+      "candidate_id": "CAND-2215472B7A3A14FE",
+      "test_id": "TEST-002",
+      "role": "probe",
+      "sequence_index": 3,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/stage1/v1/tp-sqli",
+        "parameter": "id"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 32.00000000651926,
+        "body_bytes": 2,
+        "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "excerpt": "[]",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-BB067724BA4D8A7F"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-4C62E149FA64A94C",
+      "candidate_id": "CAND-4C62E149FA64A94C",
+      "test_id": null,
+      "role": null,
+      "sequence_index": null,
+      "status": "skipped",
+      "reason_code": "needs_context",
+      "request": null,
+      "response": null,
+      "evidence_ids": [],
+      "source_evidence_ids": [],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-648DF2E29F6F481B",
+      "candidate_id": "CAND-648DF2E29F6F481B",
+      "test_id": "TEST-001",
+      "role": "baseline",
+      "sequence_index": 4,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/stage1/v1/sp-xss-script",
+        "parameter": "term"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 30.999999988125637,
+        "body_bytes": 61,
+        "body_sha256": "3d8b2ab059344685b6f821b5da1a53b086205010dae6b6d74572c040f2402074",
+        "excerpt": "<script>var q = \"m2-marker\";</script><div id=\"results\"></div>",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-490FC017AFEEB856"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-648DF2E29F6F481B",
+      "candidate_id": "CAND-648DF2E29F6F481B",
+      "test_id": "TEST-002",
+      "role": "probe",
+      "sequence_index": 5,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/stage1/v1/sp-xss-script",
+        "parameter": "term"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 16.00000000325963,
+        "body_bytes": 80,
+        "body_sha256": "4310acc5c0e87b30f5e0117e97f34b007b0ca4acccb96256384063575efdea0f",
+        "excerpt": "<script>var q = \"&lt;b&gt;m2-marker&lt;/b&gt;\";</script><div id=\"results\"></div>",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-4AD29E60648DDCE9"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-673D32907E0067B2",
+      "candidate_id": "CAND-673D32907E0067B2",
+      "test_id": "TEST-001",
+      "role": "baseline",
+      "sequence_index": 6,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/stage1/v1/sp-xss-passthrough",
+        "parameter": "q"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 30.999999988125637,
+        "body_bytes": 77,
+        "body_sha256": "175693ff132a9fca8a92e2347fe3697fc3b2247c87c4c561489686c2e36ecd0b",
+        "excerpt": "<input type=\"search\" name=\"q\" value=\"m2-marker\"><p>Results for: m2-marker</p>",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-24A99800BA4BBF91"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-673D32907E0067B2",
+      "candidate_id": "CAND-673D32907E0067B2",
+      "test_id": "TEST-002",
+      "role": "probe",
+      "sequence_index": 7,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/stage1/v1/sp-xss-passthrough",
+        "parameter": "q"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 30.999999988125637,
+        "body_bytes": 77,
+        "body_sha256": "175693ff132a9fca8a92e2347fe3697fc3b2247c87c4c561489686c2e36ecd0b",
+        "excerpt": "<input type=\"search\" name=\"q\" value=\"m2-marker\"><p>Results for: m2-marker</p>",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-3A9C7AFF7947F6F5"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-8433D4E3BDFE94B9",
+      "candidate_id": "CAND-8433D4E3BDFE94B9",
+      "test_id": "TEST-001",
+      "role": "baseline",
+      "sequence_index": 8,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/stage1/v1/sp-sqli-prepare",
+        "parameter": "title"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 31.000000017229468,
+        "body_bytes": 2,
+        "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "excerpt": "[]",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-DAE61AEAED20B63D"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-8433D4E3BDFE94B9",
+      "candidate_id": "CAND-8433D4E3BDFE94B9",
+      "test_id": "TEST-002",
+      "role": "probe",
+      "sequence_index": 9,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/stage1/v1/sp-sqli-prepare",
+        "parameter": "title"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 30.999999988125637,
+        "body_bytes": 2,
+        "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "excerpt": "[]",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-3335AAD74250AC6A"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-949A60F2CC38BD4C",
+      "candidate_id": "CAND-949A60F2CC38BD4C",
+      "test_id": "TEST-001",
+      "role": "baseline",
+      "sequence_index": 10,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/stage1/v1/sp-xss-passthrough",
+        "parameter": "q"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 32.00000000651926,
+        "body_bytes": 77,
+        "body_sha256": "175693ff132a9fca8a92e2347fe3697fc3b2247c87c4c561489686c2e36ecd0b",
+        "excerpt": "<input type=\"search\" name=\"q\" value=\"m2-marker\"><p>Results for: m2-marker</p>",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-C22D38BBF8EC19AC"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-949A60F2CC38BD4C",
+      "candidate_id": "CAND-949A60F2CC38BD4C",
+      "test_id": "TEST-002",
+      "role": "probe",
+      "sequence_index": 11,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/stage1/v1/sp-xss-passthrough",
+        "parameter": "q"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 16.00000000325963,
+        "body_bytes": 77,
+        "body_sha256": "175693ff132a9fca8a92e2347fe3697fc3b2247c87c4c561489686c2e36ecd0b",
+        "excerpt": "<input type=\"search\" name=\"q\" value=\"m2-marker\"><p>Results for: m2-marker</p>",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-5AF62C399D34BD27"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-EFEAD2613C6EE680",
+      "candidate_id": "CAND-EFEAD2613C6EE680",
+      "test_id": "TEST-001",
+      "role": "baseline",
+      "sequence_index": 12,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/stage1/v1/tp-path",
+        "parameter": "file"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 32.00000000651926,
+        "body_bytes": 14,
+        "body_sha256": "48ccd6c4782cb6d3408131d10950321aa7e29efd550e5fdde387e044389c786f",
+        "excerpt": "{\"content\":\"\"}",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-2F5329E2258D25CB"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-EFEAD2613C6EE680",
+      "candidate_id": "CAND-EFEAD2613C6EE680",
+      "test_id": "TEST-002",
+      "role": "probe",
+      "sequence_index": 13,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/stage1/v1/tp-path",
+        "parameter": "file"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 16.00000000325963,
+        "body_bytes": 14,
+        "body_sha256": "48ccd6c4782cb6d3408131d10950321aa7e29efd550e5fdde387e044389c786f",
+        "excerpt": "{\"content\":\"\"}",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-6A899DB82E073989"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-F24D58845B385268",
+      "candidate_id": "CAND-F24D58845B385268",
+      "test_id": "TEST-001",
+      "role": "baseline",
+      "sequence_index": 14,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/stage1/v1/tp-xss",
+        "parameter": "name"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 16.00000000325963,
+        "body_bytes": 44,
+        "body_sha256": "8930758fd9f61d891355d87b323d14df15a6fd9974f7844f816501987f2af430",
+        "excerpt": "<div class=\"greeting\">Hello, m2-marker</div>",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-F000180CEDC2B601"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-F24D58845B385268",
+      "candidate_id": "CAND-F24D58845B385268",
+      "test_id": "TEST-002",
+      "role": "probe",
+      "sequence_index": 15,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/stage1/v1/tp-xss",
+        "parameter": "name"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 14.999999984866008,
+        "body_bytes": 51,
+        "body_sha256": "1394205e783521b232a66ea5ce55c95ecbef2268c181d901f0fcab554ec5036a",
+        "excerpt": "<div class=\"greeting\">Hello, <b>m2-marker</b></div>",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-DEFB264B27B61851"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-F6F73A4923A007DD",
+      "candidate_id": "CAND-F6F73A4923A007DD",
+      "test_id": "TEST-001",
+      "role": "baseline",
+      "sequence_index": 16,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/stage1/v1/tp-cmdi",
+        "parameter": "target"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 47.0000000204891,
+        "body_bytes": 24,
+        "body_sha256": "2cd371440a751749e21d632b72704cda4023255d8d04e55a1a0194f58b4ec342",
+        "excerpt": "{\"output\":\"m2-marker\\n\"}",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-BC39B0F3B1250D13"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-F6F73A4923A007DD",
+      "candidate_id": "CAND-F6F73A4923A007DD",
+      "test_id": "TEST-002",
+      "role": "probe",
+      "sequence_index": 17,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/stage1/v1/tp-cmdi",
+        "parameter": "target"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 16.00000000325963,
+        "body_bytes": 35,
+        "body_sha256": "6e700947d877b18e2ec9bb33bd634b9f105d5d57ef8b206eb01e9b4b1f0c1460",
+        "excerpt": "{\"output\":\"m2-marker\\nm2-marker\\n\"}",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-245FC909A5E86A99"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-FA4BED6AA4796D81",
+      "candidate_id": "CAND-FA4BED6AA4796D81",
+      "test_id": null,
+      "role": null,
+      "sequence_index": null,
+      "status": "skipped",
+      "reason_code": "needs_context",
+      "request": null,
+      "response": null,
+      "evidence_ids": [],
+      "source_evidence_ids": [],
+      "transport_error": null
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "LOG-2643FFE11E2B066B",
+      "kind": "application_log",
+      "excerpt": "[Mon Dec [REDACTED]4 [REDACTED]5:2[REDACTED]:[REDACTED]6.680283 2026] [mpm_prefork:notice] [pid 7:tid 7] AH00[REDACTED]63: Apache/2.4.7[REDACTED] (Debian) configured -- resuming normal operations\n[Mon Dec [REDACTED]4 [REDACTED]5:2[REDACTED]:[REDACTED]6.680329 2026] [core:notice] [pid 7:tid 7] AH00094: Command line: 'apache2 -D FOREGROUND'\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]6 +0000] \"GET /health.php HTTP/[REDACTED].[REDACTED]\" 200 206 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]7 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-sqli-any?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 548 \"-\" \"python-httpx/0.28.[REDACTED]\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-9673AC57EB1298AD",
+      "kind": "application_log",
+      "excerpt": "[Mon Dec [REDACTED]4 [REDACTED]5:2[REDACTED]:[REDACTED]6.680283 2026] [mpm_prefork:notice] [pid 7:tid 7] AH00[REDACTED]63: Apache/2.4.7[REDACTED] (Debian) configured -- resuming normal operations\n[Mon Dec [REDACTED]4 [REDACTED]5:2[REDACTED]:[REDACTED]6.680329 2026] [core:notice] [pid 7:tid 7] AH00094: Command line: 'apache2 -D FOREGROUND'\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]6 +0000] \"GET /health.php HTTP/[REDACTED].[REDACTED]\" 200 206 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]7 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-sqli-any?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 548 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-sqli-any?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 547 \"-\" \"python-httpx/0.28.[REDACTED]\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-149E5CEA09E18E4F",
+      "kind": "application_log",
+      "excerpt": "[Mon Dec [REDACTED]4 [REDACTED]5:2[REDACTED]:[REDACTED]6.680283 2026] [mpm_prefork:notice] [pid 7:tid 7] AH00[REDACTED]63: Apache/2.4.7[REDACTED] (Debian) configured -- resuming normal operations\n[Mon Dec [REDACTED]4 [REDACTED]5:2[REDACTED]:[REDACTED]6.680329 2026] [core:notice] [pid 7:tid 7] AH00094: Command line: 'apache2 -D FOREGROUND'\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]6 +0000] \"GET /health.php HTTP/[REDACTED].[REDACTED]\" 200 206 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]7 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-sqli-any?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 548 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-sqli-any?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 547 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-sqli?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 57[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-BB067724BA4D8A7F",
+      "kind": "application_log",
+      "excerpt": "<pre>#0 /var/www/html/wp-content/plugins/sqlite-database-integration/wp-includes/database/sqlite/class-wp-mysql-on-sqlite.php([REDACTED][REDACTED]23): WP_MySQL_On_SQLite->new_driver_exception('Failed to parse...')\n#[REDACTED] /var/www/html/wp-content/plugins/sqlite-database-integration/wp-includes/sqlite/class-wp-sqlite-db.php(679): WP_MySQL_On_SQLite->query('SELECT ID, post...', 5)\n#2 /var/www/html/wp-content/plugins/sqlite-database-integration/wp-includes/sqlite/class-wp-sqlite-db.php(599): WP_SQLite_DB->_do_query('SELECT ID, post...')\n#3 /var/www/html/wp-includes/class-wpdb.php(3245): WP_SQLite_DB->query('SELECT ID, post...')\n#4 /var/www/html/wp-content/mu-plugins/tp_0[REDACTED]_sqli.php(28): wpdb->get_results('SELECT ID, post...')\n#5 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]495): s[REDACTED]_tp_sqli_handler(Object(WP_REST_Request))\n#6 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]293): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/stage[REDACTED]/v[REDACTED]/tp-s...', Array, NULL)\n#7 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php(489): WP_REST_Server->dispatch(Object(WP_REST_Request))\n#8 /var/www/html/wp-includes/rest-api.php(500): WP_REST_Server->serve_request('/stage[REDACTED]/v[REDACTED]/tp-s...')\n#9 /var/www/html/wp-includes/class-wp-hook.php(369): rest_api_loaded(Object(WP))\n#[REDACTED]0 /var/www/html/wp-includes/class-wp-hook.php(393): WP_Hook->apply_filters('', Array)\n#[REDACTED][REDACTED] /var/www/html/wp-includes/plugin.php(576): WP_Hook->do_action(Array)\n#[REDACTED]2 /var/www/html/wp-includes/class-wp.php(4[REDACTED]7): do_action_ref_array('parse_request', Array)\n#[REDACTED]3 /var/www/html/wp-includes/class-wp.php([REDACTED]079): WP->parse_request('')\n#[REDACTED]4 /var/www/html/wp-includes/functions.php([REDACTED]383): WP->main('')\n#[REDACTED]5 /var/www/html/wp-blog-header.php([REDACTED]6): wp()\n#[REDACTED]6 /var/www/html/index.php([REDACTED]7): require('/var/www/html/w...')\n#[REDACTED]7 {main}</pre>\n for query SELECT ID, post_title FROM wp_posts WHERE ID = [REDACTED] made by require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, s[REDACTED]_tp_sqli_handler, WP_SQLite_DB->query, WP_SQLite_DB->print_error\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-sqli?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 53[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-490FC017AFEEB856",
+      "kind": "application_log",
+      "excerpt": "#[REDACTED] /var/www/html/wp-content/plugins/sqlite-database-integration/wp-includes/sqlite/class-wp-sqlite-db.php(679): WP_MySQL_On_SQLite->query('SELECT ID, post...', 5)\n#2 /var/www/html/wp-content/plugins/sqlite-database-integration/wp-includes/sqlite/class-wp-sqlite-db.php(599): WP_SQLite_DB->_do_query('SELECT ID, post...')\n#3 /var/www/html/wp-includes/class-wpdb.php(3245): WP_SQLite_DB->query('SELECT ID, post...')\n#4 /var/www/html/wp-content/mu-plugins/tp_0[REDACTED]_sqli.php(28): wpdb->get_results('SELECT ID, post...')\n#5 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]495): s[REDACTED]_tp_sqli_handler(Object(WP_REST_Request))\n#6 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]293): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/stage[REDACTED]/v[REDACTED]/tp-s...', Array, NULL)\n#7 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php(489): WP_REST_Server->dispatch(Object(WP_REST_Request))\n#8 /var/www/html/wp-includes/rest-api.php(500): WP_REST_Server->serve_request('/stage[REDACTED]/v[REDACTED]/tp-s...')\n#9 /var/www/html/wp-includes/class-wp-hook.php(369): rest_api_loaded(Object(WP))\n#[REDACTED]0 /var/www/html/wp-includes/class-wp-hook.php(393): WP_Hook->apply_filters('', Array)\n#[REDACTED][REDACTED] /var/www/html/wp-includes/plugin.php(576): WP_Hook->do_action(Array)\n#[REDACTED]2 /var/www/html/wp-includes/class-wp.php(4[REDACTED]7): do_action_ref_array('parse_request', Array)\n#[REDACTED]3 /var/www/html/wp-includes/class-wp.php([REDACTED]079): WP->parse_request('')\n#[REDACTED]4 /var/www/html/wp-includes/functions.php([REDACTED]383): WP->main('')\n#[REDACTED]5 /var/www/html/wp-blog-header.php([REDACTED]6): wp()\n#[REDACTED]6 /var/www/html/index.php([REDACTED]7): require('/var/www/html/w...')\n#[REDACTED]7 {main}</pre>\n for query SELECT ID, post_title FROM wp_posts WHERE ID = [REDACTED] made by require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, s[REDACTED]_tp_sqli_handler, WP_SQLite_DB->query, WP_SQLite_DB->print_error\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-sqli?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 53[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-script?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 559 \"-\" \"python-httpx/0.28.[REDACTED]\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-4AD29E60648DDCE9",
+      "kind": "application_log",
+      "excerpt": "#2 /var/www/html/wp-content/plugins/sqlite-database-integration/wp-includes/sqlite/class-wp-sqlite-db.php(599): WP_SQLite_DB->_do_query('SELECT ID, post...')\n#3 /var/www/html/wp-includes/class-wpdb.php(3245): WP_SQLite_DB->query('SELECT ID, post...')\n#4 /var/www/html/wp-content/mu-plugins/tp_0[REDACTED]_sqli.php(28): wpdb->get_results('SELECT ID, post...')\n#5 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]495): s[REDACTED]_tp_sqli_handler(Object(WP_REST_Request))\n#6 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]293): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/stage[REDACTED]/v[REDACTED]/tp-s...', Array, NULL)\n#7 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php(489): WP_REST_Server->dispatch(Object(WP_REST_Request))\n#8 /var/www/html/wp-includes/rest-api.php(500): WP_REST_Server->serve_request('/stage[REDACTED]/v[REDACTED]/tp-s...')\n#9 /var/www/html/wp-includes/class-wp-hook.php(369): rest_api_loaded(Object(WP))\n#[REDACTED]0 /var/www/html/wp-includes/class-wp-hook.php(393): WP_Hook->apply_filters('', Array)\n#[REDACTED][REDACTED] /var/www/html/wp-includes/plugin.php(576): WP_Hook->do_action(Array)\n#[REDACTED]2 /var/www/html/wp-includes/class-wp.php(4[REDACTED]7): do_action_ref_array('parse_request', Array)\n#[REDACTED]3 /var/www/html/wp-includes/class-wp.php([REDACTED]079): WP->parse_request('')\n#[REDACTED]4 /var/www/html/wp-includes/functions.php([REDACTED]383): WP->main('')\n#[REDACTED]5 /var/www/html/wp-blog-header.php([REDACTED]6): wp()\n#[REDACTED]6 /var/www/html/index.php([REDACTED]7): require('/var/www/html/w...')\n#[REDACTED]7 {main}</pre>\n for query SELECT ID, post_title FROM wp_posts WHERE ID = [REDACTED] made by require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, s[REDACTED]_tp_sqli_handler, WP_SQLite_DB->query, WP_SQLite_DB->print_error\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-sqli?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 53[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-script?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 559 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-script?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 632 \"-\" \"python-httpx/0.28.[REDACTED]\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-24A99800BA4BBF91",
+      "kind": "application_log",
+      "excerpt": "#3 /var/www/html/wp-includes/class-wpdb.php(3245): WP_SQLite_DB->query('SELECT ID, post...')\n#4 /var/www/html/wp-content/mu-plugins/tp_0[REDACTED]_sqli.php(28): wpdb->get_results('SELECT ID, post...')\n#5 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]495): s[REDACTED]_tp_sqli_handler(Object(WP_REST_Request))\n#6 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]293): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/stage[REDACTED]/v[REDACTED]/tp-s...', Array, NULL)\n#7 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php(489): WP_REST_Server->dispatch(Object(WP_REST_Request))\n#8 /var/www/html/wp-includes/rest-api.php(500): WP_REST_Server->serve_request('/stage[REDACTED]/v[REDACTED]/tp-s...')\n#9 /var/www/html/wp-includes/class-wp-hook.php(369): rest_api_loaded(Object(WP))\n#[REDACTED]0 /var/www/html/wp-includes/class-wp-hook.php(393): WP_Hook->apply_filters('', Array)\n#[REDACTED][REDACTED] /var/www/html/wp-includes/plugin.php(576): WP_Hook->do_action(Array)\n#[REDACTED]2 /var/www/html/wp-includes/class-wp.php(4[REDACTED]7): do_action_ref_array('parse_request', Array)\n#[REDACTED]3 /var/www/html/wp-includes/class-wp.php([REDACTED]079): WP->parse_request('')\n#[REDACTED]4 /var/www/html/wp-includes/functions.php([REDACTED]383): WP->main('')\n#[REDACTED]5 /var/www/html/wp-blog-header.php([REDACTED]6): wp()\n#[REDACTED]6 /var/www/html/index.php([REDACTED]7): require('/var/www/html/w...')\n#[REDACTED]7 {main}</pre>\n for query SELECT ID, post_title FROM wp_posts WHERE ID = [REDACTED] made by require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, s[REDACTED]_tp_sqli_handler, WP_SQLite_DB->query, WP_SQLite_DB->print_error\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-sqli?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 53[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-script?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 559 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-script?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 632 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-passthrough?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 632 \"-\" \"python-httpx/0.28.[REDACTED]\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-3A9C7AFF7947F6F5",
+      "kind": "application_log",
+      "excerpt": "#4 /var/www/html/wp-content/mu-plugins/tp_0[REDACTED]_sqli.php(28): wpdb->get_results('SELECT ID, post...')\n#5 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]495): s[REDACTED]_tp_sqli_handler(Object(WP_REST_Request))\n#6 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]293): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/stage[REDACTED]/v[REDACTED]/tp-s...', Array, NULL)\n#7 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php(489): WP_REST_Server->dispatch(Object(WP_REST_Request))\n#8 /var/www/html/wp-includes/rest-api.php(500): WP_REST_Server->serve_request('/stage[REDACTED]/v[REDACTED]/tp-s...')\n#9 /var/www/html/wp-includes/class-wp-hook.php(369): rest_api_loaded(Object(WP))\n#[REDACTED]0 /var/www/html/wp-includes/class-wp-hook.php(393): WP_Hook->apply_filters('', Array)\n#[REDACTED][REDACTED] /var/www/html/wp-includes/plugin.php(576): WP_Hook->do_action(Array)\n#[REDACTED]2 /var/www/html/wp-includes/class-wp.php(4[REDACTED]7): do_action_ref_array('parse_request', Array)\n#[REDACTED]3 /var/www/html/wp-includes/class-wp.php([REDACTED]079): WP->parse_request('')\n#[REDACTED]4 /var/www/html/wp-includes/functions.php([REDACTED]383): WP->main('')\n#[REDACTED]5 /var/www/html/wp-blog-header.php([REDACTED]6): wp()\n#[REDACTED]6 /var/www/html/index.php([REDACTED]7): require('/var/www/html/w...')\n#[REDACTED]7 {main}</pre>\n for query SELECT ID, post_title FROM wp_posts WHERE ID = [REDACTED] made by require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, s[REDACTED]_tp_sqli_handler, WP_SQLite_DB->query, WP_SQLite_DB->print_error\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-sqli?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 53[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-script?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 559 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-script?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 632 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-passthrough?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 632 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-passthrough?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 63[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-DAE61AEAED20B63D",
+      "kind": "application_log",
+      "excerpt": "#5 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]495): s[REDACTED]_tp_sqli_handler(Object(WP_REST_Request))\n#6 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]293): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/stage[REDACTED]/v[REDACTED]/tp-s...', Array, NULL)\n#7 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php(489): WP_REST_Server->dispatch(Object(WP_REST_Request))\n#8 /var/www/html/wp-includes/rest-api.php(500): WP_REST_Server->serve_request('/stage[REDACTED]/v[REDACTED]/tp-s...')\n#9 /var/www/html/wp-includes/class-wp-hook.php(369): rest_api_loaded(Object(WP))\n#[REDACTED]0 /var/www/html/wp-includes/class-wp-hook.php(393): WP_Hook->apply_filters('', Array)\n#[REDACTED][REDACTED] /var/www/html/wp-includes/plugin.php(576): WP_Hook->do_action(Array)\n#[REDACTED]2 /var/www/html/wp-includes/class-wp.php(4[REDACTED]7): do_action_ref_array('parse_request', Array)\n#[REDACTED]3 /var/www/html/wp-includes/class-wp.php([REDACTED]079): WP->parse_request('')\n#[REDACTED]4 /var/www/html/wp-includes/functions.php([REDACTED]383): WP->main('')\n#[REDACTED]5 /var/www/html/wp-blog-header.php([REDACTED]6): wp()\n#[REDACTED]6 /var/www/html/index.php([REDACTED]7): require('/var/www/html/w...')\n#[REDACTED]7 {main}</pre>\n for query SELECT ID, post_title FROM wp_posts WHERE ID = [REDACTED] made by require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, s[REDACTED]_tp_sqli_handler, WP_SQLite_DB->query, WP_SQLite_DB->print_error\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-sqli?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 53[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-script?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 559 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-script?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 632 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]8 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-passthrough?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 632 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-passthrough?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 63[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-sqli-prepare?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 532 \"-\" \"python-httpx/0.28.[REDACTED]\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-3335AAD74250AC6A",
+      "kind": "application_log",
+      "excerpt": "<pre>#0 /var/www/html/wp-content/plugins/sqlite-database-integration/wp-includes/database/sqlite/class-wp-mysql-on-sqlite.php([REDACTED][REDACTED]23): WP_MySQL_On_SQLite->new_driver_exception('Failed to parse...')\n#[REDACTED] /var/www/html/wp-content/plugins/sqlite-database-integration/wp-includes/sqlite/class-wp-sqlite-db.php(679): WP_MySQL_On_SQLite->query('SELECT ID, post...', 5)\n#2 /var/www/html/wp-content/plugins/sqlite-database-integration/wp-includes/sqlite/class-wp-sqlite-db.php(599): WP_SQLite_DB->_do_query('SELECT ID, post...')\n#3 /var/www/html/wp-includes/class-wpdb.php(3245): WP_SQLite_DB->query('SELECT ID, post...')\n#4 /var/www/html/wp-content/mu-plugins/sp_0[REDACTED]_sqli_bad_prepare.php(29): wpdb->get_results('SELECT ID, post...')\n#5 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]495): s[REDACTED]_sp_sqli_prepare_handler(Object(WP_REST_Request))\n#6 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]293): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/stage[REDACTED]/v[REDACTED]/sp-s...', Array, NULL)\n#7 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php(489): WP_REST_Server->dispatch(Object(WP_REST_Request))\n#8 /var/www/html/wp-includes/rest-api.php(500): WP_REST_Server->serve_request('/stage[REDACTED]/v[REDACTED]/sp-s...')\n#9 /var/www/html/wp-includes/class-wp-hook.php(369): rest_api_loaded(Object(WP))\n#[REDACTED]0 /var/www/html/wp-includes/class-wp-hook.php(393): WP_Hook->apply_filters('', Array)\n#[REDACTED][REDACTED] /var/www/html/wp-includes/plugin.php(576): WP_Hook->do_action(Array)\n#[REDACTED]2 /var/www/html/wp-includes/class-wp.php(4[REDACTED]7): do_action_ref_array('parse_request', Array)\n#[REDACTED]3 /var/www/html/wp-includes/class-wp.php([REDACTED]079): WP->parse_request('')\n#[REDACTED]4 /var/www/html/wp-includes/functions.php([REDACTED]383): WP->main('')\n#[REDACTED]5 /var/www/html/wp-blog-header.php([REDACTED]6): wp()\n#[REDACTED]6 /var/www/html/index.php([REDACTED]7): require('/var/www/html/w...')\n#[REDACTED]7 {main}</pre>\n for query SELECT ID, post_title FROM wp_posts WHERE post_title = '[REDACTED]' made by require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, s[REDACTED]_sp_sqli_prepare_handler, WP_SQLite_DB->query, WP_SQLite_DB->print_error\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-sqli-prepare?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 53[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-C22D38BBF8EC19AC",
+      "kind": "application_log",
+      "excerpt": "#[REDACTED] /var/www/html/wp-content/plugins/sqlite-database-integration/wp-includes/sqlite/class-wp-sqlite-db.php(679): WP_MySQL_On_SQLite->query('SELECT ID, post...', 5)\n#2 /var/www/html/wp-content/plugins/sqlite-database-integration/wp-includes/sqlite/class-wp-sqlite-db.php(599): WP_SQLite_DB->_do_query('SELECT ID, post...')\n#3 /var/www/html/wp-includes/class-wpdb.php(3245): WP_SQLite_DB->query('SELECT ID, post...')\n#4 /var/www/html/wp-content/mu-plugins/sp_0[REDACTED]_sqli_bad_prepare.php(29): wpdb->get_results('SELECT ID, post...')\n#5 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]495): s[REDACTED]_sp_sqli_prepare_handler(Object(WP_REST_Request))\n#6 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]293): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/stage[REDACTED]/v[REDACTED]/sp-s...', Array, NULL)\n#7 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php(489): WP_REST_Server->dispatch(Object(WP_REST_Request))\n#8 /var/www/html/wp-includes/rest-api.php(500): WP_REST_Server->serve_request('/stage[REDACTED]/v[REDACTED]/sp-s...')\n#9 /var/www/html/wp-includes/class-wp-hook.php(369): rest_api_loaded(Object(WP))\n#[REDACTED]0 /var/www/html/wp-includes/class-wp-hook.php(393): WP_Hook->apply_filters('', Array)\n#[REDACTED][REDACTED] /var/www/html/wp-includes/plugin.php(576): WP_Hook->do_action(Array)\n#[REDACTED]2 /var/www/html/wp-includes/class-wp.php(4[REDACTED]7): do_action_ref_array('parse_request', Array)\n#[REDACTED]3 /var/www/html/wp-includes/class-wp.php([REDACTED]079): WP->parse_request('')\n#[REDACTED]4 /var/www/html/wp-includes/functions.php([REDACTED]383): WP->main('')\n#[REDACTED]5 /var/www/html/wp-blog-header.php([REDACTED]6): wp()\n#[REDACTED]6 /var/www/html/index.php([REDACTED]7): require('/var/www/html/w...')\n#[REDACTED]7 {main}</pre>\n for query SELECT ID, post_title FROM wp_posts WHERE post_title = '[REDACTED]' made by require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, s[REDACTED]_sp_sqli_prepare_handler, WP_SQLite_DB->query, WP_SQLite_DB->print_error\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-sqli-prepare?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 53[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-passthrough?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 632 \"-\" \"python-httpx/0.28.[REDACTED]\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-5AF62C399D34BD27",
+      "kind": "application_log",
+      "excerpt": "#2 /var/www/html/wp-content/plugins/sqlite-database-integration/wp-includes/sqlite/class-wp-sqlite-db.php(599): WP_SQLite_DB->_do_query('SELECT ID, post...')\n#3 /var/www/html/wp-includes/class-wpdb.php(3245): WP_SQLite_DB->query('SELECT ID, post...')\n#4 /var/www/html/wp-content/mu-plugins/sp_0[REDACTED]_sqli_bad_prepare.php(29): wpdb->get_results('SELECT ID, post...')\n#5 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]495): s[REDACTED]_sp_sqli_prepare_handler(Object(WP_REST_Request))\n#6 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]293): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/stage[REDACTED]/v[REDACTED]/sp-s...', Array, NULL)\n#7 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php(489): WP_REST_Server->dispatch(Object(WP_REST_Request))\n#8 /var/www/html/wp-includes/rest-api.php(500): WP_REST_Server->serve_request('/stage[REDACTED]/v[REDACTED]/sp-s...')\n#9 /var/www/html/wp-includes/class-wp-hook.php(369): rest_api_loaded(Object(WP))\n#[REDACTED]0 /var/www/html/wp-includes/class-wp-hook.php(393): WP_Hook->apply_filters('', Array)\n#[REDACTED][REDACTED] /var/www/html/wp-includes/plugin.php(576): WP_Hook->do_action(Array)\n#[REDACTED]2 /var/www/html/wp-includes/class-wp.php(4[REDACTED]7): do_action_ref_array('parse_request', Array)\n#[REDACTED]3 /var/www/html/wp-includes/class-wp.php([REDACTED]079): WP->parse_request('')\n#[REDACTED]4 /var/www/html/wp-includes/functions.php([REDACTED]383): WP->main('')\n#[REDACTED]5 /var/www/html/wp-blog-header.php([REDACTED]6): wp()\n#[REDACTED]6 /var/www/html/index.php([REDACTED]7): require('/var/www/html/w...')\n#[REDACTED]7 {main}</pre>\n for query SELECT ID, post_title FROM wp_posts WHERE post_title = '[REDACTED]' made by require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, s[REDACTED]_sp_sqli_prepare_handler, WP_SQLite_DB->query, WP_SQLite_DB->print_error\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-sqli-prepare?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 53[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-passthrough?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 632 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-passthrough?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 63[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-2F5329E2258D25CB",
+      "kind": "application_log",
+      "excerpt": "#4 /var/www/html/wp-content/mu-plugins/sp_0[REDACTED]_sqli_bad_prepare.php(29): wpdb->get_results('SELECT ID, post...')\n#5 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]495): s[REDACTED]_sp_sqli_prepare_handler(Object(WP_REST_Request))\n#6 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]293): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/stage[REDACTED]/v[REDACTED]/sp-s...', Array, NULL)\n#7 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php(489): WP_REST_Server->dispatch(Object(WP_REST_Request))\n#8 /var/www/html/wp-includes/rest-api.php(500): WP_REST_Server->serve_request('/stage[REDACTED]/v[REDACTED]/sp-s...')\n#9 /var/www/html/wp-includes/class-wp-hook.php(369): rest_api_loaded(Object(WP))\n#[REDACTED]0 /var/www/html/wp-includes/class-wp-hook.php(393): WP_Hook->apply_filters('', Array)\n#[REDACTED][REDACTED] /var/www/html/wp-includes/plugin.php(576): WP_Hook->do_action(Array)\n#[REDACTED]2 /var/www/html/wp-includes/class-wp.php(4[REDACTED]7): do_action_ref_array('parse_request', Array)\n#[REDACTED]3 /var/www/html/wp-includes/class-wp.php([REDACTED]079): WP->parse_request('')\n#[REDACTED]4 /var/www/html/wp-includes/functions.php([REDACTED]383): WP->main('')\n#[REDACTED]5 /var/www/html/wp-blog-header.php([REDACTED]6): wp()\n#[REDACTED]6 /var/www/html/index.php([REDACTED]7): require('/var/www/html/w...')\n#[REDACTED]7 {main}</pre>\n for query SELECT ID, post_title FROM wp_posts WHERE post_title = '[REDACTED]' made by require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, s[REDACTED]_sp_sqli_prepare_handler, WP_SQLite_DB->query, WP_SQLite_DB->print_error\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-sqli-prepare?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 53[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-passthrough?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 632 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-passthrough?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 63[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n[[REDACTED]4-Dec-2026 [REDACTED]5:2[REDACTED]:[REDACTED]9 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/mu-plugins/tp_04_path_traversal.php on line 26\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-path?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 545 \"-\" \"python-httpx/0.28.[REDACTED]\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-6A899DB82E073989",
+      "kind": "application_log",
+      "excerpt": "#6 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]293): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/stage[REDACTED]/v[REDACTED]/sp-s...', Array, NULL)\n#7 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php(489): WP_REST_Server->dispatch(Object(WP_REST_Request))\n#8 /var/www/html/wp-includes/rest-api.php(500): WP_REST_Server->serve_request('/stage[REDACTED]/v[REDACTED]/sp-s...')\n#9 /var/www/html/wp-includes/class-wp-hook.php(369): rest_api_loaded(Object(WP))\n#[REDACTED]0 /var/www/html/wp-includes/class-wp-hook.php(393): WP_Hook->apply_filters('', Array)\n#[REDACTED][REDACTED] /var/www/html/wp-includes/plugin.php(576): WP_Hook->do_action(Array)\n#[REDACTED]2 /var/www/html/wp-includes/class-wp.php(4[REDACTED]7): do_action_ref_array('parse_request', Array)\n#[REDACTED]3 /var/www/html/wp-includes/class-wp.php([REDACTED]079): WP->parse_request('')\n#[REDACTED]4 /var/www/html/wp-includes/functions.php([REDACTED]383): WP->main('')\n#[REDACTED]5 /var/www/html/wp-blog-header.php([REDACTED]6): wp()\n#[REDACTED]6 /var/www/html/index.php([REDACTED]7): require('/var/www/html/w...')\n#[REDACTED]7 {main}</pre>\n for query SELECT ID, post_title FROM wp_posts WHERE post_title = '[REDACTED]' made by require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, s[REDACTED]_sp_sqli_prepare_handler, WP_SQLite_DB->query, WP_SQLite_DB->print_error\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-sqli-prepare?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 53[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-passthrough?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 632 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-passthrough?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 63[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n[[REDACTED]4-Dec-2026 [REDACTED]5:2[REDACTED]:[REDACTED]9 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/mu-plugins/tp_04_path_traversal.php on line 26\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-path?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 545 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[[REDACTED]4-Dec-2026 [REDACTED]5:2[REDACTED]:[REDACTED]9 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/mu-plugins/tp_04_path_traversal.php on line 26\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-path?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 544 \"-\" \"python-httpx/0.28.[REDACTED]\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-F000180CEDC2B601",
+      "kind": "application_log",
+      "excerpt": "#7 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php(489): WP_REST_Server->dispatch(Object(WP_REST_Request))\n#8 /var/www/html/wp-includes/rest-api.php(500): WP_REST_Server->serve_request('/stage[REDACTED]/v[REDACTED]/sp-s...')\n#9 /var/www/html/wp-includes/class-wp-hook.php(369): rest_api_loaded(Object(WP))\n#[REDACTED]0 /var/www/html/wp-includes/class-wp-hook.php(393): WP_Hook->apply_filters('', Array)\n#[REDACTED][REDACTED] /var/www/html/wp-includes/plugin.php(576): WP_Hook->do_action(Array)\n#[REDACTED]2 /var/www/html/wp-includes/class-wp.php(4[REDACTED]7): do_action_ref_array('parse_request', Array)\n#[REDACTED]3 /var/www/html/wp-includes/class-wp.php([REDACTED]079): WP->parse_request('')\n#[REDACTED]4 /var/www/html/wp-includes/functions.php([REDACTED]383): WP->main('')\n#[REDACTED]5 /var/www/html/wp-blog-header.php([REDACTED]6): wp()\n#[REDACTED]6 /var/www/html/index.php([REDACTED]7): require('/var/www/html/w...')\n#[REDACTED]7 {main}</pre>\n for query SELECT ID, post_title FROM wp_posts WHERE post_title = '[REDACTED]' made by require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, s[REDACTED]_sp_sqli_prepare_handler, WP_SQLite_DB->query, WP_SQLite_DB->print_error\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-sqli-prepare?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 53[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-passthrough?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 632 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-passthrough?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 63[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n[[REDACTED]4-Dec-2026 [REDACTED]5:2[REDACTED]:[REDACTED]9 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/mu-plugins/tp_04_path_traversal.php on line 26\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-path?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 545 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[[REDACTED]4-Dec-2026 [REDACTED]5:2[REDACTED]:[REDACTED]9 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/mu-plugins/tp_04_path_traversal.php on line 26\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-path?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 544 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:20 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-xss?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 542 \"-\" \"python-httpx/0.28.[REDACTED]\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-DEFB264B27B61851",
+      "kind": "application_log",
+      "excerpt": "#8 /var/www/html/wp-includes/rest-api.php(500): WP_REST_Server->serve_request('/stage[REDACTED]/v[REDACTED]/sp-s...')\n#9 /var/www/html/wp-includes/class-wp-hook.php(369): rest_api_loaded(Object(WP))\n#[REDACTED]0 /var/www/html/wp-includes/class-wp-hook.php(393): WP_Hook->apply_filters('', Array)\n#[REDACTED][REDACTED] /var/www/html/wp-includes/plugin.php(576): WP_Hook->do_action(Array)\n#[REDACTED]2 /var/www/html/wp-includes/class-wp.php(4[REDACTED]7): do_action_ref_array('parse_request', Array)\n#[REDACTED]3 /var/www/html/wp-includes/class-wp.php([REDACTED]079): WP->parse_request('')\n#[REDACTED]4 /var/www/html/wp-includes/functions.php([REDACTED]383): WP->main('')\n#[REDACTED]5 /var/www/html/wp-blog-header.php([REDACTED]6): wp()\n#[REDACTED]6 /var/www/html/index.php([REDACTED]7): require('/var/www/html/w...')\n#[REDACTED]7 {main}</pre>\n for query SELECT ID, post_title FROM wp_posts WHERE post_title = '[REDACTED]' made by require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, s[REDACTED]_sp_sqli_prepare_handler, WP_SQLite_DB->query, WP_SQLite_DB->print_error\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-sqli-prepare?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 53[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-passthrough?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 632 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-passthrough?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 63[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n[[REDACTED]4-Dec-2026 [REDACTED]5:2[REDACTED]:[REDACTED]9 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/mu-plugins/tp_04_path_traversal.php on line 26\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-path?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 545 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[[REDACTED]4-Dec-2026 [REDACTED]5:2[REDACTED]:[REDACTED]9 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/mu-plugins/tp_04_path_traversal.php on line 26\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-path?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 544 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:20 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-xss?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 542 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:20 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-xss?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 548 \"-\" \"python-httpx/0.28.[REDACTED]\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-BC39B0F3B1250D13",
+      "kind": "application_log",
+      "excerpt": "#9 /var/www/html/wp-includes/class-wp-hook.php(369): rest_api_loaded(Object(WP))\n#[REDACTED]0 /var/www/html/wp-includes/class-wp-hook.php(393): WP_Hook->apply_filters('', Array)\n#[REDACTED][REDACTED] /var/www/html/wp-includes/plugin.php(576): WP_Hook->do_action(Array)\n#[REDACTED]2 /var/www/html/wp-includes/class-wp.php(4[REDACTED]7): do_action_ref_array('parse_request', Array)\n#[REDACTED]3 /var/www/html/wp-includes/class-wp.php([REDACTED]079): WP->parse_request('')\n#[REDACTED]4 /var/www/html/wp-includes/functions.php([REDACTED]383): WP->main('')\n#[REDACTED]5 /var/www/html/wp-blog-header.php([REDACTED]6): wp()\n#[REDACTED]6 /var/www/html/index.php([REDACTED]7): require('/var/www/html/w...')\n#[REDACTED]7 {main}</pre>\n for query SELECT ID, post_title FROM wp_posts WHERE post_title = '[REDACTED]' made by require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, s[REDACTED]_sp_sqli_prepare_handler, WP_SQLite_DB->query, WP_SQLite_DB->print_error\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-sqli-prepare?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 53[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-passthrough?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 632 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-passthrough?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 63[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n[[REDACTED]4-Dec-2026 [REDACTED]5:2[REDACTED]:[REDACTED]9 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/mu-plugins/tp_04_path_traversal.php on line 26\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-path?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 545 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[[REDACTED]4-Dec-2026 [REDACTED]5:2[REDACTED]:[REDACTED]9 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/mu-plugins/tp_04_path_traversal.php on line 26\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-path?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 544 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:20 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-xss?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 542 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:20 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-xss?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 548 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:20 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-cmdi?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 555 \"-\" \"python-httpx/0.28.[REDACTED]\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-245FC909A5E86A99",
+      "kind": "application_log",
+      "excerpt": "#[REDACTED]0 /var/www/html/wp-includes/class-wp-hook.php(393): WP_Hook->apply_filters('', Array)\n#[REDACTED][REDACTED] /var/www/html/wp-includes/plugin.php(576): WP_Hook->do_action(Array)\n#[REDACTED]2 /var/www/html/wp-includes/class-wp.php(4[REDACTED]7): do_action_ref_array('parse_request', Array)\n#[REDACTED]3 /var/www/html/wp-includes/class-wp.php([REDACTED]079): WP->parse_request('')\n#[REDACTED]4 /var/www/html/wp-includes/functions.php([REDACTED]383): WP->main('')\n#[REDACTED]5 /var/www/html/wp-blog-header.php([REDACTED]6): wp()\n#[REDACTED]6 /var/www/html/index.php([REDACTED]7): require('/var/www/html/w...')\n#[REDACTED]7 {main}</pre>\n for query SELECT ID, post_title FROM wp_posts WHERE post_title = '[REDACTED]' made by require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, s[REDACTED]_sp_sqli_prepare_handler, WP_SQLite_DB->query, WP_SQLite_DB->print_error\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-sqli-prepare?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 53[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-passthrough?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 632 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/sp-xss-passthrough?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 63[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n[[REDACTED]4-Dec-2026 [REDACTED]5:2[REDACTED]:[REDACTED]9 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/mu-plugins/tp_04_path_traversal.php on line 26\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-path?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 545 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[[REDACTED]4-Dec-2026 [REDACTED]5:2[REDACTED]:[REDACTED]9 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/mu-plugins/tp_04_path_traversal.php on line 26\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]9 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-path?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 544 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:20 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-xss?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 542 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:20 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-xss?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 548 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:20 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-cmdi?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 555 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:20 +0000] \"GET /wp-json/stage[REDACTED]/v[REDACTED]/tp-cmdi?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 565 \"-\" \"python-httpx/0.28.[REDACTED]\"\n",
+      "truncated": false
+    }
+  ],
+  "errors": []
+}

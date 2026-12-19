@@ -1,0 +1,4996 @@
+{
+  "candidates": [
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 3184,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 3181,
+        "symbol": "FrameFiller.getFrameAt"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-014B864790107693",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8410413474719034,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 957,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 951,
+        "symbol": "shariff3uu_checkbox_disable_on_protected_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-0B8A056401CF8AAC",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8110021971654999,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 913,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 913,
+        "symbol": "QRspec.rsDataCodes2"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-0B90BA6C387742CC",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8824233679980319,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1375,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1368,
+        "symbol": "shariff3uu_text_paypalmeid_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-12C5923E68D51350",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7508440554800597,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1495,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1485,
+        "symbol": "shariff3uu_checkbox_sharecounts_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-12D06066328CEDFB",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7675703750711071,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1400,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1392,
+        "symbol": "shariff3uu_text_rssfeed_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-15163A1CCB79DAB2",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6974182836287723,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1066,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1060,
+        "symbol": "shariff3uu_checkbox_autolang_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-152453CFEF019F38",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8110021971654999,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1339,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1332,
+        "symbol": "shariff3uu_text_mastodonvia_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-155E086B15A0981B",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7508440554800597,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 3121,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 3117,
+        "symbol": "QRcode.png"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-1AB61EA1E200647C",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8296751016200263,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1315,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1308,
+        "symbol": "shariff3uu_text_info_text_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-1B1095FAC87CBAF8",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7508440554800597,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1435,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1427,
+        "symbol": "shariff3uu_number_shortcodeprio_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-1D082946BDEFDA2E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7374897644756687,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1291,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1273,
+        "symbol": "shariff3uu_advanced_section_callback"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-1D38859674814817",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6876858532587412,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 418,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 415,
+        "symbol": "QRspec.getDataLength"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-1E9F9A68A37F3D36",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7763509505420856,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1186,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1178,
+        "symbol": "shariff3uu_radio_align_widget_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-1EF98F78E498D400",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7135843660079615,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 3075,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 3072,
+        "symbol": "QRcode.encodeInput"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-21CE2DBC87B36AB7",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7759220764901349,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1160,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1153,
+        "symbol": "shariff3uu_checkbox_vertical_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-23D7F0B5440A26A1",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.822213548951812,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 779,
+        "file_path": "shariff.php",
+        "granularity": "method",
+        "start_line": 772,
+        "symbol": "shariff3uu_bbp_add_shariff_before_topic"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-2572FEDCC0F6FD19",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8806558630449478,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1881,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 1863,
+        "symbol": "QRbitstream.append"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-258FB5BFFC4E5D4D",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7817053145391094,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 25,
+        "file_path": "services/shariff-pinterest.php",
+        "granularity": "method",
+        "start_line": 18,
+        "symbol": "shariff3uu_catch_image"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-25F8FCF33D5DB4CC",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7999596507371411,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1099,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1091,
+        "symbol": "shariff3uu_checkbox_buttonsize_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-29BF1303D8B79795",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7135843660079615,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1351,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1344,
+        "symbol": "shariff3uu_text_patreonid_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-2AE681A4FE87DB4F",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7508440554800597,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 3149,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 3145,
+        "symbol": "QRcode.raw"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-2B081903D6A83D9A",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8503127544362803,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 993,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 986,
+        "symbol": "shariff3uu_text_custom_hooks_shortcode_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-2D318E9158B77793",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7981977712863935,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 908,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 908,
+        "symbol": "QRspec.rsBlockNum"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-2E78FA2F5255FE42",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8824233679980319,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 909,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 909,
+        "symbol": "QRspec.rsBlockNum1"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-2F88A6B048EE1141",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8824233679980319,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 80,
+        "file_path": "uninstall.php",
+        "granularity": "method",
+        "start_line": 68,
+        "symbol": "shariff3uu_purge_transients"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-335F7BA04B28BF5F",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7844112428155595,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 871,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 868,
+        "symbol": "QRspec.serial"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-37C2FB9EAA4E4DC6",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8786208528310839,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1336,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 1333,
+        "symbol": "QRinput.getVersion"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-3907062B9C16E5A4",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7011052655182716,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 753,
+        "file_path": "shariff.php",
+        "granularity": "method",
+        "start_line": 746,
+        "symbol": "shariff3uu_bbp_add_shariff_after_reply"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-3CB3CA2D65264A19",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8806558630449478,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1110,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1104,
+        "symbol": "shariff3uu_checkbox_buttonstretch_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-3F896AFEBC82C2B9",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8110021971654999,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 914,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 914,
+        "symbol": "QRspec.rsEccCodes2"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-40F3584E8AE6D08E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8824233679980319,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 3310,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 3299,
+        "symbol": "QRencode.encodeRAW"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-42E20F3D55115A7D",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.744920710651579,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1446,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1440,
+        "symbol": "shariff3uu_checkbox_disable_metabox_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-4651865D425C941F",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8110021971654999,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 846,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 835,
+        "symbol": "shariff3uu_text_services_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-469DF01DFF43C423",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7374897644756687,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1232,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1225,
+        "symbol": "shariff3uu_text_style_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-4B719CFC135AF212",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7508440554800597,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1355,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 1352,
+        "symbol": "QRinput.getErrorCorrectionLevel"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-4C3A7D723418EBD3",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7011052655182716,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1529,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1523,
+        "symbol": "shariff3uu_checkbox_automaticcache_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-4D985A1F4F4DF23E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8110021971654999,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 180,
+        "file_path": "updates.php",
+        "granularity": "method",
+        "start_line": 172,
+        "symbol": "shariff_removeoldcachedir"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-521DFD157DEEC0CE",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.800917737234758,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 196,
+        "file_path": "updates.php",
+        "granularity": "method",
+        "start_line": 187,
+        "symbol": "shariff_removeoldfiles"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-5527EE2DA9162FE1",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7643655967983144,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1173,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1165,
+        "symbol": "shariff3uu_radio_align_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-56B04A983952C101",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7135843660079615,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 915,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 915,
+        "symbol": "QRspec.rsDataLength"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-5784DE34CD70CF6F",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.9029164600999977,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1255,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1249,
+        "symbol": "shariff3uu_checkbox_hideuntilcss_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-5B8DDF2BA8F5CCD8",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8110021971654999,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1565,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1558,
+        "symbol": "shariff3uu_number_ttl_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-5C289EE001F50102",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7981977712863935,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2684,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 2677,
+        "symbol": "QRmask.makeMask"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-5D5C82F5649F40E1",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7349702431525967,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1411,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1405,
+        "symbol": "shariff3uu_text_default_pinterest_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-5D9C48CDCFCCECD4",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7881701271150863,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 968,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 962,
+        "symbol": "shariff3uu_checkbox_disable_outside_loop_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-626D52B25EEE1509",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8110021971654999,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 766,
+        "file_path": "shariff.php",
+        "granularity": "method",
+        "start_line": 759,
+        "symbol": "shariff3uu_bbp_add_shariff_before_forum"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-63D484E3AAA2B1F2",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8806558630449478,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2624,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 2616,
+        "symbol": "QRmask.serial"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-646F5531F4DB997E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7000565583476881,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 912,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 912,
+        "symbol": "QRspec.rsBlockNum2"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-67D57B0F6645FF66",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8824233679980319,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1148,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1141,
+        "symbol": "shariff3uu_text_secondarycolor_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-68B84E5BC7AA49D5",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7981977712863935,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1018,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1000,
+        "symbol": "shariff3uu_design_section_callback"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-6CDDD69518E30933",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6876858532587412,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 3142,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 3138,
+        "symbol": "QRcode.svg"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-70E17D85F6919195",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8296751016200263,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 877,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 874,
+        "symbol": "QRspec.unserial"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-72CFAB7902164325",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.852968687180742,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1818,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 1814,
+        "symbol": "QRbitstream.allocate"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-77D99085CC80B8C8",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8446526460321783,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 424,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 421,
+        "symbol": "QRspec.getECCLength"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-7863CB8A28599B54",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7625803421873375,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 312,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 301,
+        "symbol": "QRtools.save"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-79CD0BCFFF1FCC08",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8528247701023955,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1232,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 1216,
+        "symbol": "QRinputItem.encodeModeStructure"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-79DE8E300BD6BF5A",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8040756053120331,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1136,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1129,
+        "symbol": "shariff3uu_text_maincolor_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-7DA90703010D6EB2",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7981977712863935,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 792,
+        "file_path": "shariff.php",
+        "granularity": "method",
+        "start_line": 785,
+        "symbol": "shariff3uu_bbp_add_shariff_before_reply"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-7E6CC4924785984C",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8806558630449478,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2636,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 2627,
+        "symbol": "QRmask.unserial"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-81127BAE0B9B8DCB",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7487930130322923,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1422,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1416,
+        "symbol": "shariff3uu_checkbox_hide_whatsapp_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-826904751AF52E1C",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8110021971654999,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 727,
+        "file_path": "shariff.php",
+        "granularity": "method",
+        "start_line": 720,
+        "symbol": "shariff3uu_bbp_add_shariff_after_forum"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-82B0D4AD4B7FD899",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8806558630449478,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 430,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 427,
+        "symbol": "QRspec.getWidth"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-845A0D58BED1EECD",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7579335576746814,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1327,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1320,
+        "symbol": "shariff3uu_text_twittervia_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-8523369DD2DDE9B4",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7508440554800597,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 436,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 433,
+        "symbol": "QRspec.getRemainder"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-88A165C7A4BB2F65",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7579335576746814,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1374,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 1371,
+        "symbol": "QRinput.appendEntry"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-89691246F9F1F82F",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7961796602115301,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1055,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1023,
+        "symbol": "shariff3uu_select_language_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-8ECB8F9F4CD0B5C7",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.741985722444702,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1205,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1191,
+        "symbol": "shariff3uu_text_headline_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-8F27130F9492856B",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7017935235591711,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1518,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1511,
+        "symbol": "shariff3uu_number_ranking_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-90796E74FFD5991C",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7981977712863935,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 210,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 207,
+        "symbol": "QRtools.clearCache"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-9241C84C63859319",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8118700642913508,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 3459,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 3441,
+        "symbol": "QRvect.eps"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-95103443F488EF50",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7811890567275016,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 3135,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 3131,
+        "symbol": "QRcode.eps"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-952F27CC59041792",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.849740737464538,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1387,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1380,
+        "symbol": "shariff3uu_text_bitcoinaddress_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-98035572CF92BE4C",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7981977712863935,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 63,
+        "file_path": "includes/class-shariff-widget.php",
+        "granularity": "method",
+        "start_line": 45,
+        "symbol": "Shariff_Widget.form"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-99BD5C069D12F5BA",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7966530920179506,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 740,
+        "file_path": "shariff.php",
+        "granularity": "method",
+        "start_line": 733,
+        "symbol": "shariff3uu_bbp_add_shariff_after_topic"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-9E8B55D1AC5A7416",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8806558630449478,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1266,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1260,
+        "symbol": "shariff3uu_checkbox_popup_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-A09D4B3FDAA040E4",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8110021971654999,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1618,
+        "file_path": "shariff.php",
+        "granularity": "method",
+        "start_line": 1606,
+        "symbol": "shariff3uu_purge_transients_deactivation"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-A406C3A91DEFC2D4",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7844112428155595,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 911,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 911,
+        "symbol": "QRspec.rsEccCodes1"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-A4D87686EE159372",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8824233679980319,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 311,
+        "file_path": "updates.php",
+        "granularity": "method",
+        "start_line": 299,
+        "symbol": "shariff3uu_purge_transients"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-A75AB901D0CF6AA0",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7844112428155595,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1303,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1296,
+        "symbol": "shariff3uu_text_info_url_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-AD9756A7335CF426",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7981977712863935,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1363,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1356,
+        "symbol": "shariff3uu_text_paypalbuttonid_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-B8C02CFC3C16E464",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7981977712863935,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 819,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 806,
+        "symbol": "sani_arrays"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-B99A67A3704E0D2E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7295423482782666,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1576,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1570,
+        "symbol": "shariff3uu_checkbox_disable_dynamic_cache_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-C6542A23991B8E39",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8110021971654999,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1638,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1632,
+        "symbol": "shariff3uu_checkbox_subapi_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-CC17504D025E036E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8110021971654999,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1593,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1581,
+        "symbol": "shariff3uu_multiplecheckbox_disable_services_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-CDD360CF36646683",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.727164198186406,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1541,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1534,
+        "symbol": "shariff3uu_text_fb_id_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-CF47C164740A2DCB",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7981977712863935,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1506,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1500,
+        "symbol": "shariff3uu_checkbox_hidezero_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-D396B517BF51F64F",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8110021971654999,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1627,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1620,
+        "symbol": "shariff3uu_checkbox_external_direct_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-D4FAF1413FE02A5A",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7442111665015477,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 548,
+        "file_path": "shariff.php",
+        "granularity": "method",
+        "start_line": 542,
+        "symbol": "shariff3uu_fill_cache_schedule_custom_recurrence"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-D6483CEEBC25A63F",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7860015819515871,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1244,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1237,
+        "symbol": "shariff3uu_text_cssclass_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-D85F16DA318C8A4F",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7508440554800597,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1386,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 1377,
+        "symbol": "QRinput.append"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-D93DA87009A5BDDF",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8008553987826563,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1576,
+        "file_path": "shariff.php",
+        "granularity": "method",
+        "start_line": 1570,
+        "symbol": "shariff3uu_meta"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-DECF402CEC0232FD",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7576771447550216,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1615,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1598,
+        "symbol": "shariff3uu_text_external_host_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-E2771A48B130CAB6",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6997087456375135,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 3128,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 3124,
+        "symbol": "QRcode.text"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-E5DFB6729122414E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8503127544362803,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1553,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1546,
+        "symbol": "shariff3uu_text_fb_secret_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-F229E11416F777A2",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7981977712863935,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2008,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 2003,
+        "symbol": "QRsplit.__construct"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-F25C06C02C56B23E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8155676702474934,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 3178,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 3175,
+        "symbol": "FrameFiller.setFrameAt"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-F5C6531BF5F90A10",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8897813406859095,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1124,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1115,
+        "symbol": "shariff3uu_number_borderradius_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-F709A21639317CCE",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7457314203226464,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 916,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 916,
+        "symbol": "QRspec.rsEccLength"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-FE2776F27E113B3E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.9073411723630542,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 910,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 910,
+        "symbol": "QRspec.rsDataCodes1"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-FF43D7D25A026FE0",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8824233679980319,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "capabilities": [
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-116",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-400",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-502",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-601",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-74",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-862",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-918",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-94",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-116",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-400",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-502",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-601",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-74",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-862",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-918",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-94",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Static include target unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Static include target unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-metabox.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-metabox.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: update_post_meta",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-metabox.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: update_post_meta",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-notices.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/class-shariff-widget.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: do_shortcode",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: apply_filters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: rawurlencode",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: wp_strip_all_tags",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: rawurlencode",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: hash",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: get_transient",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: array_unique",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "updates.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "updates.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $enc.encodeSVG",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "services/shariff-reddit.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "uninstall.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "updates.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "updates.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "updates.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "updates.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "updates.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": null,
+      "impact": null,
+      "language": "php",
+      "reason": "Capped ML findings to top 100 of 145",
+      "severity": "info",
+      "stage": "ml"
+    }
+  ],
+  "project": {
+    "name": "shariff",
+    "revision": null
+  },
+  "scan": {
+    "coverage": {
+      "detection": {},
+      "discovery": {
+        "discovered": {
+          "java": 0,
+          "php": 39
+        },
+        "excluded": []
+      },
+      "evaluation": "not_evaluated",
+      "semantic": {
+        "php": {
+          "indexed_functions": 251,
+          "parsed_files": 39,
+          "unresolved_diagnostics": 16
+        }
+      }
+    },
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "scan_id": "94857249a5ba912c",
+    "status": "completed_with_limits",
+    "tool_version": "0.1.0"
+  },
+  "schema_version": "2.0"
+}

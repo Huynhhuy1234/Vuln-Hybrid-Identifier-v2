@@ -1,0 +1,756 @@
+{
+  "schema_version": "1.0",
+  "source_scan": {
+    "schema_version": "2.0",
+    "scan_id": "767a109d3fff455f"
+  },
+  "plans": [
+    {
+      "plan_id": "PLAN-111C9C0CCA89B6C3",
+      "candidate_id": "CAND-111C9C0CCA89B6C3",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "codecolorer-admin.php",
+          "line": 169,
+          "expression": "echo $this->codecolorer->getSampleCodeHighlighted();"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-138FEE02C63465C4",
+      "candidate_id": "CAND-138FEE02C63465C4",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "lib/geshi.php",
+          "line": 772,
+          "expression": "$language = preg_replace('#[^a-zA-Z0-9\\-_]#', '', $language);"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-1B0043546099BC48",
+      "candidate_id": "CAND-1B0043546099BC48",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "lib/geshi.php",
+          "line": 3721,
+          "expression": "require $file_name;"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-43DEFB3A0C6BDE8C",
+      "candidate_id": "CAND-43DEFB3A0C6BDE8C",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-862",
+          "origin": "static"
+        }
+      ],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The code uses file_get_contents to read files based on user-provided input within a WordPress comment_text filter. While there is a path validation check using realpath and strncmp to restrict access to the uploads directory, the lack of explicit capability checks for the comment_text hook raises concerns regarding unauthorized access to files.",
+        "observed_facts": [
+          "The function CodeColorer.performHighlightCodeBlock is triggered via the WordPress comment_text hook.",
+          "The code uses file_get_contents to read a file path derived from user options.",
+          "A security check exists using realpath and strncmp to ensure the file resides within the uploads directory."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-862",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The $options['file'] variable is influenced by user-controlled input from the comment content.",
+          "The WordPress uploads directory does not contain sensitive files that should be protected from authenticated or unauthenticated users."
+        ],
+        "uncertainties": [
+          "It is unclear if the file path validation logic is sufficient to prevent all forms of path traversal or unauthorized file access in all server environments.",
+          "The impact of reading files from the uploads directory depends on the sensitivity of the files stored there.",
+          "Module 1 evidence does not establish a complete path"
+        ],
+        "missing_context": [
+          "The full scope of the $options array population and its source.",
+          "The specific WordPress configuration regarding file permissions and uploads directory contents."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "pattern_match",
+          "file_path": "codecolorer-core.php",
+          "line": 145,
+          "expression": "file_get_contents(...)"
+        }
+      ],
+      "diagnostics": [
+        "The provided entry_context lacks a specific route, method, and parameter, making it impossible to construct a valid HTTP request. The analysis is based on a WordPress hook (comment_text) which is an internal event, not a direct HTTP endpoint.",
+        "Discarded generated test cases: entry_context lacks HTTP route and parameter"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-43DF64EA25B14700",
+      "candidate_id": "CAND-43DF64EA25B14700",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-43DF64EA25B14700: PlanValidationError: Generated method is unsupported by Module 1 entry context"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "pattern_match",
+          "file_path": "codecolorer.php",
+          "line": 120,
+          "expression": "add_filter('pre_comment_content', array('CodeColorerLoader', 'callBeforeProtectComment'), -1000)"
+        }
+      ],
+      "diagnostics": [
+        "CAND-43DF64EA25B14700: PlanValidationError: Generated method is unsupported by Module 1 entry context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-4A7C97F8F752758E",
+      "candidate_id": "CAND-4A7C97F8F752758E",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-400",
+          "origin": "static"
+        }
+      ],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The code performs a loop based on user-provided input from the 'highlight' option, which is parsed into ranges. If the range values are large or malformed, the loop could potentially cause resource exhaustion.",
+        "observed_facts": [
+          "The code parses a comma-separated string from $options['highlight'] into ranges.",
+          "The loop 'for ($i = $from; $i <= $to; $i++)' iterates based on the parsed range values.",
+          "There is no explicit validation or upper bound check on the values of $from and $to before the loop execution."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-400",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The $options['highlight'] variable is derived from user-controlled input.",
+          "The values of $from and $to are treated as integers without sanitization."
+        ],
+        "uncertainties": [
+          "The source of $options is not fully traced in the provided snippet.",
+          "The impact of the loop on system resources depends on the specific values provided by the user."
+        ],
+        "missing_context": [
+          "The origin of the $options array.",
+          "The maximum expected range of line numbers in the context of the application."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "pattern_match",
+          "file_path": "codecolorer-core.php",
+          "line": 256,
+          "expression": "for ($i = $from; $i <= $to;"
+        }
+      ],
+      "diagnostics": [
+        "The provided untrusted_candidate_json does not contain an entry_context, which is required to identify the target route, method, and parameter for generating test cases.",
+        "Without a valid target, no baseline or security_probe test cases can be constructed."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-4E18EECEBFECCF30",
+      "candidate_id": "CAND-4E18EECEBFECCF30",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "lib/geshi.php",
+          "line": 4296,
+          "expression": "return strtr($string, $aTransSpecchar);"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-5BE193C92D82EC60",
+      "candidate_id": "CAND-5BE193C92D82EC60",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-22",
+          "origin": "static"
+        }
+      ],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "The code implements a path validation check using strncmp to ensure that a file path resides within the WordPress uploads directory. While the logic attempts to prevent directory traversal, the use of realpath and strncmp is generally considered a robust pattern for this specific check in PHP.",
+        "observed_facts": [
+          "The code uses realpath to resolve the base directory and the target file path.",
+          "The code uses strncmp to verify that the resolved file path starts with the resolved base directory path.",
+          "The code checks if the target path is a valid file using is_file."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-22",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The wp_upload_dir function returns a trusted base directory path.",
+          "The path_join function correctly concatenates the base directory and the user-provided file path."
+        ],
+        "uncertainties": [
+          "The effectiveness of the check depends on the underlying filesystem behavior regarding symlinks and path normalization."
+        ],
+        "missing_context": [
+          "The definition and implementation of path_join are not provided."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "pattern_match",
+          "file_path": "codecolorer-core.php",
+          "line": 141,
+          "expression": "strncmp($baseDir, $filePath, strlen($baseDir))"
+        }
+      ],
+      "diagnostics": [
+        "The provided entry_context is null, preventing the generation of valid test cases for the target route and parameter."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-72D3DE331503E37D",
+      "candidate_id": "CAND-72D3DE331503E37D",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "lib/geshi.php",
+          "line": 649,
+          "expression": "$language = preg_replace('#[^a-zA-Z0-9\\-_]#', '', $language);"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-8B3E2D846AD161CD",
+      "candidate_id": "CAND-8B3E2D846AD161CD",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "codecolorer.php",
+          "line": 66,
+          "expression": "require_once(\"$path/codecolorer-core.php\");"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-9E0980F5C4EBB3CB",
+      "candidate_id": "CAND-9E0980F5C4EBB3CB",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "codecolorer.php",
+          "line": 179,
+          "expression": "require_once(\"$path/codecolorer-options.php\");"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-E4CEBBDE3B3593C2",
+      "candidate_id": "CAND-E4CEBBDE3B3593C2",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "codecolorer-admin.php",
+          "line": 40,
+          "expression": "echo '<option value=\"' . esc_attr($theme) . '\"' . selected($theme, $currentTheme, false) . '>' . esc_html($description) . '</option>';"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-EA33D4F87A002E2E",
+      "candidate_id": "CAND-EA33D4F87A002E2E",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "codecolorer-core.php",
+          "line": 270,
+          "expression": "return $geshi->error();"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-EBB833071CE82902",
+      "candidate_id": "CAND-EBB833071CE82902",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "codecolorer-core.php",
+          "line": 361,
+          "expression": "echo '<div id=\"codecolorer-' . esc_attr($type) . '\" class=\"notice notice-warning\"><p><strong>' .\n            esc_html($title) .\n            '</strong> ' .\n     "
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-FF8DC17E6D2E1C9A",
+      "candidate_id": "CAND-FF8DC17E6D2E1C9A",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "lib/geshi.php",
+          "line": 4730,
+          "expression": "echo '<code>' . $geshi->parse_code() . '</code>';"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    }
+  ],
+  "diagnostics": [
+    "CAND-43DF64EA25B14700: PlanValidationError: Generated method is unsupported by Module 1 entry context"
+  ]
+}

@@ -1,0 +1,4217 @@
+{
+  "candidates": [
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 234,
+        "file_path": "classes/ImageToken.php",
+        "granularity": "method",
+        "start_line": 230,
+        "symbol": "CryptX\\ImageToken.isAvailable"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-048ECB30FBD7377D",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5685980357496062,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1877,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 1858,
+        "symbol": "CryptX\\CryptX.metaOptionFieldset"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-057B84DB95565B2A",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7124898277223671,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 337,
+        "file_path": "classes/Admin/ReviewNotice.php",
+        "granularity": "method",
+        "start_line": 273,
+        "symbol": "CryptX\\Admin\\ReviewNotice.render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-05B80D5425F1F45E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6857374980205223,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 168,
+        "file_path": "classes/Config.php",
+        "granularity": "method",
+        "start_line": 165,
+        "symbol": "CryptX\\Config.getExcludedIds"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-0638E7809578B33B",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7624725520070104,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 155,
+        "file_path": "classes/Admin/SettingsPage.php",
+        "granularity": "method",
+        "start_line": 113,
+        "symbol": "CryptX\\Admin\\SettingsPage.enqueueAssets"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-08AB08A830D50A57",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.634865987405154,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 312,
+        "file_path": "classes/Config.php",
+        "granularity": "method",
+        "start_line": 279,
+        "symbol": "CryptX\\Config.getEncryptionPassword"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-10D23DABEFE1484D",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6637753293707083,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2211,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 2208,
+        "symbol": "CryptX\\CryptX.decodeString"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-11B3BF8518EA8083",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7902667106151441,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 976,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 973,
+        "symbol": "CryptX\\CryptX.addAutoLinkFilters"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-154E648C39DF183F",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8457931715152556,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 120,
+        "file_path": "classes/Config.php",
+        "granularity": "method",
+        "start_line": 116,
+        "symbol": "CryptX\\Config.getActiveFilters"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-1893B26BF85B9F86",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7197647917118267,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 383,
+        "file_path": "classes/Admin/ReviewNotice.php",
+        "granularity": "method",
+        "start_line": 350,
+        "symbol": "CryptX\\Admin\\ReviewNotice.handleDismissal"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-198BA41FABD2BE7E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7194476266177274,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 354,
+        "file_path": "cryptx.php",
+        "granularity": "method",
+        "start_line": 344,
+        "symbol": "cryptx_register_action_links"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-1C9C450E99951B29",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8773779223597404,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2784,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 2757,
+        "symbol": "CryptX\\CryptX.addClassToAnchor"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-1EB61460BB9CE052",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6273114646468257,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 181,
+        "file_path": "classes/Config.php",
+        "granularity": "method",
+        "start_line": 179,
+        "symbol": "CryptX\\Config.getWidgetFilters"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-22B0952A52BD0C43",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7943437467943285,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 718,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 705,
+        "symbol": "CryptX\\CryptX.decodeAttributes"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-23BDEF82E7684B53",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8076114661110632,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 213,
+        "file_path": "classes/Admin/RestController.php",
+        "granularity": "method",
+        "start_line": 199,
+        "symbol": "CryptX\\Admin\\RestController.saveNetworkDefaults"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-259440F6328F5220",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5569130480703413,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 175,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 167,
+        "symbol": "CryptX\\CryptX.__construct"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-260F15DFA58A40E3",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8374999615091671,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 167,
+        "file_path": "classes/Admin/SettingsPage.php",
+        "granularity": "method",
+        "start_line": 162,
+        "symbol": "CryptX\\Admin\\SettingsPage.renderMissingBuildNotice"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-2A72A96A5128E3B3",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7108517469630571,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 147,
+        "file_path": "classes/Config.php",
+        "granularity": "method",
+        "start_line": 142,
+        "symbol": "CryptX\\Config.getCssSettings"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-2A74CC2EB932BEEB",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8749305560312395,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1821,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 1814,
+        "symbol": "CryptX\\CryptX.addHooksHelper"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-2E36D3B471D4D451",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5919659724066765,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 163,
+        "file_path": "classes/Config.php",
+        "granularity": "method",
+        "start_line": 156,
+        "symbol": "CryptX\\Config.getImageSettings"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-2F8E3CABCE25E57C",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8730408334909846,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2056,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 2049,
+        "symbol": "CryptX\\CryptX.trimSlashFromDomain"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-31AD244B9CA6BD61",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7626013280171534,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 468,
+        "file_path": "classes/Admin/SettingsSchema.php",
+        "granularity": "method",
+        "start_line": 460,
+        "symbol": "CryptX\\Admin\\SettingsSchema.defaults"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-33D76ECF464E93BC",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8295507946678985,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1993,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 1976,
+        "symbol": "CryptX\\CryptX.addPostIdToExcludedIdsIfNecessary"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-3586ABBCC772A233",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7716291982954102,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 242,
+        "file_path": "classes/Admin/RestController.php",
+        "granularity": "method",
+        "start_line": 220,
+        "symbol": "CryptX\\Admin\\RestController.getSettings"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-36FF1F70F0AD6A58",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.9485472673944484,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 395,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 366,
+        "symbol": "CryptX\\CryptX.addFeedFilters"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-37320EB4F4605974",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7265049370393941,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 34,
+        "file_path": "classes/Admin/SettingsPage.php",
+        "granularity": "method",
+        "start_line": 31,
+        "symbol": "CryptX\\Admin\\SettingsPage.__construct"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-373475E8ABE84622",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6797746258735872,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1946,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 1939,
+        "symbol": "CryptX\\CryptX.updateExcludedIdsList"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-3A6DAD25AB4557E8",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6515996182801824,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 140,
+        "file_path": "classes/Config.php",
+        "granularity": "method",
+        "start_line": 134,
+        "symbol": "CryptX\\Config.getFontSettings"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-3C9BF323EDD928A7",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.59504795394185,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 154,
+        "file_path": "classes/Config.php",
+        "granularity": "method",
+        "start_line": 149,
+        "symbol": "CryptX\\Config.getEmailReplacements"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-3F5EED5657E339E8",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8749305560312395,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 625,
+        "file_path": "classes/Admin/SettingsSchema.php",
+        "granularity": "method",
+        "start_line": 618,
+        "symbol": "CryptX\\Admin\\SettingsSchema.deriveImpliedValues"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-41BD219DD6EEF6FE",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8839538619213668,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 270,
+        "file_path": "cryptx.php",
+        "granularity": "method",
+        "start_line": 253,
+        "symbol": "cryptx_delete_transients"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-4258DBA2F0C03BB7",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7631690242832795,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 70,
+        "file_path": "classes/Admin/SettingsPage.php",
+        "granularity": "method",
+        "start_line": 56,
+        "symbol": "CryptX\\Admin\\SettingsPage.registerMenu"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-45BC706D2B472712",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.727320538049293,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 214,
+        "file_path": "classes/Config.php",
+        "granularity": "method",
+        "start_line": 212,
+        "symbol": "CryptX\\Config.get"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-48879D8636F696A3",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7707567264155253,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 252,
+        "file_path": "classes/Config.php",
+        "granularity": "method",
+        "start_line": 238,
+        "symbol": "CryptX\\Config.reset"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-4CE8DA78E4183662",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7105206842565459,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1200,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 1188,
+        "symbol": "CryptX\\CryptX.maskingPrefix"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-4F2FAB01AA6EED89",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6535836470728202,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 172,
+        "file_path": "classes/Config.php",
+        "granularity": "method",
+        "start_line": 170,
+        "symbol": "CryptX\\Config.getVersion"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-4F7B20DB6539A829",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6825594994656632,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2083,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 2071,
+        "symbol": "CryptX\\CryptX.loadJavascriptFiles"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-500E9DE402A8DBE2",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6785164676102674,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 89,
+        "file_path": "classes/Admin/NetworkDefaults.php",
+        "granularity": "method",
+        "start_line": 70,
+        "symbol": "CryptX\\Admin\\NetworkDefaults.get"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-50421210932D1F98",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8191920349269235,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 96,
+        "file_path": "classes/Admin/SettingsPage.php",
+        "granularity": "method",
+        "start_line": 82,
+        "symbol": "CryptX\\Admin\\SettingsPage.registerNetworkMenu"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-50AA3FC0E602DE9C",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.727320538049293,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 284,
+        "file_path": "cryptx.php",
+        "granularity": "method",
+        "start_line": 277,
+        "symbol": "cryptx_install_site"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-54D9CA5F7B4F1143",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6160651817973738,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 307,
+        "file_path": "classes/SecureEncryption.php",
+        "granularity": "method",
+        "start_line": 280,
+        "symbol": "CryptX\\SecureEncryption.validateUrl"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-5BD022810F931168",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6721250935030497,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 456,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 449,
+        "symbol": "CryptX\\CryptX.registerAdditionalHooks"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-5C675E78F5AE85BA",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6406696925884636,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 49,
+        "file_path": "classes/Admin/SettingsPage.php",
+        "granularity": "method",
+        "start_line": 41,
+        "symbol": "CryptX\\Admin\\SettingsPage.register"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-5EE82E8D19BD09BC",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7246535440306333,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 237,
+        "file_path": "classes/Admin/ReviewNotice.php",
+        "granularity": "method",
+        "start_line": 234,
+        "symbol": "CryptX\\Admin\\ReviewNotice.shouldShow"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-609FFFA4038F7CEA",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8834062565461647,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 120,
+        "file_path": "classes/Admin/ReviewNotice.php",
+        "granularity": "method",
+        "start_line": 111,
+        "symbol": "CryptX\\Admin\\ReviewNotice.register"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-620FA935315E15BA",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6654543276390006,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 121,
+        "file_path": "uninstall.php",
+        "granularity": "method",
+        "start_line": 91,
+        "symbol": "cryptx_uninstall_clean_network"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-650C999190D3F834",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.757434768040827,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 50,
+        "file_path": "classes/Admin/NetworkDefaults.php",
+        "granularity": "method",
+        "start_line": 47,
+        "symbol": "CryptX\\Admin\\NetworkDefaults.notShareable"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-66AB17E253AE07D6",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7647246853555705,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 217,
+        "file_path": "classes/Admin/SettingsPage.php",
+        "granularity": "method",
+        "start_line": 205,
+        "symbol": "CryptX\\Admin\\SettingsPage.renderRoot"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-7281F5E2D33684CE",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6373931992828571,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 121,
+        "file_path": "classes/Admin/NetworkDefaults.php",
+        "granularity": "method",
+        "start_line": 115,
+        "symbol": "CryptX\\Admin\\NetworkDefaults.forNewSite"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-78850B623327706C",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5886820256283495,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2240,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 2237,
+        "symbol": "CryptX\\CryptX.isRssFeed"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-7947431DA2782CEE",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7199223108522973,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 356,
+        "file_path": "classes/SecureEncryption.php",
+        "granularity": "method",
+        "start_line": 346,
+        "symbol": "CryptX\\SecureEncryption.getJavaScriptConfig"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-7C07654A7A48A646",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6419467557431471,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 64,
+        "file_path": "classes/SecureEncryption.php",
+        "granularity": "method",
+        "start_line": 58,
+        "symbol": "CryptX\\SecureEncryption.getRequestSalt"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-7C0AAF76579C8E61",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8991022660011276,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 266,
+        "file_path": "classes/Admin/ReviewNotice.php",
+        "granularity": "method",
+        "start_line": 249,
+        "symbol": "CryptX\\Admin\\ReviewNotice.enqueueAssets"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-820DC7787152BC08",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6069422043549334,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 512,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 509,
+        "symbol": "CryptX\\CryptX.saveCryptXOptions"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-8214579BD9640A02",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8031450056457418,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 472,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 463,
+        "symbol": "CryptX\\CryptX.getCryptXOptionsDefaults"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-827D06A1F46C7461",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8299005859854237,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 222,
+        "file_path": "classes/Config.php",
+        "granularity": "method",
+        "start_line": 220,
+        "symbol": "CryptX\\Config.getAll"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-8E9E0F656BA06476",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7011052655182716,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 487,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 479,
+        "symbol": "CryptX\\CryptX.getDefaultFont"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-8F8EFE2C376AC6E3",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.9169544019929111,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 291,
+        "file_path": "classes/Admin/RestController.php",
+        "granularity": "method",
+        "start_line": 277,
+        "symbol": "CryptX\\Admin\\RestController.resetSettings"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-901F81D7F4E8E0B4",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6613476604369264,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 114,
+        "file_path": "classes/Config.php",
+        "granularity": "method",
+        "start_line": 112,
+        "symbol": "CryptX\\Config.__construct"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-95E47103DC1FE15E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8609884926240852,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2018,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 2015,
+        "symbol": "CryptX\\CryptX.getDomain"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-A19C19929EC3BEC1",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8778696748299124,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 223,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 207,
+        "symbol": "CryptX\\CryptX.startCryptX"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-A67B3D6A7E185AFA",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8852976350637196,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1850,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 1835,
+        "symbol": "CryptX\\CryptX.metaCheckbox"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-A85AE37C4623E27A",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7400922035033364,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2279,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 2268,
+        "symbol": "CryptX\\CryptX.create_settings_link"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-ACD94B5A2C0D5CE8",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.558300017973907,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 52,
+        "file_path": "classes/Admin/SiteHealth.php",
+        "granularity": "method",
+        "start_line": 44,
+        "symbol": "CryptX\\Admin\\SiteHealth.addTest"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-B3056D20047DA1B1",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7962109746530028,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 191,
+        "file_path": "classes/SecureEncryption.php",
+        "granularity": "method",
+        "start_line": 187,
+        "symbol": "CryptX\\SecureEncryption.clearKeyCache"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-B4CF2973E50A2B41",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8991777281024268,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 442,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 427,
+        "symbol": "CryptX\\CryptX.initializeMetaBoxIfEnabled"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-B97369433D9E903F",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7144405191218366,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 115,
+        "file_path": "classes/Admin/RestController.php",
+        "granularity": "method",
+        "start_line": 41,
+        "symbol": "CryptX\\Admin\\RestController.registerRoutes"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-BAD41CE2D6009731",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6812341519755887,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1068,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 1063,
+        "symbol": "CryptX\\CryptX.resetOptionCaches"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-BB60325E493EE480",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8991777281024268,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2008,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 2002,
+        "symbol": "CryptX\\CryptX.makeExcludedIdsUniqueAndSorted"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-BE43EAE08F3D3708",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7901645258662644,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 317,
+        "file_path": "classes/SecureEncryption.php",
+        "granularity": "method",
+        "start_line": 314,
+        "symbol": "CryptX\\SecureEncryption.getIterations"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-C03D592BDDBEA185",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7982721041914861,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 218,
+        "file_path": "classes/Config.php",
+        "granularity": "method",
+        "start_line": 216,
+        "symbol": "CryptX\\Config.has"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-C2C6C4204A22069A",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7582408861046661,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2846,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 2826,
+        "symbol": "CryptX\\CryptX.addIdToAnchor"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-C72E23E10B89EB40",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6273114646468257,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1504,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 1491,
+        "symbol": "CryptX\\CryptX.getDefaultLinkText"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-CB70EE3C054B8A76",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6022643579655658,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 637,
+        "file_path": "classes/Admin/SettingsSchema.php",
+        "granularity": "method",
+        "start_line": 634,
+        "symbol": "CryptX\\Admin\\SettingsSchema.isInternal"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-CC818F1D2716BB6A",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8235819204512627,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 417,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 402,
+        "symbol": "CryptX\\CryptX.registerCoreHooks"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-CD97891DE2A2F6FF",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6691735683296495,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 177,
+        "file_path": "classes/SecureEncryption.php",
+        "granularity": "method",
+        "start_line": 160,
+        "symbol": "CryptX\\SecureEncryption.encryptBatch"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-CF209574A0177212",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7069049260119904,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 46,
+        "file_path": "classes/SecureEncryption.php",
+        "granularity": "method",
+        "start_line": 39,
+        "symbol": "CryptX\\SecureEncryption.isCipherAvailable"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-D4EFF4A86DC3B9DE",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7536430906833772,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 82,
+        "file_path": "cryptx.php",
+        "granularity": "method",
+        "start_line": 68,
+        "symbol": "cryptx_admin_notice"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-D535C743D9FA90EB",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5970496962052871,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 808,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 804,
+        "symbol": "CryptX\\CryptX.getCurrentPostId"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-D67785A391BBA5E2",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8838798164701849,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 200,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 197,
+        "symbol": "CryptX\\CryptX.getConfig"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-D9A4B5F725C9573C",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6907086145463542,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 101,
+        "file_path": "classes/Block.php",
+        "granularity": "method",
+        "start_line": 96,
+        "symbol": "CryptX\\Block.text"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-DE23EACA6AA26CAF",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7000326193833967,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2199,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 2190,
+        "symbol": "CryptX\\CryptX.encodeString"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-DFDA989E443AA77B",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8485922077437253,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2101,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 2092,
+        "symbol": "CryptX\\CryptX.enqueueAssetsIfNeeded"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-E140A914AC235B49",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7451770939409867,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 162,
+        "file_path": "classes/Admin/ReviewNotice.php",
+        "granularity": "method",
+        "start_line": 157,
+        "symbol": "CryptX\\Admin\\ReviewNotice.series"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-E4C354042278354E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8260119951758259,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1004,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 989,
+        "symbol": "CryptX\\CryptX.addOtherFilters"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-E4DEDED22BCEACB5",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6727561954013087,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 78,
+        "file_path": "uninstall.php",
+        "granularity": "method",
+        "start_line": 43,
+        "symbol": "cryptx_uninstall_clean_site"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-E68425F31F22518E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7222051199411075,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 130,
+        "file_path": "classes/Admin/RestController.php",
+        "granularity": "method",
+        "start_line": 122,
+        "symbol": "CryptX\\Admin\\RestController.getChangelog"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-E8124DEFBF1923AB",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6313665047611112,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1827,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 1823,
+        "symbol": "CryptX\\CryptX.metaBox"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-EA05A3A4B9F0BA0E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6436173031944132,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 445,
+        "file_path": "classes/Admin/ReviewNotice.php",
+        "granularity": "method",
+        "start_line": 439,
+        "symbol": "CryptX\\Admin\\ReviewNotice.dismissUrl"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-EA37CBE886D4A83C",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5854164242271127,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 191,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 182,
+        "symbol": "CryptX\\CryptX.get_instance"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-EAE15676D7500A86",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.957777246426392,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 108,
+        "file_path": "classes/Admin/NetworkDefaults.php",
+        "granularity": "method",
+        "start_line": 98,
+        "symbol": "CryptX\\Admin\\NetworkDefaults.save"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-EDF6F07F6C0C36B8",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8881035403642171,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 500,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 494,
+        "symbol": "CryptX\\CryptX.loadCryptXOptionsWithDefaults"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-EDFB5993AA2EC712",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8986350663088821,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 99,
+        "file_path": "classes/Exposure.php",
+        "granularity": "method",
+        "start_line": 86,
+        "symbol": "CryptX\\Exposure.of"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-F28AF2E31E5FD081",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8040651094623369,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2028,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 2025,
+        "symbol": "CryptX\\CryptX.getSiteUrl"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-F7B23E6072641B62",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6755079756218157,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 400,
+        "file_path": "cryptx.php",
+        "granularity": "method",
+        "start_line": 391,
+        "symbol": "encryptx"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-FA5C4F761C59E79A",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5945546933265725,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 267,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 234,
+        "symbol": "CryptX\\CryptX.refreshForCurrentSite"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-FB2313151AB309F7",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8296480204353713,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 262,
+        "file_path": "classes/Config.php",
+        "granularity": "method",
+        "start_line": 259,
+        "symbol": "CryptX\\Config.getEncryptionMode"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-FB8588D1505C73C7",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6849624998722803,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2040,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 2037,
+        "symbol": "CryptX\\CryptX.removeProtocolFromUrl"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-FCD4456540797E7C",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.577752254588553,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1032,
+        "file_path": "classes/CryptX.php",
+        "granularity": "method",
+        "start_line": 1012,
+        "symbol": "CryptX\\CryptX.addWidgetFilters"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-FD5BB621BF6793A4",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7495738702348628,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 409,
+        "file_path": "classes/Admin/RestController.php",
+        "granularity": "method",
+        "start_line": 399,
+        "symbol": "CryptX\\Admin\\RestController.currentValues"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-FF94E10D729696C8",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8421618682669436,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "capabilities": [
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "file_path": "classes/Admin/SettingsPage.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "cryptx.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "classes/Admin/Changelog.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/Changelog.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/SettingsSchema.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/SettingsSchema.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/SettingsSchema.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/RestController.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Block.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/ReviewNotice.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/ReviewNotice.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/SettingsSchema.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/SettingsSchema.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/SettingsSchema.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Admin/SiteHealth.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Cli.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Cli.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Cli.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/Config.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: explode",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: count",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: substr",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/ImageToken.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: strtr",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/ImageToken.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: base64_decode",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/ImageToken.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: substr",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/ImageToken.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: substr",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/ImageToken.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: substr",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/ImageToken.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/ImageToken.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: openssl_decrypt",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: html_entity_decode",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: substr",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: imagettfbbox",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: abs",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: abs",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: abs",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: imagecreatetruecolor",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: imagesavealpha",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: imagecolorallocate",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: imagecolorallocatealpha",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: imagedestroy",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: imagefill",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: round",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: imagettftext",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: imagepng",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: imagedestroy",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/CryptX.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/SecureEncryption.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "cryptx.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "uninstall.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "uninstall.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "uninstall.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "cryptx.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "uninstall.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": null,
+      "impact": null,
+      "language": "php",
+      "reason": "Capped ML findings to top 100 of 143",
+      "severity": "info",
+      "stage": "ml"
+    }
+  ],
+  "project": {
+    "name": "cryptx",
+    "revision": null
+  },
+  "scan": {
+    "coverage": {
+      "detection": {},
+      "discovery": {
+        "discovered": {
+          "java": 0,
+          "php": 16
+        },
+        "excluded": [
+          {
+            "path": "build",
+            "reason": "ignored"
+          }
+        ]
+      },
+      "evaluation": "not_evaluated",
+      "semantic": {
+        "php": {
+          "indexed_functions": 199,
+          "parsed_files": 16,
+          "unresolved_diagnostics": 27
+        }
+      }
+    },
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "scan_id": "e097ec5a2755b2b4",
+    "status": "completed_with_limits",
+    "tool_version": "0.1.0"
+  },
+  "schema_version": "2.0"
+}

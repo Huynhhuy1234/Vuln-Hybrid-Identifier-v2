@@ -1,0 +1,1045 @@
+{
+  "schema_version": "1.0",
+  "source_scan": {
+    "schema_version": "2.0",
+    "scan_id": "8abf18f45e172b42"
+  },
+  "plans": [
+    {
+      "plan_id": "PLAN-0667974DE777CD2C",
+      "candidate_id": "CAND-0667974DE777CD2C",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/CryptX.php",
+          "line": 2808,
+          "expression": "return $html;"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-19146370ED359971",
+      "candidate_id": "CAND-19146370ED359971",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-116",
+          "origin": "static"
+        }
+      ],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The method CryptX::addClassToAnchor uses a regular expression with preg_replace to inject a CSS class into an HTML anchor tag. The use of backreferences in the replacement string ($1$3) without proper escaping of the $class variable may lead to improper neutralization of special characters if the input is not sanitized.",
+        "observed_facts": [
+          "The function CryptX::addClassToAnchor performs a regex replacement on HTML anchor tags.",
+          "The replacement pattern uses backreferences $1 and $3 to reconstruct the class attribute.",
+          "The variable $class is concatenated directly into the replacement string."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-116",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The $class variable is provided by an external or untrusted source.",
+          "The regex pattern does not account for malicious characters within the $class variable that could break out of the attribute context."
+        ],
+        "uncertainties": [
+          "The source of the $class variable is unknown due to file size limitations.",
+          "It is unclear if the $class variable is sanitized before reaching this function."
+        ],
+        "missing_context": [
+          "Call stack leading to CryptX::addClassToAnchor.",
+          "Definition and validation logic for the $class parameter."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "pattern_match",
+          "file_path": "classes/CryptX.php",
+          "line": 2773,
+          "expression": "preg_replace(\n                                '/((?:^|\\s)class\\s*=\\s*([\"\\']))(.*?)\\2/i',\n                                '$1$3 ' . $class . '$2',\n              "
+        }
+      ],
+      "diagnostics": [
+        "source unavailable at classes/CryptX.php:2773: source file exceeds 64000 bytes: classes/CryptX.php",
+        "The provided entry_context is null, preventing the generation of valid test cases.",
+        "No target route, method, or parameter could be identified from the provided context."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-23E4FF71B81D9AB5",
+      "candidate_id": "CAND-23E4FF71B81D9AB5",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-23E4FF71B81D9AB5: PlanValidationError: Generated method is unsupported by Module 1 entry context"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "classes/CryptX.php",
+          "line": 729,
+          "expression": "{\n        // Decode attributes if needed\n        $attributes = $this->decodeAttributes($atts);\n        $attributes = array_change_key_case($attributes, CASE_LOW"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "classes/CryptX.php",
+          "line": 796,
+          "expression": "return $processedContent;"
+        }
+      ],
+      "diagnostics": [
+        "CAND-23E4FF71B81D9AB5: PlanValidationError: Generated method is unsupported by Module 1 entry context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-254BBF658DED2D7D",
+      "candidate_id": "CAND-254BBF658DED2D7D",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-116",
+          "origin": "static"
+        }
+      ],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The code uses preg_replace to inject an ID attribute into an HTML tag string. The use of a backreference in the replacement string without proper escaping of the $id variable may lead to improper encoding of output, potentially allowing for tag injection or attribute manipulation.",
+        "observed_facts": [
+          "The function CryptX\\CryptX.addIdToAnchor uses preg_replace to modify an HTML tag string.",
+          "The replacement pattern includes a backreference $1 and an unescaped $id variable."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-116",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The $id variable is provided by an external or untrusted source.",
+          "The $tag variable contains a valid HTML tag structure."
+        ],
+        "uncertainties": [
+          "The source of the $id variable is unknown due to file size limitations.",
+          "The impact of the injection depends on the context where the resulting string is rendered."
+        ],
+        "missing_context": [
+          "The origin of the $id parameter passed to addIdToAnchor.",
+          "The full scope of the CryptX class to determine if sanitization occurs elsewhere."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "pattern_match",
+          "file_path": "classes/CryptX.php",
+          "line": 2843,
+          "expression": "preg_replace('/(\\s*\\/?>)$/', ' id=\"' . $id . '\"$1', $tag, 1)"
+        }
+      ],
+      "diagnostics": [
+        "source unavailable at classes/CryptX.php:2843: source file exceeds 64000 bytes: classes/CryptX.php",
+        "The provided entry_context is null, preventing the identification of a specific route, method, or parameter for testing.",
+        "The analysis of ev-001 suggests potential CWE-116/CWE-79 issues in CryptX::addIdToAnchor due to improper handling of backreferences in preg_replace.",
+        "Testing is limited by the lack of a concrete entry point.",
+        "Discarded generated test cases: entry_context lacks HTTP route and parameter"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-4B34E6E2FF33F5EE",
+      "candidate_id": "CAND-4B34E6E2FF33F5EE",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/Exposure.php",
+          "line": 167,
+          "expression": "$cleaned = preg_replace(self::INVISIBLE_PATTERN, '', $value);"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-4DF3950534C22E15",
+      "candidate_id": "CAND-4DF3950534C22E15",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-116",
+          "origin": "static"
+        }
+      ],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The code uses preg_replace to inject a class attribute into an HTML tag string. The use of a backreference in the replacement string without proper escaping of the $class variable may lead to improper encoding of output, potentially allowing for tag injection or attribute manipulation.",
+        "observed_facts": [
+          "The function CryptX\\CryptX.addClassToAnchor uses preg_replace to modify an HTML tag string.",
+          "The replacement pattern includes a backreference $1 to the end of the tag.",
+          "The $class variable is concatenated directly into the replacement string."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-116",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The $class variable is provided by an external or untrusted source.",
+          "The $tag variable contains a valid HTML anchor tag structure."
+        ],
+        "uncertainties": [
+          "The source of the $class variable is unknown due to file size limitations.",
+          "It is unclear if the $class variable is sanitized before reaching this function."
+        ],
+        "missing_context": [
+          "The definition of the calling function and the origin of the $class parameter.",
+          "Full file content for classes/CryptX.php."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "pattern_match",
+          "file_path": "classes/CryptX.php",
+          "line": 2781,
+          "expression": "preg_replace('/(\\s*\\/?>)$/', ' class=\"' . $class . '\"$1', $tag, 1)"
+        }
+      ],
+      "diagnostics": [
+        "source unavailable at classes/CryptX.php:2781: source file exceeds 64000 bytes: classes/CryptX.php",
+        "The target route and parameter were not provided in the entry_context, making it impossible to construct a specific HTTP request.",
+        "The analysis identified a potential CWE-116/CWE-79 issue in CryptX::addClassToAnchor due to improper handling of backreferences in preg_replace.",
+        "Discarded generated test cases: entry_context lacks HTTP route and parameter"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-4E7BF37178ABB455",
+      "candidate_id": "CAND-4E7BF37178ABB455",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-74",
+          "origin": "static"
+        }
+      ],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The method CryptX::convertArrayToArgumentString in classes/CryptX.php uses sprintf to construct a string for command-line arguments or similar contexts, potentially leading to injection if input keys or values are not properly escaped.",
+        "observed_facts": [
+          "The code at classes/CryptX.php:2224 uses sprintf to format a string with key-value pairs.",
+          "The pattern matches a potential injection vulnerability where user-controlled input might be interpreted as command arguments."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-74",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The output of convertArrayToArgumentString is used in a context where shell or command injection is possible."
+        ],
+        "uncertainties": [
+          "The source of the input data passed to convertArrayToArgumentString is unknown due to file size limitations.",
+          "It is unclear if the input is sanitized before reaching this function."
+        ],
+        "missing_context": [
+          "Full file content for classes/CryptX.php to trace data flow from entry points.",
+          "Usage context of the generated argument string."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "pattern_match",
+          "file_path": "classes/CryptX.php",
+          "line": 2224,
+          "expression": "sprintf(\" %s=\\\"%s\\\"\", $key,"
+        }
+      ],
+      "diagnostics": [
+        "source unavailable at classes/CryptX.php:2224: source file exceeds 64000 bytes: classes/CryptX.php",
+        "The provided untrusted_candidate_json lacks a valid entry_context, preventing the identification of a target route, method, or parameter.",
+        "Without a specific entry point or target, no baseline or security_probe test cases can be generated."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-5052A551E66223B0",
+      "candidate_id": "CAND-5052A551E66223B0",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/CryptX.php",
+          "line": 2830,
+          "expression": "return $this->rewriteOpeningAnchorTag(\n                $html,\n                function (string $tag) use ($id): string {\n                    // Same reasoning a"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-53A7021423BA1357",
+      "candidate_id": "CAND-53A7021423BA1357",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-53A7021423BA1357: PlanValidationError: Generated parameter is unsupported by Module 1 entry context"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "pattern_match",
+          "file_path": "classes/CryptX.php",
+          "line": 938,
+          "expression": "imagecreatetruecolor(...) / imagettftext(...)"
+        }
+      ],
+      "diagnostics": [
+        "CAND-53A7021423BA1357: PlanValidationError: Generated parameter is unsupported by Module 1 entry context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-5A8D98A426B00DA9",
+      "candidate_id": "CAND-5A8D98A426B00DA9",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-116",
+          "origin": "static"
+        }
+      ],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The code uses preg_replace to inject attributes into an HTML tag, potentially leading to improper encoding or escaping of characters if the attributes variable is not sanitized.",
+        "observed_facts": [
+          "The function CryptX\\CryptX.addAttributesToAnchor uses preg_replace to modify an HTML tag string.",
+          "The regex pattern '/(\\s*\\/?>)$/' is used to identify the end of the tag.",
+          "The replacement string includes the $attributes variable concatenated with a backreference '$1'."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-116",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The $attributes variable contains user-controlled or untrusted input.",
+          "The $attributes variable is not properly escaped before being passed to preg_replace."
+        ],
+        "uncertainties": [
+          "The source of the $attributes variable is unknown due to file size limitations.",
+          "It is unclear if the context of the tag allows for attribute injection that could break out of the tag structure."
+        ],
+        "missing_context": [
+          "The origin of the $attributes variable.",
+          "The full scope of the $tag variable content."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "pattern_match",
+          "file_path": "classes/CryptX.php",
+          "line": 2745,
+          "expression": "preg_replace('/(\\s*\\/?>)$/', $attributes . '$1', $tag, 1)"
+        }
+      ],
+      "diagnostics": [
+        "source unavailable at classes/CryptX.php:2745: source file exceeds 64000 bytes: classes/CryptX.php",
+        "The provided untrusted candidate JSON lacks an entry_context, making it impossible to determine the target route, method, or parameter for generating test cases.",
+        "No valid target information was available to construct a baseline or security probe."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-607AB8211F8734D2",
+      "candidate_id": "CAND-607AB8211F8734D2",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/CryptX.php",
+          "line": 1778,
+          "expression": "$excludes = $wpdb->get_results($wpdb->prepare(\n                    \"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value = %s\",\n            "
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-62527F6B8A401C87",
+      "candidate_id": "CAND-62527F6B8A401C87",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-116",
+          "origin": "static"
+        }
+      ],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The code uses preg_replace to inject an ID into an HTML attribute string. The regex pattern uses backreferences, and the replacement string concatenates an untrusted variable $id directly into the replacement pattern, which may lead to improper encoding or escaping of special characters within the attribute.",
+        "observed_facts": [
+          "The function CryptX\\CryptX.addIdToAnchor uses preg_replace to modify an HTML attribute string.",
+          "The replacement string is constructed by concatenating the variable $id into the replacement pattern.",
+          "The regex pattern uses backreferences to capture existing attribute values."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-116",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The variable $id contains user-controlled or untrusted input.",
+          "The target string is intended to be treated as HTML attribute content."
+        ],
+        "uncertainties": [
+          "The source of the $id variable is not visible due to file size limitations.",
+          "It is unclear if the $id variable is sanitized before reaching this function."
+        ],
+        "missing_context": [
+          "The definition of the $id variable and its origin.",
+          "The full context of the calling function to determine if input validation is performed."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "pattern_match",
+          "file_path": "classes/CryptX.php",
+          "line": 2835,
+          "expression": "preg_replace(\n                                '/((?:^|\\s)id\\s*=\\s*([\"\\']))(.*?)\\2/i',\n                                '$1$3 ' . $id . '$2',\n                    "
+        }
+      ],
+      "diagnostics": [
+        "source unavailable at classes/CryptX.php:2835: source file exceeds 64000 bytes: classes/CryptX.php",
+        "The provided entry_context is null, preventing the identification of a specific route, method, or parameter for testing.",
+        "The analysis of ev-001 indicates a potential CWE-116/CWE-79 vulnerability in CryptX\\CryptX.addIdToAnchor due to improper handling of the $id variable in a regex replacement.",
+        "Testing is limited by the lack of an accessible entry point or parameter definition.",
+        "Discarded generated test cases: entry_context lacks HTTP route and parameter"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-728B8CA9EDD6D5EB",
+      "candidate_id": "CAND-728B8CA9EDD6D5EB",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/Admin/SettingsPage.php",
+          "line": 207,
+          "expression": "printf(\n            '<div class=\"wrap cryptx-settings-root\" id=\"cryptx-settings-root\" data-cryptx-scope=\"%s\">',\n            esc_attr($scope)\n        );"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-753E54A4B96E7FB6",
+      "candidate_id": "CAND-753E54A4B96E7FB6",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/Admin/Changelog.php",
+          "line": 36,
+          "expression": "$contents = file_get_contents($path);"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-7A0AA501629D6834",
+      "candidate_id": "CAND-7A0AA501629D6834",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/Admin/SettingsPage.php",
+          "line": 165,
+          "expression": "echo esc_html__('CryptX: the settings screen could not be loaded because its built assets are missing. If you installed CryptX from a source checkout, run \"npm "
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-86FAEC1CF6520EAD",
+      "candidate_id": "CAND-86FAEC1CF6520EAD",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/CryptX.php",
+          "line": 499,
+          "expression": "return wp_parse_args($currentOptions, $defaultValues);"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-8AECCA4BF39762A7",
+      "candidate_id": "CAND-8AECCA4BF39762A7",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/Admin/SettingsPage.php",
+          "line": 123,
+          "expression": "$asset = require $assetFile;"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-D51529FF40C38A89",
+      "candidate_id": "CAND-D51529FF40C38A89",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-79",
+          "origin": "static"
+        }
+      ],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "The Block::render method in classes/Block.php renders markup using sprintf. While there is a claim that data is cleaned before rendering, the taint path is incomplete and the sanitization logic in Exposure::cleanAddress is not fully resolved, leaving the potential for XSS if the markup variable contains unsanitized user input.",
+        "observed_facts": [
+          "The render method in classes/Block.php uses sprintf to construct HTML output.",
+          "The render method receives attributes which are processed through a call to Exposure::cleanAddress.",
+          "The final output is returned as a string containing the markup variable."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-79",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The variable $markup contains data derived from user-controlled attributes.",
+          "The cleaning process in Exposure::cleanAddress may be insufficient to prevent XSS."
+        ],
+        "uncertainties": [
+          "The effectiveness of the cleaning mechanism in Exposure::cleanAddress is not verified.",
+          "The exact content and origin of the $markup variable are not fully traced."
+        ],
+        "missing_context": [
+          "Full implementation details of Exposure::cleanAddress.",
+          "The source of the $markup variable within the render method."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "classes/Block.php",
+          "line": 111,
+          "expression": "{\n        // Cleaned before it is judged, and the cleaned form is what gets\n        // rendered -- so what the editor accepted and what the page shows are\n     "
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "classes/Block.php",
+          "line": 178,
+          "expression": "return sprintf(\n            '<div%s>%s</div>',\n            $wrapper === '' ? '' : ' ' . $wrapper,\n            $markup\n        );"
+        }
+      ],
+      "diagnostics": [
+        "Module 1 taint path is incomplete",
+        "Module 1 has unresolved semantics",
+        "The target route and parameter are not provided in the entry_context, preventing specific test case generation.",
+        "The analysis of Exposure::cleanAddress is required to confirm the effectiveness of the sanitization.",
+        "Discarded generated test cases: entry_context lacks HTTP route and parameter"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-F0EE9A3DE067B441",
+      "candidate_id": "CAND-F0EE9A3DE067B441",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "classes/CryptX.php",
+          "line": 2761,
+          "expression": "return $this->rewriteOpeningAnchorTag(\n                $html,\n                function (string $tag) use ($class): string {\n                    // (?:^|\\s) rath"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    }
+  ],
+  "diagnostics": [
+    "CAND-23E4FF71B81D9AB5: PlanValidationError: Generated method is unsupported by Module 1 entry context",
+    "CAND-53A7021423BA1357: PlanValidationError: Generated parameter is unsupported by Module 1 entry context"
+  ]
+}

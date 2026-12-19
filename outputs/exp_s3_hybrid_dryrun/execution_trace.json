@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0d3fbaad74d6",
+  "source_plan_schema_version": "1.0",
+  "source_scan_id": "193c43579930d2c5",
+  "lab_id": "php-mini-lab",
+  "execution_mode": "dry_run",
+  "status": "blocked",
+  "started_at": "2026-12-15T15:33:31.542705Z",
+  "finished_at": "2026-12-15T15:33:31.542705Z",
+  "sandbox": {
+    "runtime": "none",
+    "image_ref": null,
+    "image_digest": null,
+    "lab_config_sha256": "73a5e446dd845ede84b1706cad17e11b99207bfb10a3492a10fab8093132259a"
+  },
+  "records": [
+    {
+      "plan_id": "PLAN-28086D909E3971AB",
+      "candidate_id": "CAND-28086D909E3971AB",
+      "test_id": null,
+      "role": null,
+      "sequence_index": null,
+      "status": "skipped",
+      "reason_code": "unsupported",
+      "request": null,
+      "response": null,
+      "evidence_ids": [],
+      "source_evidence_ids": [],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-826C42C806618A8A",
+      "candidate_id": "CAND-826C42C806618A8A",
+      "test_id": null,
+      "role": null,
+      "sequence_index": null,
+      "status": "blocked",
+      "reason_code": "route_not_allowlisted",
+      "request": null,
+      "response": null,
+      "evidence_ids": [],
+      "source_evidence_ids": [],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-9DFE2274AE4E29AC",
+      "candidate_id": "CAND-9DFE2274AE4E29AC",
+      "test_id": null,
+      "role": null,
+      "sequence_index": null,
+      "status": "blocked",
+      "reason_code": "route_not_allowlisted",
+      "request": null,
+      "response": null,
+      "evidence_ids": [],
+      "source_evidence_ids": [],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-BF2580C3F46E8E58",
+      "candidate_id": "CAND-BF2580C3F46E8E58",
+      "test_id": null,
+      "role": null,
+      "sequence_index": null,
+      "status": "blocked",
+      "reason_code": "route_not_allowlisted",
+      "request": null,
+      "response": null,
+      "evidence_ids": [],
+      "source_evidence_ids": [],
+      "transport_error": null
+    }
+  ],
+  "evidence": [],
+  "errors": []
+}

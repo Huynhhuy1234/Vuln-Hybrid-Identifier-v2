@@ -1,0 +1,909 @@
+{
+  "candidates": [
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 67,
+        "file_path": "bookstore-demo.php",
+        "granularity": "method",
+        "start_line": 63,
+        "symbol": "bs_handle_book_review"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-15B3DE6383A6A7F1",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 13,
+        "file_path": "includes/invoice-helper.php",
+        "granularity": "sink",
+        "start_line": 13,
+        "symbol": "bs_read_book_preview"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-22",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": {
+        "basis": "register_rest_route callback",
+        "entry_type": "http",
+        "method": "GET",
+        "parameter": "file",
+        "route": "/wp-json/bookstore/v1/books/preview"
+      },
+      "evidence": [
+        {
+          "expression": "$request->get_param('file')",
+          "file_path": "bookstore-demo.php",
+          "kind": "source",
+          "line": 71
+        },
+        {
+          "expression": "file_get_contents('/var/www/html/wp-content/uploads/books/' . $file)",
+          "file_path": "includes/invoice-helper.php",
+          "kind": "sink",
+          "line": 13
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-28086D909E3971AB",
+      "language": "php",
+      "paths": [
+        {
+          "complete": true,
+          "steps": [
+            {
+              "expression": "$request->get_param('file')",
+              "file_path": "bookstore-demo.php",
+              "kind": "source",
+              "line": 71
+            },
+            {
+              "expression": "bs_read_book_preview($file)",
+              "file_path": "bookstore-demo.php",
+              "kind": "call",
+              "line": 72
+            },
+            {
+              "expression": "file_get_contents('/var/www/html/wp-content/uploads/books/' . $file)",
+              "file_path": "includes/invoice-helper.php",
+              "kind": "sink",
+              "line": 13
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-22"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 16,
+        "file_path": "includes/stock-exporter.php",
+        "granularity": "method",
+        "start_line": 10,
+        "symbol": "bs_export_stock"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-3155AE504FDCE5D0",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 79,
+        "file_path": "bookstore-demo.php",
+        "granularity": "method",
+        "start_line": 75,
+        "symbol": "bs_handle_stock_export"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-4B3211F1DC04DB9A",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 61,
+        "file_path": "bookstore-demo.php",
+        "granularity": "method",
+        "start_line": 57,
+        "symbol": "bs_handle_book_detail"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-68D62230339801A0",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 16,
+        "file_path": "includes/invoice-helper.php",
+        "granularity": "method",
+        "start_line": 10,
+        "symbol": "bs_read_book_preview"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-7F923CE96EB73A43",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 13,
+        "file_path": "includes/stock-exporter.php",
+        "granularity": "sink",
+        "start_line": 13,
+        "symbol": "bs_export_stock"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-78",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": {
+        "basis": "register_rest_route callback",
+        "entry_type": "http",
+        "method": "POST",
+        "parameter": "format",
+        "route": "/wp-json/bookstore/v1/books/export"
+      },
+      "evidence": [
+        {
+          "expression": "$request->get_param('format')",
+          "file_path": "bookstore-demo.php",
+          "kind": "source",
+          "line": 77
+        },
+        {
+          "expression": "shell_exec(\"echo export-\" . $format)",
+          "file_path": "includes/stock-exporter.php",
+          "kind": "sink",
+          "line": 13
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-826C42C806618A8A",
+      "language": "php",
+      "paths": [
+        {
+          "complete": true,
+          "steps": [
+            {
+              "expression": "$request->get_param('format')",
+              "file_path": "bookstore-demo.php",
+              "kind": "source",
+              "line": 77
+            },
+            {
+              "expression": "bs_export_stock($format)",
+              "file_path": "bookstore-demo.php",
+              "kind": "call",
+              "line": 78
+            },
+            {
+              "expression": "shell_exec(\"echo export-\" . $format)",
+              "file_path": "includes/stock-exporter.php",
+              "kind": "sink",
+              "line": 13
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-78"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 17,
+        "file_path": "includes/review-renderer.php",
+        "granularity": "sink",
+        "start_line": 17,
+        "symbol": "bs_render_review"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-79",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": {
+        "basis": "register_rest_route callback",
+        "entry_type": "http",
+        "method": "GET",
+        "parameter": "author",
+        "route": "/wp-json/bookstore/v1/books/review"
+      },
+      "evidence": [
+        {
+          "expression": "$request->get_param('author')",
+          "file_path": "bookstore-demo.php",
+          "kind": "source",
+          "line": 65
+        },
+        {
+          "expression": "echo '<input type=\"text\" name=\"author\" value=\"' . $clean_author . '\">';",
+          "file_path": "includes/review-renderer.php",
+          "kind": "sink",
+          "line": 17
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-9DFE2274AE4E29AC",
+      "language": "php",
+      "paths": [
+        {
+          "complete": true,
+          "steps": [
+            {
+              "expression": "$request->get_param('author')",
+              "file_path": "bookstore-demo.php",
+              "kind": "source",
+              "line": 65
+            },
+            {
+              "expression": "bs_render_review($author)",
+              "file_path": "bookstore-demo.php",
+              "kind": "call",
+              "line": 66
+            },
+            {
+              "expression": "echo '<input type=\"text\" name=\"author\" value=\"' . $clean_author . '\">';",
+              "file_path": "includes/review-renderer.php",
+              "kind": "sink",
+              "line": 17
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-79"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 32,
+        "file_path": "includes/book-repository.php",
+        "granularity": "method",
+        "start_line": 22,
+        "symbol": "bs_get_book_detail"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-9E07BE99EBAEF5BE",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 73,
+        "file_path": "bookstore-demo.php",
+        "granularity": "method",
+        "start_line": 69,
+        "symbol": "bs_handle_book_preview"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-ADB010ECBC9CD9E8",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 20,
+        "file_path": "includes/book-repository.php",
+        "granularity": "method",
+        "start_line": 10,
+        "symbol": "bs_search_books"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-BB8D318C3FE77EAB",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 55,
+        "file_path": "bookstore-demo.php",
+        "granularity": "method",
+        "start_line": 51,
+        "symbol": "bs_handle_search_books"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-BD7954BADB86FBB7",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 17,
+        "file_path": "includes/book-repository.php",
+        "granularity": "sink",
+        "start_line": 15,
+        "symbol": "bs_search_books"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-89",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": {
+        "basis": "register_rest_route callback",
+        "entry_type": "http",
+        "method": "GET",
+        "parameter": "q",
+        "route": "/wp-json/bookstore/v1/books/search"
+      },
+      "evidence": [
+        {
+          "expression": "$request->get_param('q')",
+          "file_path": "bookstore-demo.php",
+          "kind": "source",
+          "line": 53
+        },
+        {
+          "expression": "$wpdb->get_results(\n        \"SELECT ID, post_title FROM {$wpdb->posts} WHERE post_title LIKE '%\" . $q . \"%'\"\n    )",
+          "file_path": "includes/book-repository.php",
+          "kind": "sink",
+          "line": 15
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-BF2580C3F46E8E58",
+      "language": "php",
+      "paths": [
+        {
+          "complete": true,
+          "steps": [
+            {
+              "expression": "$request->get_param('q')",
+              "file_path": "bookstore-demo.php",
+              "kind": "source",
+              "line": 53
+            },
+            {
+              "expression": "bs_search_books($q)",
+              "file_path": "bookstore-demo.php",
+              "kind": "call",
+              "line": 54
+            },
+            {
+              "expression": "$wpdb->get_results(\n        \"SELECT ID, post_title FROM {$wpdb->posts} WHERE post_title LIKE '%\" . $q . \"%'\"\n    )",
+              "file_path": "includes/book-repository.php",
+              "kind": "sink",
+              "line": 15
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-89"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 48,
+        "file_path": "bookstore-demo.php",
+        "granularity": "method",
+        "start_line": 17,
+        "symbol": "bs_register_rest_routes"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-CAFEAFB770D97D8E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 19,
+        "file_path": "includes/review-renderer.php",
+        "granularity": "method",
+        "start_line": 10,
+        "symbol": "bs_render_review"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-F7037B6B9BD5410A",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-benchmark_v1",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8184678444646953,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "capabilities": [
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "project": {
+    "name": "stage2_bookstore_lab",
+    "revision": null
+  },
+  "scan": {
+    "coverage": {
+      "detection": {
+        "php:CWE-22": 1,
+        "php:CWE-78": 1,
+        "php:CWE-79": 1,
+        "php:CWE-89": 1
+      },
+      "discovery": {
+        "discovered": {
+          "java": 0,
+          "php": 5
+        },
+        "excluded": []
+      },
+      "evaluation": "not_evaluated",
+      "semantic": {
+        "php": {
+          "indexed_functions": 11,
+          "parsed_files": 5,
+          "unresolved_diagnostics": 0
+        }
+      }
+    },
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "scan_id": "d81e9e8dbf9d46c1",
+    "status": "completed",
+    "tool_version": "0.1.0"
+  },
+  "schema_version": "2.0"
+}

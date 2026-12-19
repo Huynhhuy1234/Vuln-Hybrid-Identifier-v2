@@ -1,0 +1,4078 @@
+{
+  "candidates": [
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1587,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1587,
+        "symbol": "shariff3uu_multiplecheckbox_disable_services_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<p><input type=\"checkbox\" name=\"shariff3uu_statistic[disable][' . esc_html( $service ) . ']\" ';",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1587
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-019224F7B34A895D",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6268719176410451,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1613,
+        "file_path": "shariff.php",
+        "granularity": "method",
+        "start_line": 1613,
+        "symbol": "shariff3uu_purge_transients_deactivation"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "$wpdb->query( 'DELETE FROM ' . $wpdb->options . ' WHERE option_name LIKE \"_transient_timeout_shariff%\"' );",
+          "file_path": "shariff.php",
+          "kind": "ml_sink_slice",
+          "line": 1613
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-039CE96CB2023ACA",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5754243107932817,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 75,
+        "file_path": "uninstall.php",
+        "granularity": "method",
+        "start_line": 75,
+        "symbol": "shariff3uu_purge_transients"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "$wpdb->query( 'DELETE FROM ' . $wpdb->options . ' WHERE option_name LIKE \"_transient_timeout_shariff%\"' );",
+          "file_path": "uninstall.php",
+          "kind": "ml_sink_slice",
+          "line": 75
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-04BC0D864634D2A4",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5754243107932816,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 914,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 914,
+        "symbol": "shariff3uu_multiplecheckbox_add_before_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo ' value=\"1\">' . esc_html__( 'Posts (blog page)', 'shariff' ) . '</p>';",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 914
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-06AED7D613069F26",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6856647092381268,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1017,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1005,
+        "symbol": "shariff3uu_design_section_callback"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "printf(\r\n\t\twp_kses(\r\n\t\t\t// Translators: %s will be replaced with the correct URL to the wordpress.org support forum.\r\n\t\t\t__( 'You should also check out the <a h",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1005
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-099DEF30A53BAB1C",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6869957581734397,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "incomplete",
+      "anchor": {
+        "end_line": 1559,
+        "file_path": "shariff.php",
+        "granularity": "sink",
+        "start_line": 1559,
+        "symbol": "shariff3uu_render"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-79",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "{\r\n\t// Get options.\r\n\t$shariff3uu_basic     = (array) get_option( 'shariff3uu_basic' );\r\n\t$shariff3uu_design    = (array) get_option( 'shariff3uu_design' );\r\n\t$",
+          "file_path": "shariff.php",
+          "kind": "source",
+          "line": 874
+        },
+        {
+          "expression": "return $output;",
+          "file_path": "shariff.php",
+          "kind": "sink",
+          "line": 1559
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-0F51195EB6E148E4",
+      "language": "php",
+      "paths": [
+        {
+          "complete": false,
+          "steps": [
+            {
+              "expression": "{\r\n\t// Get options.\r\n\t$shariff3uu_basic     = (array) get_option( 'shariff3uu_basic' );\r\n\t$shariff3uu_design    = (array) get_option( 'shariff3uu_design' );\r\n\t$",
+              "file_path": "shariff.php",
+              "kind": "source",
+              "line": 874
+            },
+            {
+              "expression": "apply_filters( 'shariff3uu_render_atts', $atts )",
+              "file_path": "shariff.php",
+              "kind": "call",
+              "line": 961
+            },
+            {
+              "expression": "rawurlencode( $atts['url'] )",
+              "file_path": "shariff.php",
+              "kind": "call",
+              "line": 1017
+            },
+            {
+              "expression": "hash( 'md5', $share_url )",
+              "file_path": "shariff.php",
+              "kind": "call",
+              "line": 1030
+            },
+            {
+              "expression": "get_transient( $post_hash )",
+              "file_path": "shariff.php",
+              "kind": "call",
+              "line": 1038
+            },
+            {
+              "expression": "return $output;",
+              "file_path": "shariff.php",
+              "kind": "return",
+              "line": 1559
+            },
+            {
+              "expression": "return $output;",
+              "file_path": "shariff.php",
+              "kind": "sink",
+              "line": 1559
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-79"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": [
+        {
+          "expression": "return $output;",
+          "file_path": "shariff.php",
+          "kind": "sink",
+          "line": 1559,
+          "reason": "unresolved_call_or_limit"
+        }
+      ]
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1123,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1123,
+        "symbol": "shariff3uu_number_borderradius_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<img src=\"' . esc_url( $plugins_url ) . '/shariff/images/borderradius.png\" align=\"top\">';",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1123
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-170D80C7ADBA623A",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6975391197408725,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1454,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1454,
+        "symbol": "shariff3uu_statistic_section_callback"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo esc_html__( 'This determines how share counts are handled by Shariff.', 'shariff' );",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1454
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-1802815F34292575",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7632001287150608,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1290,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1278,
+        "symbol": "shariff3uu_advanced_section_callback"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "printf(\r\n\t\twp_kses(\r\n\t\t\t// Translators: %s will be replaced with the correct URL to the wordpress.org support forum.\r\n\t\t\t__( 'You should also check out the <a h",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1278
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-1D4A59C42F6B7DE4",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6869957581734397,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1063,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1063,
+        "symbol": "shariff3uu_checkbox_autolang_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo checked( $GLOBALS['shariff3uu_design']['autolang'], 1, 0 );",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1063
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-1F0BB13B4FD64171",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5843089782794294,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1054,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1028,
+        "symbol": "shariff3uu_select_language_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<select name=\"shariff3uu_design[lang]\">\r\n\t<option value=\"bg\" ' . selected( $options['lang'], 'bg', 0 ) . '>български</option>\r\n\t<option value=\"cs\" ' . sel",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1028
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-21618C2A9FBC333F",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6178949893866711,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1085,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1077,
+        "symbol": "shariff3uu_radio_theme_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<div style=\"display:grid;grid-template-columns:75px auto;grid-template-rows:44px 45px 45px 45px 45px 45px;grid-auto-flow: column;align-items:center\">\r\n\t\t<",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1077
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-2630E90F698EDB7E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6240329734120756,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 51,
+        "file_path": "admin/admin-metabox.php",
+        "granularity": "method",
+        "start_line": 51,
+        "symbol": "shariff3uu_build_metabox"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<p><strong>' . esc_html__( 'Disable Shariff', 'shariff' ) . '</strong><br>';",
+          "file_path": "admin/admin-metabox.php",
+          "kind": "ml_sink_slice",
+          "line": 51
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-2DCDC6E10F78ECEF",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6856647092381268,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1434,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1434,
+        "symbol": "shariff3uu_number_shortcodeprio_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<p>' . esc_html__( 'Warning: DO NOT change this unless you know what you are doing or have been told so by the plugin author!', 'shariff' ) . '</p>';",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1434
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-33838B50694E8D27",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6856647092381268,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 105,
+        "file_path": "includes/class-shariff-widget.php",
+        "granularity": "method",
+        "start_line": 105,
+        "symbol": "Shariff_Widget.widget"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo wp_kses( $args['before_widget'], $allowed_tags );",
+          "file_path": "includes/class-shariff-widget.php",
+          "kind": "ml_sink_slice",
+          "line": 105
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-3442E0C6D682AA71",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6525894263619977,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1419,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1419,
+        "symbol": "shariff3uu_checkbox_hide_whatsapp_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo checked( $GLOBALS['shariff3uu_advanced']['hide_whatsapp'], 1, 0 );",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1419
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-380F1ECC1568DE2F",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5843089782794294,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1218,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1218,
+        "symbol": "shariff3uu_text_headline_zero_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo esc_html__( 'Same rules as for the default headline. Leave empty to keep the same headline in all cases.', 'shariff' );",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1218
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-398E9EC441F958F3",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7632001287150608,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2134,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 2134,
+        "symbol": "shariff3uu_ranking_section_callback"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo esc_html__( 'The following tables shows the ranking of your last 100 posts, pages and, if applicable, products in descending order by total share counts. T",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 2134
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-3A0E8682F15DE2C8",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7632001287150608,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 980,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 980,
+        "symbol": "shariff3uu_text_custom_hooks_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<p>' . esc_html__( 'Use the pipe sign | (Alt Gr + &lt; or &#8997; + 7) between two or more hooks.', 'shariff' ) . '</p>';",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 980
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-3AD44DEF128ADE81",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6856647092381267,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1526,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1526,
+        "symbol": "shariff3uu_checkbox_automaticcache_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo checked( $GLOBALS['shariff3uu_statistic']['automaticcache'], 1, 0 );",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1526
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-3EC75A0893CF4313",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5843089782794294,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1472,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1472,
+        "symbol": "shariff3uu_checkbox_backend_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo esc_html__( 'WordPress-Version 4.4 or better is required to enable the statistic / share count functionality.', 'shariff' );",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1472
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-3F4F87E1AB72E3EA",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6615652648973455,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 764,
+        "file_path": "shariff.php",
+        "granularity": "method",
+        "start_line": 764,
+        "symbol": "shariff3uu_bbp_add_shariff_before_forum"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo shariff3uu_render( array() );",
+          "file_path": "shariff.php",
+          "kind": "ml_sink_slice",
+          "line": 764
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-3FB349F16D540E12",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6586465742479497,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 851,
+        "file_path": "shariff.php",
+        "granularity": "method",
+        "start_line": 851,
+        "symbol": "shariff3uu_amp_css"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "include dirname( __FILE__ ) . '/css/shariff.min.css';",
+          "file_path": "shariff.php",
+          "kind": "ml_sink_slice",
+          "line": 851
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-432451D807CD911E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7649504438222886,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1263,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1263,
+        "symbol": "shariff3uu_checkbox_popup_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo checked( $GLOBALS['shariff3uu_design']['popup'], 1, 0 );",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1263
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-457ADC9E1BB21E10",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5843089782794294,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 751,
+        "file_path": "shariff.php",
+        "granularity": "method",
+        "start_line": 751,
+        "symbol": "shariff3uu_bbp_add_shariff_after_reply"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo shariff3uu_render( array() );",
+          "file_path": "shariff.php",
+          "kind": "ml_sink_slice",
+          "line": 751
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-4728860FD8E8E966",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6586465742479497,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1626,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1626,
+        "symbol": "shariff3uu_checkbox_external_direct_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<p>' . esc_html__( 'Please check, if you have correctly set the Access-Control-Allow-Origin header!', 'shariff' ) . '</p>';",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1626
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-4CCF84D36295E3FE",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6856647092381267,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 192,
+        "file_path": "updates.php",
+        "granularity": "method",
+        "start_line": 192,
+        "symbol": "shariff_removeoldfiles"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "unlink( $file );",
+          "file_path": "updates.php",
+          "kind": "ml_sink_slice",
+          "line": 192
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-561DEFD6DAD51E16",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6587842049602459,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1107,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1107,
+        "symbol": "shariff3uu_checkbox_buttonstretch_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo checked( $GLOBALS['shariff3uu_design']['buttonstretch'], 1, 0 );",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1107
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-5A9E0069D8991A30",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5843089782794294,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 845,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 845,
+        "symbol": "shariff3uu_text_services_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<p>' . esc_html__( 'Use the pipe sign | (Alt Gr + &lt; or &#8997; + 7) between two or more services.', 'shariff' ) . '</p>';",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 845
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-63614735CF924C53",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6856647092381268,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 310,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 303,
+        "symbol": "QRtools.save"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "try {\r\n                $handle = fopen($filename_path, \"w\");\r\n                fwrite($handle, $content);\r\n                fclose($handle);\r\n                retu",
+          "file_path": "includes/phpqrcode.php",
+          "kind": "ml_sink_slice",
+          "line": 303
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-6526A2FA3DD98CBD",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.574562761705382,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1199,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1199,
+        "symbol": "shariff3uu_text_headline_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo esc_html__( 'Basic HTML as well as style and class attributes are allowed. You can use %total to show the total amount of shares.', 'shariff' );",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1199
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-67402989F043870E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7632001287150608,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 777,
+        "file_path": "shariff.php",
+        "granularity": "method",
+        "start_line": 777,
+        "symbol": "shariff3uu_bbp_add_shariff_before_topic"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo shariff3uu_render( array() );",
+          "file_path": "shariff.php",
+          "kind": "ml_sink_slice",
+          "line": 777
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-6C91FAADC72C5EC3",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6586465742479497,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1671,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1659,
+        "symbol": "shariff3uu_help_section_callback"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "printf(\r\n\t\t\twp_kses(\r\n\t\t\t\t// Translators: %s will be replaced with the correct URL to the German computer magazine.\r\n\t\t\t\t__( 'It is based on the original Sharif",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1659
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-6E251F1CDA6DCD28",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7713683795638934,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1443,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1443,
+        "symbol": "shariff3uu_checkbox_disable_metabox_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo checked( $GLOBALS['shariff3uu_advanced']['disable_metabox'], 1, 0 );",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1443
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-6F8A4DFE42251A7B",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5843089782794294,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 954,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 954,
+        "symbol": "shariff3uu_checkbox_disable_on_protected_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo checked( $GLOBALS['shariff3uu_basic']['disable_on_protected'], 1, 0 );",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 954
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-6FAF37291070002B",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5843089782794294,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1183,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1183,
+        "symbol": "shariff3uu_radio_align_widget_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<p><input type=\"radio\" name=\"shariff3uu_design[align_widget]\" value=\"flex-start\" ' . checked( $options['align_widget'], 'flex-start', 0 ) . '>' . esc_html",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1183
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-7785EC7D2F6204DC",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6327463729250198,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1399,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1399,
+        "symbol": "shariff3uu_text_rssfeed_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<input type=\"text\" name=\"shariff3uu_advanced[rssfeed]\" value=\"' . esc_url( $rssfeed ) . '\" size=\"50\" placeholder=\"' . esc_url( $rssdefault ) . '\">';",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1399
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-7B42CE84C9DBDCC8",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6024388795249404,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 824,
+        "file_path": "shariff.php",
+        "granularity": "method",
+        "start_line": 824,
+        "symbol": "shariff3uu_add_shariff_custom_hooks"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo shariff3uu_render( array() );",
+          "file_path": "shariff.php",
+          "kind": "ml_sink_slice",
+          "line": 824
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-7D3E7E3B106EC492",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6971311201618212,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 861,
+        "file_path": "includes/phpqrcode.php",
+        "granularity": "method",
+        "start_line": 861,
+        "symbol": "QRspec.debug"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo join(\"<br/ >\", $frame);",
+          "file_path": "includes/phpqrcode.php",
+          "kind": "ml_sink_slice",
+          "line": 861
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-842E2F279D5DFD6A",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.715562981342179,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 55,
+        "file_path": "includes/class-shariff-widget.php",
+        "granularity": "method",
+        "start_line": 55,
+        "symbol": "Shariff_Widget.form"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<p style=\"border-bottom: 1px solid #DFDFDF;\"><strong>' . esc_html__( 'Title', 'shariff' ) . '</strong></p>';",
+          "file_path": "includes/class-shariff-widget.php",
+          "kind": "ml_sink_slice",
+          "line": 55
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-8BBF1A34031C0937",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6856647092381268,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1503,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1503,
+        "symbol": "shariff3uu_checkbox_hidezero_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo checked( $GLOBALS['shariff3uu_statistic']['hidezero'], 1, 0 );",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1503
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-8C9565B6E360DAE9",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5843089782794294,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1493,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1493,
+        "symbol": "shariff3uu_checkbox_sharecounts_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo esc_html__( 'Warning: The statistic functionality must be enabled in order for the share counts to be shown.', 'shariff' );",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1493
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-8D6571853F259FB2",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6733654957151877,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 738,
+        "file_path": "shariff.php",
+        "granularity": "method",
+        "start_line": 738,
+        "symbol": "shariff3uu_bbp_add_shariff_after_topic"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo shariff3uu_render( array() );",
+          "file_path": "shariff.php",
+          "kind": "ml_sink_slice",
+          "line": 738
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-92F7B04E3296181F",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6586465742479497,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 307,
+        "file_path": "updates.php",
+        "granularity": "method",
+        "start_line": 307,
+        "symbol": "shariff3uu_purge_transients"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "$wpdb->query( 'DELETE FROM ' . $wpdb->options . ' WHERE option_name LIKE \"_transient_shariff%\"' );",
+          "file_path": "updates.php",
+          "kind": "ml_sink_slice",
+          "line": 307
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-96F4CAD436085369",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5754243107932817,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1635,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1635,
+        "symbol": "shariff3uu_checkbox_subapi_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo checked( $GLOBALS['shariff3uu_statistic']['subapi'], 1, 0 );",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1635
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-9E5197C479416FBF",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5843089782794294,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 857,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 857,
+        "symbol": "shariff3uu_multiplecheckbox_add_after_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo ' value=\"1\">' . esc_html__( 'Posts', 'shariff' ) . '</p>';",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 857
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-A60E0230E077B113",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6856647092381268,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 711,
+        "file_path": "shariff.php",
+        "granularity": "method",
+        "start_line": 711,
+        "symbol": "shariff3uu_remove_from_rss"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "$content = preg_replace( '/<div class=\"shariff\\b[^>]*>(.*?)<\\/div>/i', '', $content );",
+          "file_path": "shariff.php",
+          "kind": "ml_sink_slice",
+          "line": 711
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-A842CBB08A63DCDA",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6355794817615784,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 790,
+        "file_path": "shariff.php",
+        "granularity": "method",
+        "start_line": 790,
+        "symbol": "shariff3uu_bbp_add_shariff_before_reply"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo shariff3uu_render( array() );",
+          "file_path": "shariff.php",
+          "kind": "ml_sink_slice",
+          "line": 790
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-ABDCA7774A70DDBA",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6586465742479497,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 2461,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 2461,
+        "symbol": "shariff3uu_options_page"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '\">' . esc_html__( 'Advanced', 'shariff' ) . '</a>';",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 2461
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-B3FE07D4A5E8A8AE",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6910297023244759,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1252,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1252,
+        "symbol": "shariff3uu_checkbox_hideuntilcss_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo checked( $GLOBALS['shariff3uu_design']['hideuntilcss'], 1, 0 );",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1252
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-BA77458B7ADCC1BE",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5843089782794294,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 725,
+        "file_path": "shariff.php",
+        "granularity": "method",
+        "start_line": 725,
+        "symbol": "shariff3uu_bbp_add_shariff_after_forum"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo shariff3uu_render( array() );",
+          "file_path": "shariff.php",
+          "kind": "ml_sink_slice",
+          "line": 725
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-BD8B679468C68DAB",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6586465742479497,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1096,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1096,
+        "symbol": "shariff3uu_checkbox_buttonsize_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<p><input type=\"radio\" name=\"shariff3uu_design[buttonsize]\" value=\"small\" ' . checked( $options['buttonsize'], 'small', 0 ) . '>' . esc_html__( 'small', '",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1096
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-C30FEF7837B891F0",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6327463729250198,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1573,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1573,
+        "symbol": "shariff3uu_checkbox_disable_dynamic_cache_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo checked( $GLOBALS['shariff3uu_statistic']['disable_dynamic_cache'], 1, 0 );",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1573
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-C5760991E9E37429",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5843089782794294,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1157,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1157,
+        "symbol": "shariff3uu_checkbox_vertical_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo checked( $GLOBALS['shariff3uu_design']['vertical'], 1, 0 );",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1157
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-C59BD844A3791A09",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5843089782794294,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1170,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1170,
+        "symbol": "shariff3uu_radio_align_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<p><input type=\"radio\" name=\"shariff3uu_design[align]\" value=\"flex-start\" ' . checked( $options['align'], 'flex-start', 0 ) . '>' . esc_html__( 'left', 's",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1170
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-CC9BC5462FF9C5A6",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6327463729250198,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1955,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1955,
+        "symbol": "shariff3uu_status_section_callback"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<div style=\"display:table-row\"><div style=\"display:table-cell;font-weight:bold\">' . esc_html__( 'Disabled', 'shariff' ) . '</div></div>';",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1955
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-D51C1427EBF22FB3",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6971375636354084,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 152,
+        "file_path": "shariff.php",
+        "granularity": "method",
+        "start_line": 152,
+        "symbol": "shariff3uu_include_metabox"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "include dirname( __FILE__ ) . '/admin/admin-metabox.php';",
+          "file_path": "shariff.php",
+          "kind": "ml_sink_slice",
+          "line": 152
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-E37AB904359337FB",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6297583897828686,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1614,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1614,
+        "symbol": "shariff3uu_text_external_host_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<p>' . esc_html__( 'Please check, if you have to add this domain to the array $SHARIFF_FRONTENDS on the external server.', 'shariff' ) . '</p>';",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1614
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-E6DE6339F7ED34E5",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6856647092381267,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 1410,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 1410,
+        "symbol": "shariff3uu_text_default_pinterest_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<div><input type=\"text\" name=\"shariff3uu_advanced[default_pinterest]\" value=\"' . esc_url( $options['default_pinterest'] ) . '\" id=\"shariff-image-url\" clas",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 1410
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-EB1347549ECEE810",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5698665921477918,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 965,
+        "file_path": "admin/admin-menu.php",
+        "granularity": "method",
+        "start_line": 965,
+        "symbol": "shariff3uu_checkbox_disable_outside_loop_render"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo checked( $GLOBALS['shariff3uu_basic']['disable_outside_loop'], 1, 0 );",
+          "file_path": "admin/admin-menu.php",
+          "kind": "ml_sink_slice",
+          "line": 965
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-F6C10F0F9837D507",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5843089782794294,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "capabilities": [
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-116",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-400",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-502",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-601",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-74",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-862",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-918",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-94",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-116",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-400",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-502",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-601",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-74",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-862",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-918",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-94",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Static include target unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Static include target unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-menu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-metabox.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-metabox.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: update_post_meta",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-metabox.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: update_post_meta",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "admin/admin-notices.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/class-shariff-widget.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: do_shortcode",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: apply_filters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: rawurlencode",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: wp_strip_all_tags",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: rawurlencode",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: hash",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: get_transient",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: array_unique",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "updates.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "updates.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/phpqrcode.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $enc.encodeSVG",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "services/shariff-reddit.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "shariff.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "uninstall.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "updates.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "updates.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "updates.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "updates.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "updates.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    }
+  ],
+  "project": {
+    "name": "shariff",
+    "revision": null
+  },
+  "scan": {
+    "coverage": {
+      "detection": {
+        "php:CWE-79": 1
+      },
+      "discovery": {
+        "discovered": {
+          "java": 0,
+          "php": 39
+        },
+        "excluded": []
+      },
+      "evaluation": "not_evaluated",
+      "semantic": {
+        "php": {
+          "indexed_functions": 251,
+          "parsed_files": 39,
+          "unresolved_diagnostics": 16
+        }
+      }
+    },
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "scan_id": "adada9cec061075b",
+    "status": "completed_with_limits",
+    "tool_version": "0.1.0"
+  },
+  "schema_version": "2.0"
+}

@@ -1,0 +1,341 @@
+{
+  "schema_version": "1.0",
+  "source_scan": {
+    "schema_version": "2.0",
+    "scan_id": "50c90f69fda51c39"
+  },
+  "plans": [
+    {
+      "plan_id": "PLAN-12D5D261BDA2ADD4",
+      "candidate_id": "CAND-12D5D261BDA2ADD4",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "easy-wp-smtp.php",
+          "line": 445,
+          "expression": "echo esc_html( __( \"Can't clear log - file is not writeable.\", 'easy-wp-smtp' ) );"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-25CB77DD907C67E3",
+      "candidate_id": "CAND-25CB77DD907C67E3",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "easy-wp-smtp.php",
+          "line": 650,
+          "expression": "echo esc_html( $err_msg );"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-553C15FE3317E7AC",
+      "candidate_id": "CAND-553C15FE3317E7AC",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "easy-wp-smtp.php",
+          "line": 413,
+          "expression": "printf( __( 'Please configure your SMTP credentials in the <a href=\"%s\">settings menu</a> in order to send email using Easy WP SMTP plugin.', 'easy-wp-smtp' ), "
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-6E2322B5333737B2",
+      "candidate_id": "CAND-6E2322B5333737B2",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "easy-wp-smtp.php",
+          "line": 363,
+          "expression": "echo esc_html( $err_msg );"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-8F61422B8314ECD5",
+      "candidate_id": "CAND-8F61422B8314ECD5",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-8F61422B8314ECD5: PlanValidationError: Generated method is unsupported by Module 1 entry context"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "easy-wp-smtp.php",
+          "line": 366,
+          "expression": "$_FILES['swpsmtp_import_settings_file']['tmp_name']"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "easy-wp-smtp.php",
+          "line": 370,
+          "expression": "unserialize( $in_raw )"
+        }
+      ],
+      "diagnostics": [
+        "CAND-8F61422B8314ECD5: PlanValidationError: Generated method is unsupported by Module 1 entry context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-9D1CAFFECD355F2A",
+      "candidate_id": "CAND-9D1CAFFECD355F2A",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-9D1CAFFECD355F2A: PlanValidationError: Generated method is unsupported by Module 1 entry context"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "easy-wp-smtp.php",
+          "line": 366,
+          "expression": "$_FILES['swpsmtp_import_settings_file']['tmp_name']"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "easy-wp-smtp.php",
+          "line": 386,
+          "expression": "unserialize( $in['data'] )"
+        }
+      ],
+      "diagnostics": [
+        "CAND-9D1CAFFECD355F2A: PlanValidationError: Generated method is unsupported by Module 1 entry context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-C16926604FF6B4C2",
+      "candidate_id": "CAND-C16926604FF6B4C2",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "class-easywpsmtp-admin.php",
+          "line": 347,
+          "expression": "echo esc_html( __( 'The password to login to your mail server', 'easy-wp-smtp' ) );"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    }
+  ],
+  "diagnostics": [
+    "CAND-8F61422B8314ECD5: PlanValidationError: Generated method is unsupported by Module 1 entry context",
+    "CAND-9D1CAFFECD355F2A: PlanValidationError: Generated method is unsupported by Module 1 entry context"
+  ]
+}

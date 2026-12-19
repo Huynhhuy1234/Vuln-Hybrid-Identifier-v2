@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-852edd2c85bd",
+  "source_plan_schema_version": "1.0",
+  "source_scan_id": "ddb48883bf4bfffd",
+  "lab_id": "wp-plugin-lab",
+  "execution_mode": "docker",
+  "status": "completed",
+  "started_at": "2026-12-16T14:33:31.234904Z",
+  "finished_at": "2026-12-16T14:33:31.234904Z",
+  "sandbox": {
+    "runtime": "docker",
+    "image_ref": "vuln-hybrid/wp-plugin-lab:1.0",
+    "image_digest": null,
+    "lab_config_sha256": "1c656fb0011c91aeeee7ed2f902500513422c34ecc2610af773f8092a366f493",
+    "mounted_source_sha256": null,
+    "isolation_boundary": "container_namespace_hardened_not_absolute"
+  },
+  "records": [],
+  "evidence": [],
+  "errors": []
+}

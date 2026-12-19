@@ -1,0 +1,252 @@
+{
+  "created_at": "2026-12-14T14:21:00.981166Z",
+  "findings": [
+    {
+      "candidate_id": "CAND-0CA0C4B7FFED7AD0",
+      "contradicting_evidence_ids": [],
+      "cwe_id": "CWE-89",
+      "evidence_strength": "none",
+      "missing_requirements": [],
+      "observation_summary": null,
+      "plan_id": "PLAN-0CA0C4B7FFED7AD0",
+      "rationale": [
+        "No admissible completed probe was available."
+      ],
+      "reason_codes": [
+        "plan_needs_context"
+      ],
+      "source_location": "sp_04_sqli_request_any.php:29",
+      "supporting_evidence_ids": [],
+      "test_ids": [
+        "TEST-001",
+        "TEST-002"
+      ],
+      "verdict": "not_tested"
+    },
+    {
+      "candidate_id": "CAND-2215472B7A3A14FE",
+      "contradicting_evidence_ids": [],
+      "cwe_id": "CWE-89",
+      "evidence_strength": "none",
+      "missing_requirements": [],
+      "observation_summary": null,
+      "plan_id": "PLAN-2215472B7A3A14FE",
+      "rationale": [
+        "No admissible completed probe was available."
+      ],
+      "reason_codes": [
+        "plan_needs_context"
+      ],
+      "source_location": "tp_01_sqli.php:28",
+      "supporting_evidence_ids": [],
+      "test_ids": [],
+      "verdict": "not_tested"
+    },
+    {
+      "candidate_id": "CAND-4C62E149FA64A94C",
+      "contradicting_evidence_ids": [],
+      "cwe_id": "CWE-79",
+      "evidence_strength": "none",
+      "missing_requirements": [],
+      "observation_summary": null,
+      "plan_id": "PLAN-4C62E149FA64A94C",
+      "rationale": [
+        "No admissible completed probe was available."
+      ],
+      "reason_codes": [
+        "plan_needs_context"
+      ],
+      "source_location": "edge_02_non_rest_hook.php:20",
+      "supporting_evidence_ids": [],
+      "test_ids": [
+        "TEST-001",
+        "TEST-002"
+      ],
+      "verdict": "not_tested"
+    },
+    {
+      "candidate_id": "CAND-648DF2E29F6F481B",
+      "contradicting_evidence_ids": [],
+      "cwe_id": "CWE-79",
+      "evidence_strength": "none",
+      "missing_requirements": [],
+      "observation_summary": null,
+      "plan_id": "PLAN-648DF2E29F6F481B",
+      "rationale": [
+        "No admissible completed probe was available."
+      ],
+      "reason_codes": [
+        "plan_needs_context"
+      ],
+      "source_location": "sp_03_xss_script_context.php:27",
+      "supporting_evidence_ids": [],
+      "test_ids": [],
+      "verdict": "not_tested"
+    },
+    {
+      "candidate_id": "CAND-673D32907E0067B2",
+      "contradicting_evidence_ids": [],
+      "cwe_id": "CWE-79",
+      "evidence_strength": "none",
+      "missing_requirements": [],
+      "observation_summary": null,
+      "plan_id": "PLAN-673D32907E0067B2",
+      "rationale": [
+        "No admissible completed probe was available."
+      ],
+      "reason_codes": [
+        "plan_needs_context"
+      ],
+      "source_location": "sp_02_xss_passthrough.php:28",
+      "supporting_evidence_ids": [],
+      "test_ids": [],
+      "verdict": "not_tested"
+    },
+    {
+      "candidate_id": "CAND-8433D4E3BDFE94B9",
+      "contradicting_evidence_ids": [],
+      "cwe_id": "CWE-89",
+      "evidence_strength": "none",
+      "missing_requirements": [],
+      "observation_summary": null,
+      "plan_id": "PLAN-8433D4E3BDFE94B9",
+      "rationale": [
+        "No admissible completed probe was available."
+      ],
+      "reason_codes": [
+        "plan_needs_context"
+      ],
+      "source_location": "sp_01_sqli_bad_prepare.php:29",
+      "supporting_evidence_ids": [],
+      "test_ids": [],
+      "verdict": "not_tested"
+    },
+    {
+      "candidate_id": "CAND-949A60F2CC38BD4C",
+      "contradicting_evidence_ids": [],
+      "cwe_id": "CWE-79",
+      "evidence_strength": "none",
+      "missing_requirements": [],
+      "observation_summary": null,
+      "plan_id": "PLAN-949A60F2CC38BD4C",
+      "rationale": [
+        "No admissible completed probe was available."
+      ],
+      "reason_codes": [
+        "plan_needs_context"
+      ],
+      "source_location": "sp_02_xss_passthrough.php:27",
+      "supporting_evidence_ids": [],
+      "test_ids": [],
+      "verdict": "not_tested"
+    },
+    {
+      "candidate_id": "CAND-EFEAD2613C6EE680",
+      "contradicting_evidence_ids": [],
+      "cwe_id": "CWE-22",
+      "evidence_strength": "none",
+      "missing_requirements": [],
+      "observation_summary": null,
+      "plan_id": "PLAN-EFEAD2613C6EE680",
+      "rationale": [
+        "No admissible completed probe was available."
+      ],
+      "reason_codes": [
+        "plan_needs_context"
+      ],
+      "source_location": "tp_04_path_traversal.php:26",
+      "supporting_evidence_ids": [],
+      "test_ids": [],
+      "verdict": "not_tested"
+    },
+    {
+      "candidate_id": "CAND-F24D58845B385268",
+      "contradicting_evidence_ids": [],
+      "cwe_id": "CWE-79",
+      "evidence_strength": "none",
+      "missing_requirements": [],
+      "observation_summary": null,
+      "plan_id": "PLAN-F24D58845B385268",
+      "rationale": [
+        "No admissible completed probe was available."
+      ],
+      "reason_codes": [
+        "plan_needs_context"
+      ],
+      "source_location": "tp_02_xss.php:27",
+      "supporting_evidence_ids": [],
+      "test_ids": [],
+      "verdict": "not_tested"
+    },
+    {
+      "candidate_id": "CAND-F6F73A4923A007DD",
+      "contradicting_evidence_ids": [],
+      "cwe_id": "CWE-78",
+      "evidence_strength": "none",
+      "missing_requirements": [],
+      "observation_summary": null,
+      "plan_id": "PLAN-F6F73A4923A007DD",
+      "rationale": [
+        "No admissible completed probe was available."
+      ],
+      "reason_codes": [
+        "plan_needs_context"
+      ],
+      "source_location": "tp_03_cmdi.php:26",
+      "supporting_evidence_ids": [],
+      "test_ids": [],
+      "verdict": "not_tested"
+    },
+    {
+      "candidate_id": "CAND-FA4BED6AA4796D81",
+      "contradicting_evidence_ids": [],
+      "cwe_id": "CWE-79",
+      "evidence_strength": "none",
+      "missing_requirements": [],
+      "observation_summary": null,
+      "plan_id": "PLAN-FA4BED6AA4796D81",
+      "rationale": [
+        "No admissible completed probe was available."
+      ],
+      "reason_codes": [
+        "plan_needs_context"
+      ],
+      "source_location": "edge_01_dynamic_dispatch.php:32",
+      "supporting_evidence_ids": [],
+      "test_ids": [],
+      "verdict": "not_tested"
+    }
+  ],
+  "limitations": [
+    "Module 3 has no trusted CWE-specific browser, database, process or file oracle.",
+    "HTTP and application log observations alone cannot establish verification.",
+    "Dry run made no HTTP requests; skipped probes are not tested."
+  ],
+  "schema_version": "1.0",
+  "source": {
+    "execution_mode": "dry_run",
+    "image_id": null,
+    "input_file_sha256": {
+      "candidates": "d055c91780935d4e3a097c840fa95a39e46d58187480010dd05f2ba08def70c0",
+      "plans": "dec0bac21125b3541c9c1fd5b5478e4610bb5ad06e4dd0339c2b8c0e1ae945df",
+      "traces": "0a3df0a98beca77a23e2faa4efcceff94ad48a263ffb7f0f78dad78bb96c2f38"
+    },
+    "lab_id": "php-mini-lab",
+    "provenance_class": "offline_mock",
+    "source_execution_run_id": "run-e11fd368a850",
+    "source_scan_id": "512fafbb9333e486",
+    "source_schema_versions": {
+      "candidates": "2.0",
+      "plans": "1.0",
+      "traces": "1.0"
+    }
+  },
+  "summary": {
+    "error": 0,
+    "inconclusive": 0,
+    "not_reproduced": 0,
+    "not_tested": 11,
+    "verified": 0
+  },
+  "verification_run_id": "VER-A3BA12CB00E15E86"
+}

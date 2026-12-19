@@ -1,0 +1,882 @@
+{
+  "candidates": [
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 445,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 445,
+        "symbol": "EasyWPSMTP.clear_log"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo esc_html( __( \"Can't clear log - file is not writeable.\", 'easy-wp-smtp' ) );",
+          "file_path": "easy-wp-smtp.php",
+          "kind": "ml_sink_slice",
+          "line": 445
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-12D5D261BDA2ADD4",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6050893847613558,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 650,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 650,
+        "symbol": "EasyWPSMTP.self_destruct_handler"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo esc_html( $err_msg );",
+          "file_path": "easy-wp-smtp.php",
+          "kind": "ml_sink_slice",
+          "line": 650
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-25CB77DD907C67E3",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5529542178627608,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 413,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 413,
+        "symbol": "EasyWPSMTP.admin_notices"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "printf( __( 'Please configure your SMTP credentials in the <a href=\"%s\">settings menu</a> in order to send email using Easy WP SMTP plugin.', 'easy-wp-smtp' ), ",
+          "file_path": "easy-wp-smtp.php",
+          "kind": "ml_sink_slice",
+          "line": 413
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-553C15FE3317E7AC",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7380713054329575,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 363,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "method",
+        "start_line": 363,
+        "symbol": "EasyWPSMTP.admin_init"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo esc_html( $err_msg );",
+          "file_path": "easy-wp-smtp.php",
+          "kind": "ml_sink_slice",
+          "line": 363
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-6E2322B5333737B2",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5554133467220049,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "incomplete",
+      "anchor": {
+        "end_line": 370,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "sink",
+        "start_line": 370,
+        "symbol": "EasyWPSMTP.admin_init"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-502",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "$_FILES['swpsmtp_import_settings_file']['tmp_name']",
+          "file_path": "easy-wp-smtp.php",
+          "kind": "source",
+          "line": 366
+        },
+        {
+          "expression": "unserialize( $in_raw )",
+          "file_path": "easy-wp-smtp.php",
+          "kind": "sink",
+          "line": 370
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-8F61422B8314ECD5",
+      "language": "php",
+      "paths": [
+        {
+          "complete": false,
+          "steps": [
+            {
+              "expression": "$_FILES['swpsmtp_import_settings_file']['tmp_name']",
+              "file_path": "easy-wp-smtp.php",
+              "kind": "source",
+              "line": 366
+            },
+            {
+              "expression": "unserialize( $in_raw )",
+              "file_path": "easy-wp-smtp.php",
+              "kind": "sink",
+              "line": 370
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-502"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": [
+        {
+          "expression": "unserialize( $in_raw )",
+          "file_path": "easy-wp-smtp.php",
+          "kind": "sink",
+          "line": 370,
+          "reason": "conditional_branch_guard"
+        }
+      ]
+    },
+    {
+      "analysis_status": "incomplete",
+      "anchor": {
+        "end_line": 386,
+        "file_path": "easy-wp-smtp.php",
+        "granularity": "sink",
+        "start_line": 386,
+        "symbol": "EasyWPSMTP.admin_init"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-502",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "$_FILES['swpsmtp_import_settings_file']['tmp_name']",
+          "file_path": "easy-wp-smtp.php",
+          "kind": "source",
+          "line": 366
+        },
+        {
+          "expression": "unserialize( $in['data'] )",
+          "file_path": "easy-wp-smtp.php",
+          "kind": "sink",
+          "line": 386
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-9D1CAFFECD355F2A",
+      "language": "php",
+      "paths": [
+        {
+          "complete": false,
+          "steps": [
+            {
+              "expression": "$_FILES['swpsmtp_import_settings_file']['tmp_name']",
+              "file_path": "easy-wp-smtp.php",
+              "kind": "source",
+              "line": 366
+            },
+            {
+              "expression": "json_decode( $in_raw, true )",
+              "file_path": "easy-wp-smtp.php",
+              "kind": "call",
+              "line": 368
+            },
+            {
+              "expression": "unserialize( $in['data'] )",
+              "file_path": "easy-wp-smtp.php",
+              "kind": "sink",
+              "line": 386
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-502"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": [
+        {
+          "expression": "unserialize( $in['data'] )",
+          "file_path": "easy-wp-smtp.php",
+          "kind": "sink",
+          "line": 386,
+          "reason": "unresolved_call_or_limit"
+        }
+      ]
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 347,
+        "file_path": "class-easywpsmtp-admin.php",
+        "granularity": "method",
+        "start_line": 347,
+        "symbol": "swpsmtp_settings"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo esc_html( __( 'The password to login to your mail server', 'easy-wp-smtp' ) );",
+          "file_path": "class-easywpsmtp-admin.php",
+          "kind": "ml_sink_slice",
+          "line": 347
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-C16926604FF6B4C2",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7581507496405893,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "capabilities": [
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-116",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-400",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-502",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-601",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-74",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-862",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-918",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-94",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-116",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-400",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-502",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-601",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-74",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-862",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-918",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-94",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "class-easywpsmtp-admin.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $easy_wp_smtp.encrypt_password",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "class-easywpsmtp-admin.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: base64_encode",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "class-easywpsmtp-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: wp_check_invalid_utf8",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "class-easywpsmtp-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: wp_pre_kses_less_than",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "class-easywpsmtp-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: wp_strip_all_tags",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "class-easywpsmtp-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "class-easywpsmtp-admin.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $easy_wp_smtp.test_mail",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: json_decode",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: json_decode",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: update_option",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: update_option",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: update_option",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "easy-wp-smtp.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: update_option",
+      "severity": "warning",
+      "stage": "analysis"
+    }
+  ],
+  "project": {
+    "name": "easy-wp-smtp",
+    "revision": null
+  },
+  "scan": {
+    "coverage": {
+      "detection": {
+        "php:CWE-502": 2
+      },
+      "discovery": {
+        "discovered": {
+          "java": 0,
+          "php": 5
+        },
+        "excluded": []
+      },
+      "evaluation": "not_evaluated",
+      "semantic": {
+        "php": {
+          "indexed_functions": 38,
+          "parsed_files": 5,
+          "unresolved_diagnostics": 16
+        }
+      }
+    },
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "scan_id": "50c90f69fda51c39",
+    "status": "completed_with_limits",
+    "tool_version": "0.1.0"
+  },
+  "schema_version": "2.0"
+}

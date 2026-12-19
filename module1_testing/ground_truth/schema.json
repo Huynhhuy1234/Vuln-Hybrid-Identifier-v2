@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["id", "suite", "cwe", "label", "source_path", "granularity", "ground_truth_source", "notes"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"},
+    "suite": {"enum": ["synthetic", "sard", "wordpress"]},
+    "cwe": {"enum": ["CWE-79", "CWE-89", "CWE-78", "CWE-22"]},
+    "label": {"enum": ["vulnerable", "safe"]},
+    "source_path": {"type": "string", "minLength": 1},
+    "project_path": {"type": "string"},
+    "function": {"type": ["string", "null"]},
+    "location": {"type": ["object", "null"], "required": ["file_path"], "properties": {"file_path": {"type": "string"}, "start_line": {"type": ["integer", "null"]}, "end_line": {"type": ["integer", "null"]}}},
+    "granularity": {"enum": ["sink", "method", "testcase"]},
+    "ground_truth_source": {"type": "string", "minLength": 1},
+    "notes": {"type": "string"},
+    "expected_source": {"type": ["string", "null"]},
+    "expected_sink": {"type": ["string", "null"]},
+    "expected_sast": {"type": "string"},
+    "expected_ml": {"type": "string"},
+    "required_capability": {"type": "string"},
+    "limitations": {"type": "string"},
+    "plugin_name": {"type": "string"},
+    "api_assumptions": {"type": "string"},
+    "dataset_source": {"type": "string"},
+    "split": {"type": "string"},
+    "independence_verified": {"enum": ["yes", "no", "unknown"]},
+    "independence_evidence": {"type": "string"}
+  },
+  "allOf": [
+    {"if": {"properties": {"label": {"const": "vulnerable"}}}, "then": {"required": ["location"]}}
+  ]
+}

@@ -1,0 +1,204 @@
+[
+  {
+    "plugin": "all-in-one-wp-security-and-firewall",
+    "model": "php_v4_slice_et",
+    "sast": 16,
+    "ml": 100,
+    "both": 0,
+    "other": 0,
+    "total": 116,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [
+      "Capped ML findings to top 100 of 155"
+    ],
+    "php_files": 261,
+    "indexed_functions": 1460,
+    "elapsed_s": 72.59
+  },
+  {
+    "plugin": "codecolorer",
+    "model": "php_v4_slice_et",
+    "sast": 4,
+    "ml": 11,
+    "both": 0,
+    "other": 0,
+    "total": 15,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [],
+    "php_files": 261,
+    "indexed_functions": 165,
+    "elapsed_s": 23.2
+  },
+  {
+    "plugin": "collapsing-categories",
+    "model": "php_v4_slice_et",
+    "sast": 3,
+    "ml": 2,
+    "both": 0,
+    "other": 0,
+    "total": 5,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [],
+    "php_files": 6,
+    "indexed_functions": 25,
+    "elapsed_s": 8.06
+  },
+  {
+    "plugin": "cryptx",
+    "model": "php_v4_slice_et",
+    "sast": 9,
+    "ml": 10,
+    "both": 0,
+    "other": 0,
+    "total": 19,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [],
+    "php_files": 16,
+    "indexed_functions": 199,
+    "elapsed_s": 8.28
+  },
+  {
+    "plugin": "easy-wp-smtp",
+    "model": "php_v4_slice_et",
+    "sast": 2,
+    "ml": 5,
+    "both": 0,
+    "other": 0,
+    "total": 7,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [],
+    "php_files": 5,
+    "indexed_functions": 38,
+    "elapsed_s": 8.92
+  },
+  {
+    "plugin": "list-category-posts",
+    "model": "php_v4_slice_et",
+    "sast": 0,
+    "ml": 10,
+    "both": 0,
+    "other": 0,
+    "total": 10,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [],
+    "php_files": 17,
+    "indexed_functions": 146,
+    "elapsed_s": 8.19
+  },
+  {
+    "plugin": "shariff",
+    "model": "php_v4_slice_et",
+    "sast": 1,
+    "ml": 59,
+    "both": 0,
+    "other": 0,
+    "total": 60,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [],
+    "php_files": 39,
+    "indexed_functions": 251,
+    "elapsed_s": 18.5
+  },
+  {
+    "plugin": "simple-download-monitor",
+    "model": "php_v4_slice_et",
+    "sast": 38,
+    "ml": 48,
+    "both": 0,
+    "other": 0,
+    "total": 86,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [],
+    "php_files": 57,
+    "indexed_functions": 437,
+    "elapsed_s": 15.39
+  },
+  {
+    "plugin": "vikappointments",
+    "model": "php_v4_slice_et",
+    "sast": 39,
+    "ml": 100,
+    "both": 0,
+    "other": 0,
+    "total": 139,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [
+      "Capped ML findings to top 100 of 331"
+    ],
+    "php_files": 1599,
+    "indexed_functions": 5910,
+    "elapsed_s": 203.25
+  },
+  {
+    "plugin": "woo-product-filter",
+    "model": "php_v4_slice_et",
+    "sast": 2,
+    "ml": 29,
+    "both": 0,
+    "other": 0,
+    "total": 31,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [],
+    "php_files": 105,
+    "indexed_functions": 900,
+    "elapsed_s": 22.64
+  },
+  {
+    "plugin": "wp-extended-search",
+    "model": "php_v4_slice_et",
+    "sast": 2,
+    "ml": 22,
+    "both": 0,
+    "other": 0,
+    "total": 24,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [],
+    "php_files": 8,
+    "indexed_functions": 84,
+    "elapsed_s": 7.33
+  }
+]

@@ -1,0 +1,596 @@
+{
+  "schema_version": "1.0",
+  "source_scan": {
+    "schema_version": "2.0",
+    "scan_id": "d81e9e8dbf9d46c1"
+  },
+  "plans": [
+    {
+      "plan_id": "PLAN-15B3DE6383A6A7F1",
+      "candidate_id": "CAND-15B3DE6383A6A7F1",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-15B3DE6383A6A7F1: ProviderError: Gemini response failed: ClientError (code 400)"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-15B3DE6383A6A7F1: ProviderError: Gemini response failed: ClientError (code 400)"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-2.5-flash",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-28086D909E3971AB",
+      "candidate_id": "CAND-28086D909E3971AB",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-28086D909E3971AB: ProviderError: Gemini response failed: ClientError (code 400)"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "bookstore-demo.php",
+          "line": 71,
+          "expression": "$request->get_param('file')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "includes/invoice-helper.php",
+          "line": 13,
+          "expression": "file_get_contents('/var/www/html/wp-content/uploads/books/' . $file)"
+        }
+      ],
+      "diagnostics": [
+        "CAND-28086D909E3971AB: ProviderError: Gemini response failed: ClientError (code 400)"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-2.5-flash",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-3155AE504FDCE5D0",
+      "candidate_id": "CAND-3155AE504FDCE5D0",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-3155AE504FDCE5D0: ProviderError: Gemini response failed: ClientError (code 400)"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-3155AE504FDCE5D0: ProviderError: Gemini response failed: ClientError (code 400)"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-2.5-flash",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-4B3211F1DC04DB9A",
+      "candidate_id": "CAND-4B3211F1DC04DB9A",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-4B3211F1DC04DB9A: ProviderError: Gemini response failed: ClientError (code 400)"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-4B3211F1DC04DB9A: ProviderError: Gemini response failed: ClientError (code 400)"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-2.5-flash",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-68D62230339801A0",
+      "candidate_id": "CAND-68D62230339801A0",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-68D62230339801A0: ProviderError: Gemini response failed: ClientError (code 400)"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-68D62230339801A0: ProviderError: Gemini response failed: ClientError (code 400)"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-2.5-flash",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-7F923CE96EB73A43",
+      "candidate_id": "CAND-7F923CE96EB73A43",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-7F923CE96EB73A43: ProviderError: Gemini response failed: ClientError (code 400)"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-7F923CE96EB73A43: ProviderError: Gemini response failed: ClientError (code 400)"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-2.5-flash",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-826C42C806618A8A",
+      "candidate_id": "CAND-826C42C806618A8A",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-826C42C806618A8A: ProviderError: Gemini response failed: ClientError (code 400)"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "bookstore-demo.php",
+          "line": 77,
+          "expression": "$request->get_param('format')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "includes/stock-exporter.php",
+          "line": 13,
+          "expression": "shell_exec(\"echo export-\" . $format)"
+        }
+      ],
+      "diagnostics": [
+        "CAND-826C42C806618A8A: ProviderError: Gemini response failed: ClientError (code 400)"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-2.5-flash",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-9DFE2274AE4E29AC",
+      "candidate_id": "CAND-9DFE2274AE4E29AC",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-9DFE2274AE4E29AC: ProviderError: Gemini response failed: ClientError (code 400)"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "bookstore-demo.php",
+          "line": 65,
+          "expression": "$request->get_param('author')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "includes/review-renderer.php",
+          "line": 17,
+          "expression": "echo '<input type=\"text\" name=\"author\" value=\"' . $clean_author . '\">';"
+        }
+      ],
+      "diagnostics": [
+        "CAND-9DFE2274AE4E29AC: ProviderError: Gemini response failed: ClientError (code 400)"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-2.5-flash",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-9E07BE99EBAEF5BE",
+      "candidate_id": "CAND-9E07BE99EBAEF5BE",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-9E07BE99EBAEF5BE: ProviderError: Gemini response failed: ClientError (code 400)"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-9E07BE99EBAEF5BE: ProviderError: Gemini response failed: ClientError (code 400)"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-2.5-flash",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-ADB010ECBC9CD9E8",
+      "candidate_id": "CAND-ADB010ECBC9CD9E8",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-ADB010ECBC9CD9E8: ProviderError: Gemini response failed: ClientError (code 400)"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-ADB010ECBC9CD9E8: ProviderError: Gemini response failed: ClientError (code 400)"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-2.5-flash",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-BB8D318C3FE77EAB",
+      "candidate_id": "CAND-BB8D318C3FE77EAB",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-BB8D318C3FE77EAB: ProviderError: Gemini response failed: ClientError (code 400)"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-BB8D318C3FE77EAB: ProviderError: Gemini response failed: ClientError (code 400)"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-2.5-flash",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-BD7954BADB86FBB7",
+      "candidate_id": "CAND-BD7954BADB86FBB7",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-BD7954BADB86FBB7: ProviderError: Gemini response failed: ClientError (code 400)"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-BD7954BADB86FBB7: ProviderError: Gemini response failed: ClientError (code 400)"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-2.5-flash",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-BF2580C3F46E8E58",
+      "candidate_id": "CAND-BF2580C3F46E8E58",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-BF2580C3F46E8E58: ProviderError: Gemini response failed: ClientError (code 400)"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "bookstore-demo.php",
+          "line": 53,
+          "expression": "$request->get_param('q')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "includes/book-repository.php",
+          "line": 15,
+          "expression": "$wpdb->get_results(\n        \"SELECT ID, post_title FROM {$wpdb->posts} WHERE post_title LIKE '%\" . $q . \"%'\"\n    )"
+        }
+      ],
+      "diagnostics": [
+        "CAND-BF2580C3F46E8E58: ProviderError: Gemini response failed: ClientError (code 400)"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-2.5-flash",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-CAFEAFB770D97D8E",
+      "candidate_id": "CAND-CAFEAFB770D97D8E",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-CAFEAFB770D97D8E: ProviderError: Gemini response failed: ClientError (code 400)"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-CAFEAFB770D97D8E: ProviderError: Gemini response failed: ClientError (code 400)"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-2.5-flash",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-F7037B6B9BD5410A",
+      "candidate_id": "CAND-F7037B6B9BD5410A",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-F7037B6B9BD5410A: ProviderError: Gemini response failed: ClientError (code 400)"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-F7037B6B9BD5410A: ProviderError: Gemini response failed: ClientError (code 400)"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-2.5-flash",
+      "prompt_version": "reasoning-v2+generation-v2"
+    }
+  ],
+  "diagnostics": [
+    "CAND-15B3DE6383A6A7F1: ProviderError: Gemini response failed: ClientError (code 400)",
+    "CAND-28086D909E3971AB: ProviderError: Gemini response failed: ClientError (code 400)",
+    "CAND-3155AE504FDCE5D0: ProviderError: Gemini response failed: ClientError (code 400)",
+    "CAND-4B3211F1DC04DB9A: ProviderError: Gemini response failed: ClientError (code 400)",
+    "CAND-68D62230339801A0: ProviderError: Gemini response failed: ClientError (code 400)",
+    "CAND-7F923CE96EB73A43: ProviderError: Gemini response failed: ClientError (code 400)",
+    "CAND-826C42C806618A8A: ProviderError: Gemini response failed: ClientError (code 400)",
+    "CAND-9DFE2274AE4E29AC: ProviderError: Gemini response failed: ClientError (code 400)",
+    "CAND-9E07BE99EBAEF5BE: ProviderError: Gemini response failed: ClientError (code 400)",
+    "CAND-ADB010ECBC9CD9E8: ProviderError: Gemini response failed: ClientError (code 400)",
+    "CAND-BB8D318C3FE77EAB: ProviderError: Gemini response failed: ClientError (code 400)",
+    "CAND-BD7954BADB86FBB7: ProviderError: Gemini response failed: ClientError (code 400)",
+    "CAND-BF2580C3F46E8E58: ProviderError: Gemini response failed: ClientError (code 400)",
+    "CAND-CAFEAFB770D97D8E: ProviderError: Gemini response failed: ClientError (code 400)",
+    "CAND-F7037B6B9BD5410A: ProviderError: Gemini response failed: ClientError (code 400)"
+  ]
+}

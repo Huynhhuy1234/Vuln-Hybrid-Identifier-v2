@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-facf50f912b5",
+  "source_plan_schema_version": "1.0",
+  "source_scan_id": "62e30bc048916b63",
+  "lab_id": "php-mini-lab",
+  "execution_mode": "dry_run",
+  "status": "completed",
+  "started_at": "2026-12-13T16:24:42.341538Z",
+  "finished_at": "2026-12-13T16:24:42.341538Z",
+  "sandbox": {
+    "runtime": "none",
+    "image_ref": null,
+    "image_digest": null,
+    "lab_config_sha256": "eb8bc61a402b5fa70c385b98c8e7f52d7cc3cc25650b1b90a8bcc96ef728a957"
+  },
+  "records": [
+    {
+      "plan_id": "PLAN-D0F6A5E8AD636CFA",
+      "candidate_id": "CAND-D0F6A5E8AD636CFA",
+      "test_id": null,
+      "role": null,
+      "sequence_index": null,
+      "status": "skipped",
+      "reason_code": "needs_context",
+      "request": null,
+      "response": null,
+      "evidence_ids": [],
+      "source_evidence_ids": [],
+      "transport_error": null
+    }
+  ],
+  "evidence": [],
+  "errors": []
+}

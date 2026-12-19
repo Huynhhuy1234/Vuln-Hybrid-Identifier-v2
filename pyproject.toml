@@ -1,0 +1,11 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "D"]
+ignore = ["D203", "D213"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/module1", "tests/module2", "tests/module3", "tests/module4"]
+addopts = "--import-mode=importlib"

@@ -1,0 +1,262 @@
+[
+  {
+    "plugin": "collapsing-categories",
+    "returncode": 0,
+    "elapsed_s": 47.64,
+    "m1": {
+      "sast": 3,
+      "ml": 2,
+      "total": 5
+    },
+    "m2": {
+      "total_plans": 5,
+      "readiness": {
+        "ready": 2,
+        "needs_context": 3
+      },
+      "diagnostics_count": 0
+    },
+    "m3": {
+      "execution_mode": "docker",
+      "status": "completed",
+      "record_statuses": {
+        "completed": 5,
+        "skipped": 3
+      }
+    },
+    "m4": {
+      "total_findings": 5,
+      "verdicts": {
+        "verified": 1,
+        "inconclusive": 1,
+        "not_tested": 3
+      },
+      "executed_findings": [
+        {
+          "candidate_id": "CAND-238DBACB2D5D8B05",
+          "cwe_id": "CWE-89",
+          "verdict": "verified",
+          "evidence_strength": "strong",
+          "reason_codes": [
+            "trusted_cwe_oracle"
+          ],
+          "observation_summary": {
+            "baseline_status": 200,
+            "body_hash_changed": true,
+            "elapsed_ms_delta": -920.9999999729916,
+            "probe_status": 200,
+            "status_changed": false,
+            "truncated": true
+          }
+        },
+        {
+          "candidate_id": "CAND-6BF060AD71CC8443",
+          "cwe_id": "CWE-79",
+          "verdict": "inconclusive",
+          "evidence_strength": "none",
+          "reason_codes": [
+            "truncated_capture"
+          ],
+          "observation_summary": {
+            "baseline_status": 200,
+            "body_hash_changed": true,
+            "elapsed_ms_delta": -16.00000006146729,
+            "probe_status": 200,
+            "status_changed": false,
+            "truncated": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "plugin": "easy-wp-smtp",
+    "returncode": 0,
+    "elapsed_s": 20.52,
+    "m1": {
+      "sast": 2,
+      "ml": 5,
+      "total": 7
+    },
+    "m2": {
+      "total_plans": 7,
+      "readiness": {
+        "needs_context": 5,
+        "unsupported": 2
+      },
+      "diagnostics_count": 2
+    },
+    "m3": {
+      "execution_mode": "docker",
+      "status": "completed",
+      "record_statuses": {
+        "skipped": 7
+      }
+    },
+    "m4": {
+      "total_findings": 7,
+      "verdicts": {
+        "not_tested": 7
+      },
+      "executed_findings": []
+    }
+  },
+  {
+    "plugin": "list-category-posts",
+    "returncode": 0,
+    "elapsed_s": 6.38,
+    "m1": {
+      "sast": 0,
+      "ml": 10,
+      "total": 10
+    },
+    "m2": {
+      "total_plans": 10,
+      "readiness": {
+        "needs_context": 10
+      },
+      "diagnostics_count": 0
+    },
+    "m3": {
+      "execution_mode": "docker",
+      "status": "completed",
+      "record_statuses": {
+        "skipped": 10
+      }
+    },
+    "m4": {
+      "total_findings": 10,
+      "verdicts": {
+        "not_tested": 10
+      },
+      "executed_findings": []
+    }
+  },
+  {
+    "plugin": "codecolorer",
+    "returncode": 0,
+    "elapsed_s": 42.73,
+    "m1": {
+      "sast": 4,
+      "ml": 11,
+      "total": 15
+    },
+    "m2": {
+      "total_plans": 15,
+      "readiness": {
+        "needs_context": 12,
+        "unsupported": 3
+      },
+      "diagnostics_count": 1
+    },
+    "m3": {
+      "execution_mode": "docker",
+      "status": "completed",
+      "record_statuses": {
+        "skipped": 15
+      }
+    },
+    "m4": {
+      "total_findings": 15,
+      "verdicts": {
+        "not_tested": 15
+      },
+      "executed_findings": []
+    }
+  },
+  {
+    "plugin": "cryptx",
+    "returncode": 0,
+    "elapsed_s": 81.33,
+    "m1": {
+      "sast": 9,
+      "ml": 10,
+      "total": 19
+    },
+    "m2": {
+      "total_plans": 19,
+      "readiness": {
+        "needs_context": 11,
+        "unsupported": 8
+      },
+      "diagnostics_count": 2
+    },
+    "m3": {
+      "execution_mode": "docker",
+      "status": "completed",
+      "record_statuses": {
+        "skipped": 19
+      }
+    },
+    "m4": {
+      "total_findings": 19,
+      "verdicts": {
+        "not_tested": 19
+      },
+      "executed_findings": []
+    }
+  },
+  {
+    "plugin": "wp-extended-search",
+    "returncode": 0,
+    "elapsed_s": 19.42,
+    "m1": {
+      "sast": 2,
+      "ml": 22,
+      "total": 24
+    },
+    "m2": {
+      "total_plans": 24,
+      "readiness": {
+        "unsupported": 2,
+        "needs_context": 22
+      },
+      "diagnostics_count": 2
+    },
+    "m3": {
+      "execution_mode": "docker",
+      "status": "completed",
+      "record_statuses": {
+        "skipped": 24
+      }
+    },
+    "m4": {
+      "total_findings": 24,
+      "verdicts": {
+        "not_tested": 24
+      },
+      "executed_findings": []
+    }
+  },
+  {
+    "plugin": "woo-product-filter",
+    "returncode": 0,
+    "elapsed_s": 35.7,
+    "m1": {
+      "sast": 2,
+      "ml": 29,
+      "total": 31
+    },
+    "m2": {
+      "total_plans": 31,
+      "readiness": {
+        "needs_context": 31
+      },
+      "diagnostics_count": 0
+    },
+    "m3": {
+      "execution_mode": "docker",
+      "status": "completed",
+      "record_statuses": {
+        "skipped": 31
+      }
+    },
+    "m4": {
+      "total_findings": 31,
+      "verdicts": {
+        "not_tested": 31
+      },
+      "executed_findings": []
+    }
+  }
+]

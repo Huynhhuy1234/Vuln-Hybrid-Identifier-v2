@@ -1,0 +1,1681 @@
+{
+  "candidates": [
+    {
+      "analysis_status": "incomplete",
+      "anchor": {
+        "end_line": 91,
+        "file_path": "includes/class-wpes-search-form.php",
+        "granularity": "sink",
+        "start_line": 91,
+        "symbol": "WPES_Search_Form.register_search_form_shortcode"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-79",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "{\n\t\t$atts = shortcode_atts( $this->form_default_args, $atts, 'wpes_search_form' );\n\t\treturn $this->get_search_form( $atts );\n\t}",
+          "file_path": "includes/class-wpes-search-form.php",
+          "kind": "source",
+          "line": 89
+        },
+        {
+          "expression": "return $this->get_search_form( $atts );",
+          "file_path": "includes/class-wpes-search-form.php",
+          "kind": "sink",
+          "line": 91
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-0046E00D5D863D91",
+      "language": "php",
+      "paths": [
+        {
+          "complete": false,
+          "steps": [
+            {
+              "expression": "{\n\t\t$atts = shortcode_atts( $this->form_default_args, $atts, 'wpes_search_form' );\n\t\treturn $this->get_search_form( $atts );\n\t}",
+              "file_path": "includes/class-wpes-search-form.php",
+              "kind": "source",
+              "line": 89
+            },
+            {
+              "expression": "$this->get_search_form( $atts )",
+              "file_path": "includes/class-wpes-search-form.php",
+              "kind": "call",
+              "line": 91
+            },
+            {
+              "expression": "$this->get_wpessid_hidden_field( $args['wpessid'] )",
+              "file_path": "includes/class-wpes-search-form.php",
+              "kind": "call",
+              "line": 127
+            },
+            {
+              "expression": "return \"<input type='hidden' value='$wpessid' name='wpessid' />\";",
+              "file_path": "includes/class-wpes-search-form.php",
+              "kind": "return",
+              "line": 174
+            },
+            {
+              "expression": "$this->get_form_id_attr( $args['wpessid'] )",
+              "file_path": "includes/class-wpes-search-form.php",
+              "kind": "call",
+              "line": 140
+            },
+            {
+              "expression": "return \"id='wpes-form-$wpessid'\";",
+              "file_path": "includes/class-wpes-search-form.php",
+              "kind": "return",
+              "line": 189
+            },
+            {
+              "expression": "$this->get_wpessid_hidden_field( $args['wpessid'] )",
+              "file_path": "includes/class-wpes-search-form.php",
+              "kind": "call",
+              "line": 146
+            },
+            {
+              "expression": "apply_filters( 'get_search_form', $form )",
+              "file_path": "includes/class-wpes-search-form.php",
+              "kind": "call",
+              "line": 155
+            },
+            {
+              "expression": "return $result;",
+              "file_path": "includes/class-wpes-search-form.php",
+              "kind": "return",
+              "line": 162
+            },
+            {
+              "expression": "return $this->get_search_form( $atts );",
+              "file_path": "includes/class-wpes-search-form.php",
+              "kind": "return",
+              "line": 91
+            },
+            {
+              "expression": "return $this->get_search_form( $atts );",
+              "file_path": "includes/class-wpes-search-form.php",
+              "kind": "sink",
+              "line": 91
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-79"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": [
+        {
+          "expression": "return $this->get_search_form( $atts );",
+          "file_path": "includes/class-wpes-search-form.php",
+          "kind": "sink",
+          "line": 91,
+          "reason": "unresolved_call_or_limit"
+        }
+      ]
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 481,
+        "file_path": "includes/admin/class-wpes-admin.php",
+        "granularity": "method",
+        "start_line": 481,
+        "symbol": "WPES_Admin.wp_es_post_types_settings"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo WPES()->option_key_name;",
+          "file_path": "includes/admin/class-wpes-admin.php",
+          "kind": "ml_sink_slice",
+          "line": 481
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-0623381196BE14C1",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7874830832049512,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 714,
+        "file_path": "includes/admin/class-wpes-admin.php",
+        "granularity": "method",
+        "start_line": 714,
+        "symbol": "WPES_Admin.recommended_plugins"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "printf( __( '%1$s recommends installing %2$s plugin to manage widgets.', 'wp-extended-search' ), '<em>WP Extended Search</em>', '<a href=\"https://wordpress.org/",
+          "file_path": "includes/admin/class-wpes-admin.php",
+          "kind": "ml_sink_slice",
+          "line": 714
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-0A1AF96D35BE8C19",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7420727072565653,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 84,
+        "file_path": "includes/class-wpes-search-widget.php",
+        "granularity": "method",
+        "start_line": 84,
+        "symbol": "WPES_Search_Widget.widget"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo $args['before_widget'];",
+          "file_path": "includes/class-wpes-search-widget.php",
+          "kind": "ml_sink_slice",
+          "line": 84
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-2EB27196F2FE224D",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8278166260340534,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 555,
+        "file_path": "includes/admin/class-wpes-admin.php",
+        "granularity": "method",
+        "start_line": 555,
+        "symbol": "WPES_Admin.wp_es_search_results_order"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo WPES()->option_key_name;",
+          "file_path": "includes/admin/class-wpes-admin.php",
+          "kind": "ml_sink_slice",
+          "line": 555
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-3D4F0165F8F17D1B",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7874830832049511,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 91,
+        "file_path": "includes/class-wpes-search-form.php",
+        "granularity": "method",
+        "start_line": 91,
+        "symbol": "WPES_Search_Form.register_search_form_shortcode"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "return $this->get_search_form( $atts );",
+          "file_path": "includes/class-wpes-search-form.php",
+          "kind": "ml_sink_slice",
+          "line": 91
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-45E395FDED7292BB",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7317530572094877,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 370,
+        "file_path": "includes/admin/class-wpes-admin.php",
+        "granularity": "method",
+        "start_line": 370,
+        "symbol": "WPES_Admin.wp_es_custom_field_name_list"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo WPES()->option_key_name;",
+          "file_path": "includes/admin/class-wpes-admin.php",
+          "kind": "ml_sink_slice",
+          "line": 370
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-4B5117AC6FC7A4AD",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7874830832049511,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 585,
+        "file_path": "includes/admin/class-wpes-admin.php",
+        "granularity": "method",
+        "start_line": 585,
+        "symbol": "WPES_Admin.wp_es_exact_search"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo WPES()->option_key_name;",
+          "file_path": "includes/admin/class-wpes-admin.php",
+          "kind": "ml_sink_slice",
+          "line": 585
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-538CECD5D70817B9",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7874830832049511,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 531,
+        "file_path": "includes/admin/class-wpes-admin.php",
+        "granularity": "method",
+        "start_line": 531,
+        "symbol": "WPES_Admin.wp_es_exclude_results"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo WPES()->option_key_name;",
+          "file_path": "includes/admin/class-wpes-admin.php",
+          "kind": "ml_sink_slice",
+          "line": 531
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-583F9B90D5F20534",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7874830832049509,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 334,
+        "file_path": "includes/admin/class-wpes-admin.php",
+        "granularity": "method",
+        "start_line": 334,
+        "symbol": "WPES_Admin.wp_es_wc_search"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo WPES()->option_key_name;",
+          "file_path": "includes/admin/class-wpes-admin.php",
+          "kind": "ml_sink_slice",
+          "line": 334
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-5A7F256B0716B065",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7874830832049512,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "incomplete",
+      "anchor": {
+        "end_line": 122,
+        "file_path": "includes/class-wpes-search-form.php",
+        "granularity": "sink",
+        "start_line": 122,
+        "symbol": "WPES_Search_Form.get_search_form"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-22",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "{\n\t\t$atts = shortcode_atts( $this->form_default_args, $atts, 'wpes_search_form' );\n\t\treturn $this->get_search_form( $atts );\n\t}",
+          "file_path": "includes/class-wpes-search-form.php",
+          "kind": "source",
+          "line": 89
+        },
+        {
+          "expression": "require( $search_form_template )",
+          "file_path": "includes/class-wpes-search-form.php",
+          "kind": "sink",
+          "line": 122
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-5ABA534BBD9E6680",
+      "language": "php",
+      "paths": [
+        {
+          "complete": false,
+          "steps": [
+            {
+              "expression": "{\n\t\t$atts = shortcode_atts( $this->form_default_args, $atts, 'wpes_search_form' );\n\t\treturn $this->get_search_form( $atts );\n\t}",
+              "file_path": "includes/class-wpes-search-form.php",
+              "kind": "source",
+              "line": 89
+            },
+            {
+              "expression": "$this->get_search_form( $atts )",
+              "file_path": "includes/class-wpes-search-form.php",
+              "kind": "call",
+              "line": 91
+            },
+            {
+              "expression": "locate_template( $template_file )",
+              "file_path": "includes/class-wpes-search-form.php",
+              "kind": "call",
+              "line": 119
+            },
+            {
+              "expression": "require( $search_form_template )",
+              "file_path": "includes/class-wpes-search-form.php",
+              "kind": "sink",
+              "line": 122
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-22"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": [
+        {
+          "expression": "require( $search_form_template )",
+          "file_path": "includes/class-wpes-search-form.php",
+          "kind": "sink",
+          "line": 122,
+          "reason": "unresolved_call_or_limit"
+        }
+      ]
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 598,
+        "file_path": "includes/admin/class-wpes-admin.php",
+        "granularity": "method",
+        "start_line": 598,
+        "symbol": "WPES_Admin.wp_es_media_types"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo WPES()->option_key_name;",
+          "file_path": "includes/admin/class-wpes-admin.php",
+          "kind": "ml_sink_slice",
+          "line": 598
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-63C03CC6083015FE",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7874830832049511,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 347,
+        "file_path": "includes/admin/class-wpes-admin.php",
+        "granularity": "method",
+        "start_line": 347,
+        "symbol": "WPES_Admin.wp_es_title_content_checkbox"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo WPES()->option_key_name;",
+          "file_path": "includes/admin/class-wpes-admin.php",
+          "kind": "ml_sink_slice",
+          "line": 347
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-8795B3A1F704B3DF",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7874830832049511,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 443,
+        "file_path": "includes/admin/class-wpes-admin.php",
+        "granularity": "method",
+        "start_line": 443,
+        "symbol": "WPES_Admin.wp_es_author_settings"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo WPES()->option_key_name;",
+          "file_path": "includes/admin/class-wpes-admin.php",
+          "kind": "ml_sink_slice",
+          "line": 443
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-8933D398E606C35F",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7874830832049512,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 508,
+        "file_path": "includes/admin/class-wpes-admin.php",
+        "granularity": "method",
+        "start_line": 508,
+        "symbol": "WPES_Admin.wp_es_terms_relation_type"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo WPES()->option_key_name;",
+          "file_path": "includes/admin/class-wpes-admin.php",
+          "kind": "ml_sink_slice",
+          "line": 508
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-8F55E27ED31DD2BB",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7874830832049512,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 417,
+        "file_path": "includes/admin/class-wpes-admin.php",
+        "granularity": "method",
+        "start_line": 417,
+        "symbol": "WPES_Admin.wp_es_taxonomies_settings"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo WPES()->option_key_name;",
+          "file_path": "includes/admin/class-wpes-admin.php",
+          "kind": "ml_sink_slice",
+          "line": 417
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-94FA5A7F9B38E858",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7874830832049512,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 543,
+        "file_path": "includes/admin/class-wpes-admin.php",
+        "granularity": "method",
+        "start_line": 543,
+        "symbol": "WPES_Admin.wp_es_posts_per_page"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo WPES()->option_key_name;",
+          "file_path": "includes/admin/class-wpes-admin.php",
+          "kind": "ml_sink_slice",
+          "line": 543
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-A24E8C7852C6729B",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7874830832049511,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 182,
+        "file_path": "includes/admin/class-wpes-settings-cpt.php",
+        "granularity": "method",
+        "start_line": 182,
+        "symbol": "WPES_Settings_CPT.primary_meta_box"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo admin_url( 'admin.php?page=wp-es&wpessid=' . $post->ID );",
+          "file_path": "includes/admin/class-wpes-settings-cpt.php",
+          "kind": "ml_sink_slice",
+          "line": 182
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-BA89CEC01649A1CB",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7446881084948846,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 314,
+        "file_path": "includes/admin/class-wpes-admin.php",
+        "granularity": "method",
+        "start_line": 314,
+        "symbol": "WPES_Admin.wp_es_settings_name"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo $setting_name->ID;",
+          "file_path": "includes/admin/class-wpes-admin.php",
+          "kind": "ml_sink_slice",
+          "line": 314
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-D446DB4D4DDFA831",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7446643370232456,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 230,
+        "file_path": "includes/admin/class-wpes-settings-cpt.php",
+        "granularity": "method",
+        "start_line": 230,
+        "symbol": "WPES_Settings_CPT.setting_info"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo $post->ID;",
+          "file_path": "includes/admin/class-wpes-settings-cpt.php",
+          "kind": "ml_sink_slice",
+          "line": 230
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-DBCBC64DE6E4B6A9",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8260580178130315,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 147,
+        "file_path": "includes/class-wpes-search-widget.php",
+        "granularity": "method",
+        "start_line": 147,
+        "symbol": "WPES_Search_Widget.form"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo $this->get_field_id( 'title' );",
+          "file_path": "includes/class-wpes-search-widget.php",
+          "kind": "ml_sink_slice",
+          "line": 147
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-E0B3CB01DAD0C570",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7856269005257409,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 80,
+        "file_path": "wp-es.php",
+        "granularity": "method",
+        "start_line": 80,
+        "symbol": "wpes_search_form"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo WPES()->wpes_search_form->get_search_form( $args );",
+          "file_path": "wp-es.php",
+          "kind": "ml_sink_slice",
+          "line": 80
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-E7F3EF5681232F78",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6797782752673117,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 203,
+        "file_path": "includes/admin/class-wpes-admin.php",
+        "granularity": "method",
+        "start_line": 203,
+        "symbol": "WPES_Admin.wp_es_fields"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "$wp_es_fields = $wpdb->get_results( apply_filters( 'wpes_meta_keys_query', \"select DISTINCT meta_key from $wpdb->postmeta where meta_key NOT LIKE '\\_%' ORDER BY",
+          "file_path": "includes/admin/class-wpes-admin.php",
+          "kind": "ml_sink_slice",
+          "line": 203
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-EA9A2AE2CBD8EBAF",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6066656995841215,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 174,
+        "file_path": "includes/class-wpes-search-form.php",
+        "granularity": "method",
+        "start_line": 174,
+        "symbol": "WPES_Search_Form.get_wpessid_hidden_field"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "return \"<input type='hidden' value='$wpessid' name='wpessid' />\";",
+          "file_path": "includes/class-wpes-search-form.php",
+          "kind": "ml_sink_slice",
+          "line": 174
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-F66D569EA20B9F5E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6326110114176348,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "capabilities": [
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-116",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-400",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-502",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-601",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-74",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-862",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-918",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-94",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-116",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-400",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-502",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-601",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-74",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-862",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-918",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-94",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "file_path": "includes/class-wpes-core.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "includes/class-wpes-core.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "includes/class-wpes-search-form.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "wp-es.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "wp-es.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "wp-es.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "wp-es.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "wp-es.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "includes/admin/class-wpes-admin.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/admin/class-wpes-admin.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/admin/class-wpes-admin.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/admin/class-wpes-admin.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/admin/class-wpes-admin.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/admin/class-wpes-admin.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/admin/class-wpes-settings-cpt.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/class-wpes-core.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/class-wpes-core.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/class-wpes-core.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/class-wpes-core.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/class-wpes-search-form.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: locate_template",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/class-wpes-search-form.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: apply_filters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/class-wpes-search-widget.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/class-wpes-search-widget.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/class-wpes-search-widget.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "includes/class-wpes-search-widget.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    }
+  ],
+  "project": {
+    "name": "wp-extended-search",
+    "revision": null
+  },
+  "scan": {
+    "coverage": {
+      "detection": {
+        "php:CWE-22": 1,
+        "php:CWE-79": 1
+      },
+      "discovery": {
+        "discovered": {
+          "java": 0,
+          "php": 8
+        },
+        "excluded": []
+      },
+      "evaluation": "not_evaluated",
+      "semantic": {
+        "php": {
+          "indexed_functions": 84,
+          "parsed_files": 8,
+          "unresolved_diagnostics": 10
+        }
+      }
+    },
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "scan_id": "091b484b89929d1c",
+    "status": "completed_with_limits",
+    "tool_version": "0.1.0"
+  },
+  "schema_version": "2.0"
+}

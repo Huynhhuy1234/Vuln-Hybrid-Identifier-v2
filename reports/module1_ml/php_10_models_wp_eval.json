@@ -1,0 +1,370 @@
+{
+  "benchmark_v1": {
+    "collapsing-categories": {
+      "total_funcs": 25,
+      "ml_candidates": 11,
+      "alert_rate_pct": 44.0,
+      "hybrid_cwe89": "0/1",
+      "hybrid_cwe79": "0/1",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 0.3
+    },
+    "woo-product-filter": {
+      "total_funcs": 900,
+      "ml_candidates": 714,
+      "alert_rate_pct": 79.3,
+      "hybrid_cwe89": "0/12",
+      "hybrid_cwe79": "0/0",
+      "gt_cwe89_hits": [
+        "class-woobewoo-pf-controller.php:woobewoo_pf_get_list_for_table"
+      ],
+      "gt_cwe79_hits": [
+        "class-woobewoo-pf-woofilters.php:render"
+      ],
+      "infer_sec": 9.68
+    },
+    "vikappointments": {
+      "total_funcs": 5910,
+      "ml_candidates": 4089,
+      "alert_rate_pct": 69.2,
+      "hybrid_cwe89": "26/35",
+      "hybrid_cwe79": "2/5",
+      "gt_cwe89_hits": [
+        "export.php:download"
+      ],
+      "gt_cwe79_hits": [],
+      "infer_sec": 69.78
+    }
+  },
+  "php_exp_01": {
+    "collapsing-categories": {
+      "total_funcs": 25,
+      "ml_candidates": 7,
+      "alert_rate_pct": 28.0,
+      "hybrid_cwe89": "0/1",
+      "hybrid_cwe79": "0/1",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 0.55
+    },
+    "woo-product-filter": {
+      "total_funcs": 900,
+      "ml_candidates": 472,
+      "alert_rate_pct": 52.4,
+      "hybrid_cwe89": "0/12",
+      "hybrid_cwe79": "0/0",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [
+        "class-woobewoo-pf-woofilters.php:render"
+      ],
+      "infer_sec": 28.49
+    },
+    "vikappointments": {
+      "total_funcs": 5910,
+      "ml_candidates": 2649,
+      "alert_rate_pct": 44.8,
+      "hybrid_cwe89": "1/35",
+      "hybrid_cwe79": "0/5",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 136.19
+    }
+  },
+  "php_exp_02": {
+    "collapsing-categories": {
+      "total_funcs": 25,
+      "ml_candidates": 4,
+      "alert_rate_pct": 16.0,
+      "hybrid_cwe89": "0/1",
+      "hybrid_cwe79": "0/1",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 0.87
+    },
+    "woo-product-filter": {
+      "total_funcs": 900,
+      "ml_candidates": 407,
+      "alert_rate_pct": 45.2,
+      "hybrid_cwe89": "0/12",
+      "hybrid_cwe79": "0/0",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [
+        "class-woobewoo-pf-woofilters.php:render"
+      ],
+      "infer_sec": 41.38
+    },
+    "vikappointments": {
+      "total_funcs": 5910,
+      "ml_candidates": 2259,
+      "alert_rate_pct": 38.2,
+      "hybrid_cwe89": "0/35",
+      "hybrid_cwe79": "0/5",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 188.38
+    }
+  },
+  "php_exp_03": {
+    "collapsing-categories": {
+      "total_funcs": 25,
+      "ml_candidates": 8,
+      "alert_rate_pct": 32.0,
+      "hybrid_cwe89": "0/1",
+      "hybrid_cwe79": "0/1",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 0.89
+    },
+    "woo-product-filter": {
+      "total_funcs": 900,
+      "ml_candidates": 572,
+      "alert_rate_pct": 63.6,
+      "hybrid_cwe89": "0/12",
+      "hybrid_cwe79": "0/0",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [
+        "class-woobewoo-pf-woofilters.php:render"
+      ],
+      "infer_sec": 27.66
+    },
+    "vikappointments": {
+      "total_funcs": 5910,
+      "ml_candidates": 3122,
+      "alert_rate_pct": 52.8,
+      "hybrid_cwe89": "1/35",
+      "hybrid_cwe79": "1/5",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 219.43
+    }
+  },
+  "php_exp_04": {
+    "collapsing-categories": {
+      "total_funcs": 25,
+      "ml_candidates": 4,
+      "alert_rate_pct": 16.0,
+      "hybrid_cwe89": "0/1",
+      "hybrid_cwe79": "0/1",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 0.83
+    },
+    "woo-product-filter": {
+      "total_funcs": 900,
+      "ml_candidates": 233,
+      "alert_rate_pct": 25.9,
+      "hybrid_cwe89": "0/12",
+      "hybrid_cwe79": "0/0",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 24.27
+    },
+    "vikappointments": {
+      "total_funcs": 5910,
+      "ml_candidates": 1296,
+      "alert_rate_pct": 21.9,
+      "hybrid_cwe89": "0/35",
+      "hybrid_cwe79": "0/5",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 133.69
+    }
+  },
+  "php_exp_05": {
+    "collapsing-categories": {
+      "total_funcs": 25,
+      "ml_candidates": 3,
+      "alert_rate_pct": 12.0,
+      "hybrid_cwe89": "0/1",
+      "hybrid_cwe79": "0/1",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 0.89
+    },
+    "woo-product-filter": {
+      "total_funcs": 900,
+      "ml_candidates": 387,
+      "alert_rate_pct": 43.0,
+      "hybrid_cwe89": "0/12",
+      "hybrid_cwe79": "0/0",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [
+        "class-woobewoo-pf-woofilters.php:render"
+      ],
+      "infer_sec": 27.96
+    },
+    "vikappointments": {
+      "total_funcs": 5910,
+      "ml_candidates": 2138,
+      "alert_rate_pct": 36.2,
+      "hybrid_cwe89": "0/35",
+      "hybrid_cwe79": "0/5",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 159.05
+    }
+  },
+  "php_exp_06": {
+    "collapsing-categories": {
+      "total_funcs": 25,
+      "ml_candidates": 0,
+      "alert_rate_pct": 0.0,
+      "hybrid_cwe89": "0/1",
+      "hybrid_cwe79": "0/1",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 1.23
+    },
+    "woo-product-filter": {
+      "total_funcs": 900,
+      "ml_candidates": 137,
+      "alert_rate_pct": 15.2,
+      "hybrid_cwe89": "0/12",
+      "hybrid_cwe79": "0/0",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 31.42
+    },
+    "vikappointments": {
+      "total_funcs": 5910,
+      "ml_candidates": 857,
+      "alert_rate_pct": 14.5,
+      "hybrid_cwe89": "0/35",
+      "hybrid_cwe79": "0/5",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 218.89
+    }
+  },
+  "php_exp_07": {
+    "collapsing-categories": {
+      "total_funcs": 25,
+      "ml_candidates": 1,
+      "alert_rate_pct": 4.0,
+      "hybrid_cwe89": "0/1",
+      "hybrid_cwe79": "0/1",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 0.87
+    },
+    "woo-product-filter": {
+      "total_funcs": 900,
+      "ml_candidates": 134,
+      "alert_rate_pct": 14.9,
+      "hybrid_cwe89": "0/12",
+      "hybrid_cwe79": "0/0",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 27.89
+    },
+    "vikappointments": {
+      "total_funcs": 5910,
+      "ml_candidates": 810,
+      "alert_rate_pct": 13.7,
+      "hybrid_cwe89": "0/35",
+      "hybrid_cwe79": "0/5",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 182.02
+    }
+  },
+  "php_exp_08": {
+    "collapsing-categories": {
+      "total_funcs": 25,
+      "ml_candidates": 7,
+      "alert_rate_pct": 28.0,
+      "hybrid_cwe89": "0/1",
+      "hybrid_cwe79": "0/1",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 0.97
+    },
+    "woo-product-filter": {
+      "total_funcs": 900,
+      "ml_candidates": 400,
+      "alert_rate_pct": 44.4,
+      "hybrid_cwe89": "0/12",
+      "hybrid_cwe79": "0/0",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [
+        "class-woobewoo-pf-woofilters.php:render"
+      ],
+      "infer_sec": 27.74
+    },
+    "vikappointments": {
+      "total_funcs": 5910,
+      "ml_candidates": 2208,
+      "alert_rate_pct": 37.4,
+      "hybrid_cwe89": "0/35",
+      "hybrid_cwe79": "0/5",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 199.91
+    }
+  },
+  "php_exp_09": {
+    "collapsing-categories": {
+      "total_funcs": 25,
+      "ml_candidates": 3,
+      "alert_rate_pct": 12.0,
+      "hybrid_cwe89": "0/1",
+      "hybrid_cwe79": "0/1",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 0.15
+    },
+    "woo-product-filter": {
+      "total_funcs": 900,
+      "ml_candidates": 187,
+      "alert_rate_pct": 20.8,
+      "hybrid_cwe89": "0/12",
+      "hybrid_cwe79": "0/0",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 3.28
+    },
+    "vikappointments": {
+      "total_funcs": 5910,
+      "ml_candidates": 1055,
+      "alert_rate_pct": 17.9,
+      "hybrid_cwe89": "0/35",
+      "hybrid_cwe79": "0/5",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 28.4
+    }
+  },
+  "php_exp_10": {
+    "collapsing-categories": {
+      "total_funcs": 25,
+      "ml_candidates": 3,
+      "alert_rate_pct": 12.0,
+      "hybrid_cwe89": "0/1",
+      "hybrid_cwe79": "0/1",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 0.11
+    },
+    "woo-product-filter": {
+      "total_funcs": 900,
+      "ml_candidates": 148,
+      "alert_rate_pct": 16.4,
+      "hybrid_cwe89": "0/12",
+      "hybrid_cwe79": "0/0",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 3.22
+    },
+    "vikappointments": {
+      "total_funcs": 5910,
+      "ml_candidates": 876,
+      "alert_rate_pct": 14.8,
+      "hybrid_cwe89": "0/35",
+      "hybrid_cwe79": "0/5",
+      "gt_cwe89_hits": [],
+      "gt_cwe79_hits": [],
+      "infer_sec": 26.97
+    }
+  }
+}

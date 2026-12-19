@@ -1,0 +1,6108 @@
+{
+  "candidates": [
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 3204,
+        "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+        "granularity": "method",
+        "start_line": 3204,
+        "symbol": "WooBeWoo_PF_Woofilters.controlDecimalType"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "return preg_replace( '/DECIMAL\\([\\d]*,[\\d]*\\)\\(20,3\\)/', 'DECIMAL(20,3)', $where );",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+          "kind": "ml_sink_slice",
+          "line": 3204
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-01E65A60C9A8E5DE",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5548159622084438,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 846,
+        "file_path": "classes/class-woobewoo-pf-html.php",
+        "granularity": "method",
+        "start_line": 846,
+        "symbol": "WooBeWoo_PF_Html.selectIcon"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<div class=\"button chooseLoaderIcon\">' . esc_html__( 'Choose Icon', 'woo-product-filter' ) . '</div>';",
+          "file_path": "classes/class-woobewoo-pf-html.php",
+          "kind": "ml_sink_slice",
+          "line": 846
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-04C5E324AAF62433",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6856647092381267,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 235,
+        "file_path": "functions.php",
+        "granularity": "method",
+        "start_line": 235,
+        "symbol": "woobewoo_pf_prepare_field_code"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "$string = preg_replace( '/[^a-zA-Z0-9\\s]/', ' ', $string );",
+          "file_path": "functions.php",
+          "kind": "ml_sink_slice",
+          "line": 235
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-05BD1A5B95105D2B",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.7269911594977033,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 74,
+        "file_path": "classes/class-woobewoo-pf-errors.php",
+        "granularity": "method",
+        "start_line": 74,
+        "symbol": "WooBeWoo_PF_Errors.showAdminErrors"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<div class=\"error notice is-dismissible\"><p><strong>' . esc_html( $error ) . '</strong></p></div>';",
+          "file_path": "classes/class-woobewoo-pf-errors.php",
+          "kind": "ml_sink_slice",
+          "line": 74
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-0B541E8B8EC1FDE3",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5983237781142166,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 3929,
+        "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+        "granularity": "method",
+        "start_line": 3929,
+        "symbol": "WooBeWoo_PF_Woofilters_View.setFilterId"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "return ' id=\"' . self::$blockId . '\" data-order-key=\"' . self::$filterOrderKey . '\" ';",
+          "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+          "kind": "ml_sink_slice",
+          "line": 3929
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-11D799F7BAB31D31",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6894187557923371,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 240,
+        "file_path": "classes/class-woobewoo-pf-html.php",
+        "granularity": "method",
+        "start_line": 240,
+        "symbol": "WooBeWoo_PF_Html.echoEscapedHtml"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo wp_kses( $html, self::getAllowedHtmlTags() );",
+          "file_path": "classes/class-woobewoo-pf-html.php",
+          "kind": "ml_sink_slice",
+          "line": 240
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-161C9C3A0978FE06",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.683073457380758,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 484,
+        "file_path": "classes/class-woobewoo-pf-utils.php",
+        "granularity": "method",
+        "start_line": 484,
+        "symbol": "WooBeWoo_PF_Utils.deletePlugin"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "$blog_id = $wpdb->get_col( \"SELECT blog_id FROM $wpdb->blogs\" );",
+          "file_path": "classes/class-woobewoo-pf-utils.php",
+          "kind": "ml_sink_slice",
+          "line": 484
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-1F0FBBD8DD75D53A",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6341569389535491,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 643,
+        "file_path": "classes/class-woobewoo-pf-html.php",
+        "granularity": "method",
+        "start_line": 643,
+        "symbol": "WooBeWoo_PF_Html.radiobuttons"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<label>' . esc_html( $val ) . '&nbsp;';",
+          "file_path": "classes/class-woobewoo-pf-html.php",
+          "kind": "ml_sink_slice",
+          "line": 643
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-220218E4E0E263DE",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6799083777547583,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 153,
+        "file_path": "classes/class-woobewoo-pf-module.php",
+        "granularity": "method",
+        "start_line": 153,
+        "symbol": "WooBeWoo_PF_Module.exec"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "return $controller->exec( $task );",
+          "file_path": "classes/class-woobewoo-pf-module.php",
+          "kind": "ml_sink_slice",
+          "line": 153
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-23D8DCC9FEEE2524",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5540939459404138,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "incomplete",
+      "anchor": {
+        "end_line": 3300,
+        "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+        "granularity": "sink",
+        "start_line": 3300,
+        "symbol": "WooBeWoo_PF_Woofilters.renderSelectedFilters"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-79",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "{\n\t\t$p = array(\n\t\t\t'id' => ( isset( $params['id'] ) ? (int) $params['id'] : 0 ),\n\t\t);\n\n\t\treturn apply_filters( 'woobewoo_pf_render_selected_filters', '', $p );\n",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+          "kind": "source",
+          "line": 3295
+        },
+        {
+          "expression": "return apply_filters( 'woobewoo_pf_render_selected_filters', '', $p );",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+          "kind": "sink",
+          "line": 3300
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-2D308FE48187C51D",
+      "language": "php",
+      "paths": [
+        {
+          "complete": false,
+          "steps": [
+            {
+              "expression": "{\n\t\t$p = array(\n\t\t\t'id' => ( isset( $params['id'] ) ? (int) $params['id'] : 0 ),\n\t\t);\n\n\t\treturn apply_filters( 'woobewoo_pf_render_selected_filters', '', $p );\n",
+              "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+              "kind": "source",
+              "line": 3295
+            },
+            {
+              "expression": "apply_filters( 'woobewoo_pf_render_selected_filters', '', $p )",
+              "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+              "kind": "call",
+              "line": 3300
+            },
+            {
+              "expression": "return apply_filters( 'woobewoo_pf_render_selected_filters', '', $p );",
+              "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+              "kind": "return",
+              "line": 3300
+            },
+            {
+              "expression": "return apply_filters( 'woobewoo_pf_render_selected_filters', '', $p );",
+              "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+              "kind": "sink",
+              "line": 3300
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-79"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": [
+        {
+          "expression": "return apply_filters( 'woobewoo_pf_render_selected_filters', '', $p );",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+          "kind": "sink",
+          "line": 3300,
+          "reason": "unresolved_call_or_limit"
+        }
+      ]
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 538,
+        "file_path": "classes/class-woobewoo-pf-html.php",
+        "granularity": "method",
+        "start_line": 538,
+        "symbol": "WooBeWoo_PF_Html.selectbox"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<select name=\"' . esc_attr( $name ) . '\" ';",
+          "file_path": "classes/class-woobewoo-pf-html.php",
+          "kind": "ml_sink_slice",
+          "line": 538
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-55E78E99CFF4626E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6845431239541734,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 336,
+        "file_path": "classes/class-woobewoo-pf-mod-Installer.php",
+        "granularity": "method",
+        "start_line": 336,
+        "symbol": "WooBeWoo_PF_Mod_Installer.displayErrors"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<b class=\"woobewoo-error\">' . esc_html( $e ) . '</b><br />';",
+          "file_path": "classes/class-woobewoo-pf-mod-Installer.php",
+          "kind": "ml_sink_slice",
+          "line": 336
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-56D9C46916C15C8C",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5694301300545982,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 259,
+        "file_path": "classes/class-woobewoo-pf-installer.php",
+        "granularity": "method",
+        "start_line": 259,
+        "symbol": "WooBeWoo_PF_Installer.delete"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "$wpdb->query( 'DROP TABLE IF EXISTS `' . $wpdb->prefix . esc_sql( WPF_DB_PREF ) . 'modules`' );",
+          "file_path": "classes/class-woobewoo-pf-installer.php",
+          "kind": "ml_sink_slice",
+          "line": 259
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-7066A760EFBC3876",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6271469255344015,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "incomplete",
+      "anchor": {
+        "end_line": 4865,
+        "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+        "granularity": "sink",
+        "start_line": 4865,
+        "symbol": "WooBeWoo_PF_Woofilters.getExistsMore"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-89",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "WooBeWoo_PF_Req::getVar( 'wpf_filter_cat_' . $key )",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+          "kind": "source",
+          "line": 1745
+        },
+        {
+          "expression": "WooBeWoo_PF_Req::get( 'get' )",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+          "kind": "source",
+          "line": 3456
+        },
+        {
+          "expression": "WooBeWoo_PF_Db::get( $query )",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+          "kind": "sink",
+          "line": 4865
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-722188E4D8AE4862",
+      "language": "php",
+      "paths": [
+        {
+          "complete": false,
+          "steps": [
+            {
+              "expression": "WooBeWoo_PF_Req::getVar( 'wpf_filter_cat_' . $key )",
+              "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+              "kind": "source",
+              "line": 1745
+            },
+            {
+              "expression": "$this->maybeShowProductSubcategories( $args, $categoryPageId )",
+              "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+              "kind": "call",
+              "line": 1859
+            },
+            {
+              "expression": "$this->getFilterExistsItems( $queryArgs, $taxonomies, (int) $categoryPageId, (int) $categoryPageId )",
+              "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+              "kind": "call",
+              "line": 1916
+            },
+            {
+              "expression": "WooBeWoo_PF_Req::get( 'get' )",
+              "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+              "kind": "source",
+              "line": 3456
+            },
+            {
+              "expression": "WooBeWoo_PF_Dispatcher::applyFilters( 'getOneByOneCategoryHierarchy', array(), $urlQuery, $filterSettings )",
+              "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+              "kind": "call",
+              "line": 3600
+            },
+            {
+              "expression": "return array(\n\t\t\t'names'               => array_unique( $taxonomies ),\n\t\t\t'count'               => array_unique( $forCount ),\n\t\t\t'count_with_children' => array_",
+              "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+              "kind": "return",
+              "line": 3591
+            },
+            {
+              "expression": "$this->getExistsMore( $args, $param, $result )",
+              "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+              "kind": "call",
+              "line": 4053
+            },
+            {
+              "expression": "WooBeWoo_PF_Db::get( $query )",
+              "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+              "kind": "sink",
+              "line": 4865
+            }
+          ]
+        },
+        {
+          "complete": false,
+          "steps": [
+            {
+              "expression": "WooBeWoo_PF_Req::get( 'get' )",
+              "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+              "kind": "source",
+              "line": 3456
+            },
+            {
+              "expression": "WooBeWoo_PF_Dispatcher::applyFilters( 'getOneByOneCategoryHierarchy', array(), $urlQuery, $filterSettings )",
+              "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+              "kind": "call",
+              "line": 3600
+            },
+            {
+              "expression": "return array(\n\t\t\t'names'               => array_unique( $taxonomies ),\n\t\t\t'count'               => array_unique( $forCount ),\n\t\t\t'count_with_children' => array_",
+              "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+              "kind": "return",
+              "line": 3591
+            },
+            {
+              "expression": "$this->getFilterExistsItems( $queryArgs, $taxonomies, (int) $categoryPageId, (int) $categoryPageId )",
+              "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+              "kind": "call",
+              "line": 1916
+            },
+            {
+              "expression": "$this->getExistsMore( $args, $param, $result )",
+              "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+              "kind": "call",
+              "line": 4053
+            },
+            {
+              "expression": "WooBeWoo_PF_Db::get( $query )",
+              "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+              "kind": "sink",
+              "line": 4865
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-89"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": [
+        {
+          "expression": "WooBeWoo_PF_Db::get( $query )",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+          "kind": "sink",
+          "line": 4865,
+          "reason": "unresolved_call_or_limit"
+        }
+      ]
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 759,
+        "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+        "granularity": "method",
+        "start_line": 759,
+        "symbol": "WooBeWoo_PF_Woofilters_Controller.woobewoo_pf_filters_frontend"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "return $res->ajaxExec();",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+          "kind": "ml_sink_slice",
+          "line": 759
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-77FB9D7FE9BF2793",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.8198246153375813,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 48,
+        "file_path": "classes/class-woobewoo-pf-db.php",
+        "granularity": "method",
+        "start_line": 48,
+        "symbol": "WooBeWoo_PF_Db.get"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "$res = $wpdb->get_var( $wpdb->wpf_prepared_query );",
+          "file_path": "classes/class-woobewoo-pf-db.php",
+          "kind": "ml_sink_slice",
+          "line": 48
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-83A457B5100AAE5A",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5678279955920176,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 599,
+        "file_path": "classes/class-woobewoo-pf-html.php",
+        "granularity": "method",
+        "start_line": 599,
+        "symbol": "WooBeWoo_PF_Html.button"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '>' . esc_html( $params['value'] ) . '</button>';",
+          "file_path": "classes/class-woobewoo-pf-html.php",
+          "kind": "ml_sink_slice",
+          "line": 599
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-984F46B2A6A1DAE0",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6256780422729292,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 187,
+        "file_path": "classes/class-woobewoo-pf-req.php",
+        "granularity": "method",
+        "start_line": 187,
+        "symbol": "WooBeWoo_PF_Req.getFilterRedirect"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo esc_html__( 'Security check', 'woo-product-filter' );",
+          "file_path": "classes/class-woobewoo-pf-req.php",
+          "kind": "ml_sink_slice",
+          "line": 187
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-9904DD63AD084EE8",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5796973038083294,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 610,
+        "file_path": "classes/class-woobewoo-pf-html.php",
+        "granularity": "method",
+        "start_line": 610,
+        "symbol": "WooBeWoo_PF_Html.buttonA"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '>' . esc_html( $params['value'] ) . '</a>';",
+          "file_path": "classes/class-woobewoo-pf-html.php",
+          "kind": "ml_sink_slice",
+          "line": 610
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-A1D1DE8174C18CE7",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6256780422729293,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 5375,
+        "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+        "granularity": "method",
+        "start_line": 5375,
+        "symbol": "WooBeWoo_PF_Woofilters.getTaxonomyByUrl"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "$param    = preg_replace( '/(_\\d+)$/', '', $param );",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+          "kind": "ml_sink_slice",
+          "line": 5375
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-A71B8D5DC45AB134",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6423856917246109,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 96,
+        "file_path": "classes/class-woobewoo-pf-req.php",
+        "granularity": "method",
+        "start_line": 96,
+        "symbol": "WooBeWoo_PF_Req.getVar"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo esc_html__( 'Security check', 'woo-product-filter' );",
+          "file_path": "classes/class-woobewoo-pf-req.php",
+          "kind": "ml_sink_slice",
+          "line": 96
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-B179EFB12ECE4BF3",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5796973038083293,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 332,
+        "file_path": "functions.php",
+        "granularity": "method",
+        "start_line": 328,
+        "symbol": "woobewoo_pf_install_base_msg"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "printf(\n\t\t\t\t/* translators: %s: plugin name */\n\t\t\t\tesc_html__( 'The plugin %s started indexing the product database metadata. If you have a large database, this",
+          "file_path": "functions.php",
+          "kind": "ml_sink_slice",
+          "line": 328
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-B489FB439AE4642E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.584730116405845,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 249,
+        "file_path": "classes/class-woobewoo-pf-html.php",
+        "granularity": "method",
+        "start_line": 249,
+        "symbol": "WooBeWoo_PF_Html.block"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "return $output;",
+          "file_path": "classes/class-woobewoo-pf-html.php",
+          "kind": "ml_sink_slice",
+          "line": 249
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-CB544C2E117E4254",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.575129031593387,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 5144,
+        "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+        "granularity": "method",
+        "start_line": 5144,
+        "symbol": "WooBeWoo_PF_Woofilters.addWoocommerceShortcodeQuerySettings"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<span class=\"wpfHidden\" data-shortcode-attribute=\"' . esc_html( $shortcodeAttr ) . '\"></span>';",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+          "kind": "ml_sink_slice",
+          "line": 5144
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-D55E01DEE156F44A",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.631939035857694,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 5243,
+        "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+        "granularity": "method",
+        "start_line": 5243,
+        "symbol": "WooBeWoo_PF_Woofilters.queryResults"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<p class=\"woocommerce-info\">' . esc_html__( 'No products were found matching your selection.', 'woo-product-filter' ) . '</p>';",
+          "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+          "kind": "ml_sink_slice",
+          "line": 5243
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-D71F1EB3CDA98F68",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6010243068935741,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 42,
+        "file_path": "modules/overview/views/class-woobewoo-pf-overview-view.php",
+        "granularity": "method",
+        "start_line": 42,
+        "symbol": "WooBeWoo_PF_Overview_View.showRestApiInfo"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "$api = $wpdb->get_var( \"SELECT 1 FROM {$wpdb->prefix}woocommerce_api_keys\" );",
+          "file_path": "modules/overview/views/class-woobewoo-pf-overview-view.php",
+          "kind": "ml_sink_slice",
+          "line": 42
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-DA5BC39BCDC90C6E",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6569299889895911,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 291,
+        "file_path": "classes/class-woobewoo-pf-html.php",
+        "granularity": "method",
+        "start_line": 291,
+        "symbol": "WooBeWoo_PF_Html.textarea"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<textarea name=\"' . esc_attr( $name ) . '\" ';",
+          "file_path": "classes/class-woobewoo-pf-html.php",
+          "kind": "ml_sink_slice",
+          "line": 291
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-DDA35E7F83DF17D0",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6845431239541734,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 691,
+        "file_path": "classes/class-woobewoo-pf-html.php",
+        "granularity": "method",
+        "start_line": 691,
+        "symbol": "WooBeWoo_PF_Html.formStart"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "echo '<form name=\"' . esc_attr( $name ) . '\" action=\"' . esc_attr( $params['action'] ) . '\" method=\"' . esc_attr( $params['method'] ) . '\" ';",
+          "file_path": "classes/class-woobewoo-pf-html.php",
+          "kind": "ml_sink_slice",
+          "line": 691
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-EC79340D6AC05567",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6428574080229568,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 53,
+        "file_path": "functions.php",
+        "granularity": "method",
+        "start_line": 53,
+        "symbol": "woobewoo_pf_import_class"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "$classFile = preg_replace( '/' . WPF_CODE . '/i', '', $classFile );",
+          "file_path": "functions.php",
+          "kind": "ml_sink_slice",
+          "line": 53
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-ECC1F52E996A58CE",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6348747674811506,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 83,
+        "file_path": "classes/class-woobewoo-pf-db.php",
+        "granularity": "method",
+        "start_line": 79,
+        "symbol": "WooBeWoo_PF_Db.query"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "return (\n\t\t$affected ?\n\t\t\t$wpdb->query( $wpdb->wpf_prepared_query ) : // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQ",
+          "file_path": "classes/class-woobewoo-pf-db.php",
+          "kind": "ml_sink_slice",
+          "line": 79
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-EFF7854405715740",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5950625771546636,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 137,
+        "file_path": "classes/class-woobewoo-pf-view.php",
+        "granularity": "method",
+        "start_line": 137,
+        "symbol": "WooBeWoo_PF_View.getInlineContent"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "return preg_replace( '/\\s+/', ' ', $this->getContent( $tpl ) );",
+          "file_path": "classes/class-woobewoo-pf-view.php",
+          "kind": "ml_sink_slice",
+          "line": 137
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-F7E42307556E904C",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v4_slice_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.5740703973526682,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "capabilities": [
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-116",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-400",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-502",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-601",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-74",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-862",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-918",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-94",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-116",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-400",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-502",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-601",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-74",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-862",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-918",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-94",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "file_path": "classes/class-woobewoo-pf-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-frame.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-frame.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-frame.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-installer.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-mod-Installer.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-module.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-module.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "functions.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "modules/options/class-woobewoo-pf-options.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "modules/woofilters/views/tpl/woofiltersEditTabFilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Dynamic include is unresolved",
+      "severity": "warning",
+      "stage": "index"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-dispatcher.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-frame.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-frame.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-frame.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-dispatcher.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/templates/class-woobewoo-pf-templates.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: get_user_by",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-dispatcher.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: apply_filters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Frame::_()->getModule( 'meta' )->getModel( 'meta_values' ).getMetaValueIds",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $modelMetaValues.getMetaValueIds",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $q.set",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $q.set",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $q.set",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: get_term_meta",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-dispatcher.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: get_term_by",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: get_terms",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: get_term_children",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-db.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-db.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-db.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: wp_parse_url",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: parse_str",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: preg_grep",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: reset",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: get_term_by",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: get_ancestors",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: array_unique",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: array_flip",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: array_intersect_key",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: array_intersect_key",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: current",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: array_flip",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: array_fill_keys",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: key_exists",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $this->getView().wpfGetFilteredPriceFromProductList",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $this->getView().wpfGetFilteredPriceFromProductList",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-db.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: self.prepareQuery",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $this.getTerms",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: parse_str",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $model.addWhere",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: ceil",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $res.addData",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $res.addData",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-csvgenerator.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-lang.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-errors.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-errors.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-req.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: map_deep",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-req.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: map_deep",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-req.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: self.sanitizeFiles",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-table.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/options/models/class-woobewoo-pf-modules-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-errors.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-field-adapter.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-field-adapter.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-field-adapter.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-field-adapter.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-field-adapter.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-field-adapter.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-field.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-field.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-field.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-frame.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-frame.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-frame.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-frame.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-frame.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-frame.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-frame.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-html.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-html.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-html.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-html.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-html.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-html.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-html.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-html.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-lang.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-lang.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-mod-Installer.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: plugin_basename",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-mod-Installer.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-mod-Installer.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-mod-Installer.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-mod-Installer.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-mod-Installer.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-mod-Installer.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-mod-Installer.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-mod-Installer.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-mod-Installer.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/models/class-woobewoo-pf-woofilters-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/models/class-woobewoo-pf-woofilters-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/models/class-woobewoo-pf-woofilters-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/models/class-woobewoo-pf-woofilters-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/options/class-woobewoo-pf-options.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/options/class-woobewoo-pf-options.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-req.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: map_deep",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-req.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: map_deep",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-req.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: self.sanitizeFiles",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-req.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: map_deep",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-req.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: array_pop",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: json_decode",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-req.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-req.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-req.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-req.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-req.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/options/views/class-woobewoo-pf-options-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-response.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-table.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-table.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-table.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-table.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-table.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-validator.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-validator.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-validator.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-validator.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "functions.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "functions.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "functions.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "functions.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "functions.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "functions.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "functions.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/admin_nav/class-woobewoo-pf-admin-nav.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/adminmenu/class-woobewoo-pf-adminmenu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/adminmenu/class-woobewoo-pf-adminmenu.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/class-woobewoo-pf-meta.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/class-woobewoo-pf-meta.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-keys-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-keys-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-keys-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-keys-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-values-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-values-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-values-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-values-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-values-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-values-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/meta/models/class-woobewoo-pf-meta-values-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/options/models/class-woobewoo-pf-options-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/options/class-woobewoo-pf-options.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/options/class-woobewoo-pf-options.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/options/models/class-woobewoo-pf-options-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/options/models/class-woobewoo-pf-options-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/overview/class-woobewoo-pf-overview-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Frame::_()->getModule( 'options' )->getModel().save",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/overview/class-woobewoo-pf-overview-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Frame::_()->getModule( 'options' )->getModel().save",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: stripcslashes",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $this.getDataFilterMetaKeys",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Frame::_()->getModule( 'woofilters' )->getView().renderHtml",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $res.setHtml",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $this->getModel( 'woofilters' ).save",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $this->getModule().getEditLink",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $res.addData",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $this->getModel( 'woofilters' ).getById",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: maybe_unserialize",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $res.addData",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $res.addData",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: wp_send_json_success",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $this->getModel( 'woofilters' ).save",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $this->getModule().getEditLink",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $res.addData",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $this->getModel( 'woofilters' ).getById",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: maybe_unserialize",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $res.addData",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $res.addData",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: array_column",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: array_search",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $this->getModule().exludeParentTems",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $this->getModule().exludeChildTems",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: array_column",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $module.addHiddenFilterQuery",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: array_column",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: array_search",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $module.addCustomOrder",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $module.addWooOptions",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: strstr",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: sanitize_title",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: sanitize_title",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: get_term_by",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: get_terms",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: wp_parse_url",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: parse_str",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.doAction",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $this->getModule().Iconic_Wssv_Query_Args",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: get_term_meta",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: get_term_by",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $module.getFilterTaxonomies",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $module.addBeforeFiltersFrontendArgs",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $module.getFilterExistsItems",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: get_terms",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.doAction",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.doAction",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: wc_get_template",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: remove_query_arg",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: ceil",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: paginate_links",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: _navigation_markup",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: paginate_links",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: wc_get_template",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: wc_get_template",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: wc_get_template",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: wc_get_template",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $res.addData",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $res.addData",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $res.addData",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $res.addData",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $this->getModule().getAttributeTerms",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: woobewoo_pf_json_encode_utf_normal",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $res.addData",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters-controller.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $res.addData",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: http_build_query",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: parse_str",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $query.set",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: wp_parse_url",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-db.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $this->getView().getEditTabContent",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $this->getView().renderHtml",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: apply_filters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "classes/class-woobewoo-pf-utils.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/models/class-woobewoo-pf-settings-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/models/class-woobewoo-pf-woofilters-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/models/class-woobewoo-pf-woofilters-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/models/class-woobewoo-pf-woofilters-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/models/class-woobewoo-pf-woofilters-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/models/class-woobewoo-pf-woofilters-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/models/class-woobewoo-pf-woofilters-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/models/class-woobewoo-pf-woofilters-model.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $this.assign",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: wp_parse_url",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: get_term_by",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: WooBeWoo_PF_Dispatcher.applyFilters",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters_widget/class-woobewoo-pf-woofilters-widget.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters_widget/elementor/class-woobewoo-pf-woofilters-elementor-widget.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters_widget/views/class-woobewoo-pf-woofilters-widget-view.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/admin_nav/views/tpl/adminNavBreadcrumbs.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/options/views/tpl/optionsAdminPage.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/options/views/tpl/optionsAdminPage.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/options/views/tpl/optionsSettingsTabContent.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/options/views/tpl/optionsSettingsTabContent.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/tpl/woofiltersEditTabElementorFilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/tpl/woofiltersEditTabFilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/tpl/woofiltersEditTabFilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/tpl/woofiltersEditTabFilters.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/tpl/woofiltersEditTabFiltersAttribute.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/tpl/woofiltersEditTabFiltersCustomField.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/tpl/woofiltersEditTabFiltersInStock.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/tpl/woofiltersEditTabFiltersPrice.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/tpl/woofiltersEditTabFiltersRating.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/tpl/woofiltersEditTabFiltersSortBy.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/tpl/woofiltersEditTabOptions.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/tpl/woofiltersEditTabOptions.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "modules/woofilters/views/tpl/woofiltersEditTabOptions.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    }
+  ],
+  "project": {
+    "name": "woo-product-filter",
+    "revision": null
+  },
+  "scan": {
+    "coverage": {
+      "detection": {
+        "php:CWE-79": 1,
+        "php:CWE-89": 12
+      },
+      "discovery": {
+        "discovered": {
+          "java": 0,
+          "php": 105
+        },
+        "excluded": []
+      },
+      "evaluation": "not_evaluated",
+      "semantic": {
+        "php": {
+          "indexed_functions": 900,
+          "parsed_files": 105,
+          "unresolved_diagnostics": 164
+        }
+      }
+    },
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "scan_id": "0284ad21b636bcbd",
+    "status": "completed_with_limits",
+    "tool_version": "0.1.0"
+  },
+  "schema_version": "2.0"
+}

@@ -1,0 +1,947 @@
+{
+  "schema_version": "1.0",
+  "source_scan": {
+    "schema_version": "2.0",
+    "scan_id": "5cb9ea8346b00b11"
+  },
+  "plans": [
+    {
+      "plan_id": "PLAN-065A6ED0611AE760",
+      "candidate_id": "CAND-065A6ED0611AE760",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The method collapscat_replace_newlines in collapscatlist.php performs string replacement for newlines without associated vulnerability patterns or evidence.",
+        "observed_facts": [
+          "The method collapscat_replace_newlines is defined in collapscatlist.php from line 366 to 371.",
+          "The method checks for newline and carriage return characters and replaces them using preg_replace."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "The input text processed by the function is treated as safe or validated elsewhere."
+        ],
+        "uncertainties": [
+          "Exact data flow into collapscat_replace_newlines is unknown."
+        ],
+        "missing_context": [
+          "Caller context and input sources for collapscat_replace_newlines."
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No entry context or target route provided in the untrusted input."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-0D90420DAFC9CBA0",
+      "candidate_id": "CAND-0D90420DAFC9CBA0",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-0D90420DAFC9CBA0: PlanValidationError: Test input does not match known parameter"
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-0D90420DAFC9CBA0: PlanValidationError: Test input does not match known parameter"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-158AA759E5B7ECAE",
+      "candidate_id": "CAND-158AA759E5B7ECAE",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The untrusted candidate contains a PHP function miscPosts in collapscatlist.php that uses extract on global options without explicit evidence of vulnerability or specific CWE hypotheses.",
+        "observed_facts": [
+          "The function miscPosts is defined in collapscatlist.php from line 66 to 103.",
+          "The function uses extract($options)."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "The $options variable may contain user-controlled or configurable values."
+        ],
+        "uncertainties": [
+          "It is uncertain whether extract($options) leads to variable overwrite or security issues without seeing the definition and origin of $options."
+        ],
+        "missing_context": [
+          "Definition and population of the $options variable."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No entry context available. Insufficient context to generate test cases."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-1FA575ACAA1F1A52",
+      "candidate_id": "CAND-1FA575ACAA1F1A52",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Analysis of the PHP function getSubPosts in collapscatlist.php shows no cited evidence or CWE hypotheses.",
+        "observed_facts": [
+          "The function getSubPosts is defined in collapscatlist.php between lines 127 and 170.",
+          "The provided excerpt shows the function signature and initial check for an array of posts."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "The code handles post categories and global variables."
+        ],
+        "uncertainties": [
+          "Complete control flow and data flow within getSubPosts are uncertain due to lack of full source evidence."
+        ],
+        "missing_context": [
+          "Full implementation details of getSubPosts",
+          "Usage of global variables and inputs"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No entry context or target provided."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-249CBEA622845885",
+      "candidate_id": "CAND-249CBEA622845885",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-249CBEA622845885: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-249CBEA622845885: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-30F109CCCC0563F2",
+      "candidate_id": "CAND-30F109CCCC0563F2",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-30F109CCCC0563F2: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-30F109CCCC0563F2: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-33E11BAC557E5C63",
+      "candidate_id": "CAND-33E11BAC557E5C63",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-33E11BAC557E5C63: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-33E11BAC557E5C63: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-387780FBD19C08F3",
+      "candidate_id": "CAND-387780FBD19C08F3",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-387780FBD19C08F3: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-387780FBD19C08F3: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-3DE756F6BDEB312B",
+      "candidate_id": "CAND-3DE756F6BDEB312B",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-3DE756F6BDEB312B: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-3DE756F6BDEB312B: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-4833B89DC43BA575",
+      "candidate_id": "CAND-4833B89DC43BA575",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-4833B89DC43BA575: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-4833B89DC43BA575: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-48F0564F9632331D",
+      "candidate_id": "CAND-48F0564F9632331D",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-48F0564F9632331D: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-48F0564F9632331D: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-6A46131AD0B62482",
+      "candidate_id": "CAND-6A46131AD0B62482",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-6A46131AD0B62482: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-6A46131AD0B62482: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-869503B6499BDBBA",
+      "candidate_id": "CAND-869503B6499BDBBA",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-869503B6499BDBBA: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-869503B6499BDBBA: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-AD2599728711DB84",
+      "candidate_id": "CAND-AD2599728711DB84",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-AD2599728711DB84: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-AD2599728711DB84: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-BF9D3DD6BBBDE25D",
+      "candidate_id": "CAND-BF9D3DD6BBBDE25D",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-BF9D3DD6BBBDE25D: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-BF9D3DD6BBBDE25D: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-C1C931DA6B2210A9",
+      "candidate_id": "CAND-C1C931DA6B2210A9",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-C1C931DA6B2210A9: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-C1C931DA6B2210A9: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-D53A0188C6323396",
+      "candidate_id": "CAND-D53A0188C6323396",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-D53A0188C6323396: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-D53A0188C6323396: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-D75BA9DDCD9D7F25",
+      "candidate_id": "CAND-D75BA9DDCD9D7F25",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-D75BA9DDCD9D7F25: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-D75BA9DDCD9D7F25: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-DAD91F1249A8B216",
+      "candidate_id": "CAND-DAD91F1249A8B216",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-DAD91F1249A8B216: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-DAD91F1249A8B216: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-EAB3923CF4DACDA7",
+      "candidate_id": "CAND-EAB3923CF4DACDA7",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-EAB3923CF4DACDA7: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-EAB3923CF4DACDA7: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-EDFA2CB42825D967",
+      "candidate_id": "CAND-EDFA2CB42825D967",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-EDFA2CB42825D967: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-EDFA2CB42825D967: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-F33D5346157FF474",
+      "candidate_id": "CAND-F33D5346157FF474",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-F33D5346157FF474: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-F33D5346157FF474: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-F58A58C3B79041F8",
+      "candidate_id": "CAND-F58A58C3B79041F8",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-F58A58C3B79041F8: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-F58A58C3B79041F8: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-FC549ED0D569F983",
+      "candidate_id": "CAND-FC549ED0D569F983",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-FC549ED0D569F983: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-FC549ED0D569F983: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-FE5BB8A9E8F6A26E",
+      "candidate_id": "CAND-FE5BB8A9E8F6A26E",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Planning deferred because request budget was exhausted; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-FE5BB8A9E8F6A26E: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+        ],
+        "missing_context": [
+          "request_budget_exhausted"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-FE5BB8A9E8F6A26E: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    }
+  ],
+  "diagnostics": [
+    "CAND-0D90420DAFC9CBA0: PlanValidationError: Test input does not match known parameter",
+    "CAND-249CBEA622845885: request_budget_exhausted: request_budget_exhausted: reached max_requests=15",
+    "CAND-30F109CCCC0563F2: request_budget_exhausted: request_budget_exhausted: reached max_requests=15",
+    "CAND-33E11BAC557E5C63: request_budget_exhausted: request_budget_exhausted: reached max_requests=15",
+    "CAND-387780FBD19C08F3: request_budget_exhausted: request_budget_exhausted: reached max_requests=15",
+    "CAND-3DE756F6BDEB312B: request_budget_exhausted: request_budget_exhausted: reached max_requests=15",
+    "CAND-4833B89DC43BA575: request_budget_exhausted: request_budget_exhausted: reached max_requests=15",
+    "CAND-48F0564F9632331D: request_budget_exhausted: request_budget_exhausted: reached max_requests=15",
+    "CAND-6A46131AD0B62482: request_budget_exhausted: request_budget_exhausted: reached max_requests=15",
+    "CAND-869503B6499BDBBA: request_budget_exhausted: request_budget_exhausted: reached max_requests=15",
+    "CAND-AD2599728711DB84: request_budget_exhausted: request_budget_exhausted: reached max_requests=15",
+    "CAND-BF9D3DD6BBBDE25D: request_budget_exhausted: request_budget_exhausted: reached max_requests=15",
+    "CAND-C1C931DA6B2210A9: request_budget_exhausted: request_budget_exhausted: reached max_requests=15",
+    "CAND-D53A0188C6323396: request_budget_exhausted: request_budget_exhausted: reached max_requests=15",
+    "CAND-D75BA9DDCD9D7F25: request_budget_exhausted: request_budget_exhausted: reached max_requests=15",
+    "CAND-DAD91F1249A8B216: request_budget_exhausted: request_budget_exhausted: reached max_requests=15",
+    "CAND-EAB3923CF4DACDA7: request_budget_exhausted: request_budget_exhausted: reached max_requests=15",
+    "CAND-EDFA2CB42825D967: request_budget_exhausted: request_budget_exhausted: reached max_requests=15",
+    "CAND-F33D5346157FF474: request_budget_exhausted: request_budget_exhausted: reached max_requests=15",
+    "CAND-F58A58C3B79041F8: request_budget_exhausted: request_budget_exhausted: reached max_requests=15",
+    "CAND-FC549ED0D569F983: request_budget_exhausted: request_budget_exhausted: reached max_requests=15",
+    "CAND-FE5BB8A9E8F6A26E: request_budget_exhausted: request_budget_exhausted: reached max_requests=15"
+  ]
+}

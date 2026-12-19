@@ -1,0 +1,310 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-b6e62ac690f7",
+  "source_plan_schema_version": "1.0",
+  "source_scan_id": "193c43579930d2c5",
+  "lab_id": "wp-mini-lab",
+  "execution_mode": "docker",
+  "status": "completed",
+  "started_at": "2026-12-14T15:21:07.478207Z",
+  "finished_at": "2026-12-14T15:21:12.564801Z",
+  "sandbox": {
+    "runtime": "docker",
+    "image_ref": "vuln-hybrid/wp-mini-lab:1.0",
+    "image_digest": "sha256:e0f6fb85049e5a00fdb51d25bcd4eda3d95d4eacbc36a5b39a2e4cfecdb161cf",
+    "lab_config_sha256": "9273f9fd6c158783f97a687eef31bdca91feed6a8b76b3fee6d7c39025859dbe"
+  },
+  "records": [
+    {
+      "plan_id": "PLAN-28086D909E3971AB",
+      "candidate_id": "CAND-28086D909E3971AB",
+      "test_id": "TEST-001",
+      "role": "baseline",
+      "sequence_index": 0,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/bookstore/v1/books/preview",
+        "parameter": "file"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 953.0000000086147,
+        "body_bytes": 14,
+        "body_sha256": "48ccd6c4782cb6d3408131d10950321aa7e29efd550e5fdde387e044389c786f",
+        "excerpt": "{\"content\":\"\"}",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-EF3944C819A840F9"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-28086D909E3971AB",
+      "candidate_id": "CAND-28086D909E3971AB",
+      "test_id": "TEST-002",
+      "role": "probe",
+      "sequence_index": 1,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/bookstore/v1/books/preview",
+        "parameter": "file"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 62.999999994644895,
+        "body_bytes": 14,
+        "body_sha256": "48ccd6c4782cb6d3408131d10950321aa7e29efd550e5fdde387e044389c786f",
+        "excerpt": "{\"content\":\"\"}",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-8E7C9C09DB3C080A"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-826C42C806618A8A",
+      "candidate_id": "CAND-826C42C806618A8A",
+      "test_id": "TEST-001",
+      "role": "baseline",
+      "sequence_index": 2,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "POST",
+        "path": "/wp-json/bookstore/v1/books/export",
+        "parameter": "format"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 32.00000000651926,
+        "body_bytes": 31,
+        "body_sha256": "7cdadac5f77bcaf8e09a5a7dc5148f39c51ab68e66fa3f0ad0aa2b386f097fcb",
+        "excerpt": "{\"output\":\"export-m2-marker\\n\"}",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-66AB69808E474751"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-826C42C806618A8A",
+      "candidate_id": "CAND-826C42C806618A8A",
+      "test_id": "TEST-002",
+      "role": "probe",
+      "sequence_index": 3,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "POST",
+        "path": "/wp-json/bookstore/v1/books/export",
+        "parameter": "format"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 15.999999974155799,
+        "body_bytes": 42,
+        "body_sha256": "e016f2fac5b8a36a5fa4e4fdd3cf5942b35c1569e9ba335bdd3907a18d9c3a86",
+        "excerpt": "{\"output\":\"export-m2-marker\\nm2-marker\\n\"}",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-943915A314573C97"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-9DFE2274AE4E29AC",
+      "candidate_id": "CAND-9DFE2274AE4E29AC",
+      "test_id": "TEST-001",
+      "role": "baseline",
+      "sequence_index": 4,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/bookstore/v1/books/review",
+        "parameter": "author"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 32.00000000651926,
+        "body_bytes": 51,
+        "body_sha256": "cbf0838b7c754438fc3fbb1fe4e214f8a6d58fc597420db63db905c97b41b2d7",
+        "excerpt": "<input type=\"text\" name=\"author\" value=\"m2-marker\">",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-A9D23D3E8B82884E"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-9DFE2274AE4E29AC",
+      "candidate_id": "CAND-9DFE2274AE4E29AC",
+      "test_id": "TEST-002",
+      "role": "probe",
+      "sequence_index": 5,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/bookstore/v1/books/review",
+        "parameter": "author"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 15.999999974155799,
+        "body_bytes": 51,
+        "body_sha256": "cbf0838b7c754438fc3fbb1fe4e214f8a6d58fc597420db63db905c97b41b2d7",
+        "excerpt": "<input type=\"text\" name=\"author\" value=\"m2-marker\">",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-1CF5E83BD9B40734"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-BF2580C3F46E8E58",
+      "candidate_id": "CAND-BF2580C3F46E8E58",
+      "test_id": "TEST-001",
+      "role": "baseline",
+      "sequence_index": 6,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/bookstore/v1/books/search",
+        "parameter": "q"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 46.999999991385266,
+        "body_bytes": 2,
+        "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "excerpt": "[]",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-21E549276708D24E"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-BF2580C3F46E8E58",
+      "candidate_id": "CAND-BF2580C3F46E8E58",
+      "test_id": "TEST-002",
+      "role": "probe",
+      "sequence_index": 7,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/bookstore/v1/books/search",
+        "parameter": "q"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 15.999999974155799,
+        "body_bytes": 2,
+        "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "excerpt": "[]",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-7864A4813D9F626B"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "LOG-EF3944C819A840F9",
+      "kind": "application_log",
+      "excerpt": "[Mon Dec 14 15:21:08.808170 2026] [mpm_prefork:notice] [pid 7:tid 7] AH00163: Apache/2.4.71 (Debian) configured -- resuming normal operations\n[Mon Dec 14 15:21:08.808262 2026] [core:notice] [pid 7:tid 7] AH00094: Command line: 'apache2 -D FOREGROUND'\n172.18.0.1 - - [14/Dec/2026:15:21:09 +0000] \"GET /health.php HTTP/1.1\" 200 206 \"-\" \"python-httpx/0.28.1\"\n[14-Dec-2026 15:21:10 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/books/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/plugins/bookstore-demo/includes/invoice-helper.php on line 13\n172.18.0.1 - - [14/Dec/2026:15:21:09 +0000] \"GET /wp-json/bookstore/v1/books/preview?[REDACTED] HTTP/1.1\" 200 545 \"-\" \"python-httpx/0.28.1\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-8E7C9C09DB3C080A",
+      "kind": "application_log",
+      "excerpt": "[Mon Dec 14 15:21:08.808170 2026] [mpm_prefork:notice] [pid 7:tid 7] AH00163: Apache/2.4.71 (Debian) configured -- resuming normal operations\n[Mon Dec 14 15:21:08.808262 2026] [core:notice] [pid 7:tid 7] AH00094: Command line: 'apache2 -D FOREGROUND'\n172.18.0.1 - - [14/Dec/2026:15:21:09 +0000] \"GET /health.php HTTP/1.1\" 200 206 \"-\" \"python-httpx/0.28.1\"\n[14-Dec-2026 15:21:10 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/books/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/plugins/bookstore-demo/includes/invoice-helper.php on line 13\n172.18.0.1 - - [14/Dec/2026:15:21:09 +0000] \"GET /wp-json/bookstore/v1/books/preview?[REDACTED] HTTP/1.1\" 200 545 \"-\" \"python-httpx/0.28.1\"\n[14-Dec-2026 15:21:10 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/books/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/plugins/bookstore-demo/includes/invoice-helper.php on line 13\n172.18.0.1 - - [14/Dec/2026:15:21:10 +0000] \"GET /wp-json/bookstore/v1/books/preview?[REDACTED] HTTP/1.1\" 200 544 \"-\" \"python-httpx/0.28.1\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-66AB69808E474751",
+      "kind": "application_log",
+      "excerpt": "[Mon Dec 14 15:21:08.808170 2026] [mpm_prefork:notice] [pid 7:tid 7] AH00163: Apache/2.4.71 (Debian) configured -- resuming normal operations\n[Mon Dec 14 15:21:08.808262 2026] [core:notice] [pid 7:tid 7] AH00094: Command line: 'apache2 -D FOREGROUND'\n172.18.0.1 - - [14/Dec/2026:15:21:09 +0000] \"GET /health.php HTTP/1.1\" 200 206 \"-\" \"python-httpx/0.28.1\"\n[14-Dec-2026 15:21:10 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/books/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/plugins/bookstore-demo/includes/invoice-helper.php on line 13\n172.18.0.1 - - [14/Dec/2026:15:21:09 +0000] \"GET /wp-json/bookstore/v1/books/preview?[REDACTED] HTTP/1.1\" 200 545 \"-\" \"python-httpx/0.28.1\"\n[14-Dec-2026 15:21:10 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/books/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/plugins/bookstore-demo/includes/invoice-helper.php on line 13\n172.18.0.1 - - [14/Dec/2026:15:21:10 +0000] \"GET /wp-json/bookstore/v1/books/preview?[REDACTED] HTTP/1.1\" 200 544 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [14/Dec/2026:15:21:10 +0000] \"POST /wp-json/bookstore/v1/books/export HTTP/1.1\" 200 549 \"-\" \"python-httpx/0.28.1\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-943915A314573C97",
+      "kind": "application_log",
+      "excerpt": "[Mon Dec 14 15:21:08.808170 2026] [mpm_prefork:notice] [pid 7:tid 7] AH00163: Apache/2.4.71 (Debian) configured -- resuming normal operations\n[Mon Dec 14 15:21:08.808262 2026] [core:notice] [pid 7:tid 7] AH00094: Command line: 'apache2 -D FOREGROUND'\n172.18.0.1 - - [14/Dec/2026:15:21:09 +0000] \"GET /health.php HTTP/1.1\" 200 206 \"-\" \"python-httpx/0.28.1\"\n[14-Dec-2026 15:21:10 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/books/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/plugins/bookstore-demo/includes/invoice-helper.php on line 13\n172.18.0.1 - - [14/Dec/2026:15:21:09 +0000] \"GET /wp-json/bookstore/v1/books/preview?[REDACTED] HTTP/1.1\" 200 545 \"-\" \"python-httpx/0.28.1\"\n[14-Dec-2026 15:21:10 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/books/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/plugins/bookstore-demo/includes/invoice-helper.php on line 13\n172.18.0.1 - - [14/Dec/2026:15:21:10 +0000] \"GET /wp-json/bookstore/v1/books/preview?[REDACTED] HTTP/1.1\" 200 544 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [14/Dec/2026:15:21:10 +0000] \"POST /wp-json/bookstore/v1/books/export HTTP/1.1\" 200 549 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [14/Dec/2026:15:21:10 +0000] \"POST /wp-json/bookstore/v1/books/export HTTP/1.1\" 200 559 \"-\" \"python-httpx/0.28.1\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-A9D23D3E8B82884E",
+      "kind": "application_log",
+      "excerpt": "[Mon Dec 14 15:21:08.808170 2026] [mpm_prefork:notice] [pid 7:tid 7] AH00163: Apache/2.4.71 (Debian) configured -- resuming normal operations\n[Mon Dec 14 15:21:08.808262 2026] [core:notice] [pid 7:tid 7] AH00094: Command line: 'apache2 -D FOREGROUND'\n172.18.0.1 - - [14/Dec/2026:15:21:09 +0000] \"GET /health.php HTTP/1.1\" 200 206 \"-\" \"python-httpx/0.28.1\"\n[14-Dec-2026 15:21:10 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/books/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/plugins/bookstore-demo/includes/invoice-helper.php on line 13\n172.18.0.1 - - [14/Dec/2026:15:21:09 +0000] \"GET /wp-json/bookstore/v1/books/preview?[REDACTED] HTTP/1.1\" 200 545 \"-\" \"python-httpx/0.28.1\"\n[14-Dec-2026 15:21:10 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/books/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/plugins/bookstore-demo/includes/invoice-helper.php on line 13\n172.18.0.1 - - [14/Dec/2026:15:21:10 +0000] \"GET /wp-json/bookstore/v1/books/preview?[REDACTED] HTTP/1.1\" 200 544 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [14/Dec/2026:15:21:10 +0000] \"POST /wp-json/bookstore/v1/books/export HTTP/1.1\" 200 549 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [14/Dec/2026:15:21:10 +0000] \"POST /wp-json/bookstore/v1/books/export HTTP/1.1\" 200 559 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [14/Dec/2026:15:21:11 +0000] \"GET /wp-json/bookstore/v1/books/review?[REDACTED] HTTP/1.1\" 200 549 \"-\" \"python-httpx/0.28.1\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-1CF5E83BD9B40734",
+      "kind": "application_log",
+      "excerpt": "[Mon Dec 14 15:21:08.808170 2026] [mpm_prefork:notice] [pid 7:tid 7] AH00163: Apache/2.4.71 (Debian) configured -- resuming normal operations\n[Mon Dec 14 15:21:08.808262 2026] [core:notice] [pid 7:tid 7] AH00094: Command line: 'apache2 -D FOREGROUND'\n172.18.0.1 - - [14/Dec/2026:15:21:09 +0000] \"GET /health.php HTTP/1.1\" 200 206 \"-\" \"python-httpx/0.28.1\"\n[14-Dec-2026 15:21:10 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/books/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/plugins/bookstore-demo/includes/invoice-helper.php on line 13\n172.18.0.1 - - [14/Dec/2026:15:21:09 +0000] \"GET /wp-json/bookstore/v1/books/preview?[REDACTED] HTTP/1.1\" 200 545 \"-\" \"python-httpx/0.28.1\"\n[14-Dec-2026 15:21:10 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/books/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/plugins/bookstore-demo/includes/invoice-helper.php on line 13\n172.18.0.1 - - [14/Dec/2026:15:21:10 +0000] \"GET /wp-json/bookstore/v1/books/preview?[REDACTED] HTTP/1.1\" 200 544 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [14/Dec/2026:15:21:10 +0000] \"POST /wp-json/bookstore/v1/books/export HTTP/1.1\" 200 549 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [14/Dec/2026:15:21:10 +0000] \"POST /wp-json/bookstore/v1/books/export HTTP/1.1\" 200 559 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [14/Dec/2026:15:21:11 +0000] \"GET /wp-json/bookstore/v1/books/review?[REDACTED] HTTP/1.1\" 200 549 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [14/Dec/2026:15:21:11 +0000] \"GET /wp-json/bookstore/v1/books/review?[REDACTED] HTTP/1.1\" 200 548 \"-\" \"python-httpx/0.28.1\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-21E549276708D24E",
+      "kind": "application_log",
+      "excerpt": "[Mon Dec [REDACTED]4 [REDACTED]5:2[REDACTED]:08.808[REDACTED]70 2026] [mpm_prefork:notice] [pid 7:tid 7] AH00[REDACTED]63: Apache/2.4.7[REDACTED] (Debian) configured -- resuming normal operations\n[Mon Dec [REDACTED]4 [REDACTED]5:2[REDACTED]:08.808262 2026] [core:notice] [pid 7:tid 7] AH00094: Command line: 'apache2 -D FOREGROUND'\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:09 +0000] \"GET /health.php HTTP/[REDACTED].[REDACTED]\" 200 206 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[[REDACTED]4-Dec-2026 [REDACTED]5:2[REDACTED]:[REDACTED]0 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/books/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/plugins/bookstore-demo/includes/invoice-helper.php on line [REDACTED]3\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:09 +0000] \"GET /wp-json/bookstore/v[REDACTED]/books/preview?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 545 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[[REDACTED]4-Dec-2026 [REDACTED]5:2[REDACTED]:[REDACTED]0 UTC] PHP Warning:  file_get_contents(/var/www/html/wp-content/uploads/books/[REDACTED]): Failed to open stream: No such file or directory in /var/www/html/wp-content/plugins/bookstore-demo/includes/invoice-helper.php on line [REDACTED]3\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]0 +0000] \"GET /wp-json/bookstore/v[REDACTED]/books/preview?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 544 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]0 +0000] \"POST /wp-json/bookstore/v[REDACTED]/books/export HTTP/[REDACTED].[REDACTED]\" 200 549 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED]0 +0000] \"POST /wp-json/bookstore/v[REDACTED]/books/export HTTP/[REDACTED].[REDACTED]\" 200 559 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED][REDACTED] +0000] \"GET /wp-json/bookstore/v[REDACTED]/books/review?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 549 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED][REDACTED] +0000] \"GET /wp-json/bookstore/v[REDACTED]/books/review?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 548 \"-\" \"python-httpx/0.28.[REDACTED]\"\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED][REDACTED] +0000] \"GET /wp-json/bookstore/v[REDACTED]/books/search?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 532 \"-\" \"python-httpx/0.28.[REDACTED]\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-7864A4813D9F626B",
+      "kind": "application_log",
+      "excerpt": "#[REDACTED] /var/www/html/wp-content/plugins/sqlite-database-integration/wp-includes/sqlite/class-wp-sqlite-db.php(679): WP_MySQL_On_SQLite->query('SELECT ID, post...', 5)\n#2 /var/www/html/wp-content/plugins/sqlite-database-integration/wp-includes/sqlite/class-wp-sqlite-db.php(599): WP_SQLite_DB->_do_query('SELECT ID, post...')\n#3 /var/www/html/wp-includes/class-wpdb.php(3245): WP_SQLite_DB->query('SELECT ID, post...')\n#4 /var/www/html/wp-content/plugins/bookstore-demo/includes/book-repository.php([REDACTED]5): wpdb->get_results('SELECT ID, post...')\n#5 /var/www/html/wp-content/plugins/bookstore-demo/bookstore-demo.php(54): bs_search_books('[REDACTED]')\n#6 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]495): bs_handle_search_books(Object(WP_REST_Request))\n#7 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php([REDACTED]293): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/bookstore/v[REDACTED]/b...', Array, NULL)\n#8 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php(489): WP_REST_Server->dispatch(Object(WP_REST_Request))\n#9 /var/www/html/wp-includes/rest-api.php(500): WP_REST_Server->serve_request('/bookstore/v[REDACTED]/b...')\n#[REDACTED]0 /var/www/html/wp-includes/class-wp-hook.php(369): rest_api_loaded(Object(WP))\n#[REDACTED][REDACTED] /var/www/html/wp-includes/class-wp-hook.php(393): WP_Hook->apply_filters('', Array)\n#[REDACTED]2 /var/www/html/wp-includes/plugin.php(576): WP_Hook->do_action(Array)\n#[REDACTED]3 /var/www/html/wp-includes/class-wp.php(4[REDACTED]7): do_action_ref_array('parse_request', Array)\n#[REDACTED]4 /var/www/html/wp-includes/class-wp.php([REDACTED]079): WP->parse_request('')\n#[REDACTED]5 /var/www/html/wp-includes/functions.php([REDACTED]383): WP->main('')\n#[REDACTED]6 /var/www/html/wp-blog-header.php([REDACTED]6): wp()\n#[REDACTED]7 /var/www/html/index.php([REDACTED]7): require('/var/www/html/w...')\n#[REDACTED]8 {main}</pre>\n for query SELECT ID, post_title FROM wp_posts WHERE post_title LIKE '%[REDACTED]%' made by require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, bs_handle_search_books, bs_search_books, WP_SQLite_DB->query, WP_SQLite_DB->print_error\n[REDACTED]72.[REDACTED]8.0.[REDACTED] - - [[REDACTED]4/Dec/2026:[REDACTED]5:2[REDACTED]:[REDACTED][REDACTED] +0000] \"GET /wp-json/bookstore/v[REDACTED]/books/search?[REDACTED] HTTP/[REDACTED].[REDACTED]\" 200 53[REDACTED] \"-\" \"python-httpx/0.28.[REDACTED]\"\n",
+      "truncated": false
+    }
+  ],
+  "errors": []
+}

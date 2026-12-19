@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-6c2d736e87cb",
+  "source_plan_schema_version": "1.0",
+  "source_scan_id": "567afa5a312395ff",
+  "lab_id": "php-mini-lab",
+  "execution_mode": "docker",
+  "status": "completed",
+  "started_at": "2026-12-13T08:59:41.043794Z",
+  "finished_at": "2026-12-13T08:59:41.043794Z",
+  "sandbox": {
+    "runtime": "none",
+    "image_ref": null,
+    "image_digest": null,
+    "lab_config_sha256": "eb8bc61a402b5fa70c385b98c8e7f52d7cc3cc25650b1b90a8bcc96ef728a957"
+  },
+  "records": [
+    {
+      "plan_id": "PLAN-B26053CD23EC1887",
+      "candidate_id": "CAND-B26053CD23EC1887",
+      "test_id": null,
+      "role": null,
+      "sequence_index": null,
+      "status": "skipped",
+      "reason_code": "needs_context",
+      "request": null,
+      "response": null,
+      "evidence_ids": [],
+      "source_evidence_ids": [],
+      "transport_error": null
+    }
+  ],
+  "evidence": [],
+  "errors": []
+}

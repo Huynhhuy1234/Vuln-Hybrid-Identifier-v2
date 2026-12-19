@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-6deb0de5cc13",
+  "source_plan_schema_version": "1.0",
+  "source_scan_id": "synthetic-scan-001",
+  "lab_id": "php-mini-lab",
+  "execution_mode": "dry_run",
+  "status": "completed",
+  "started_at": "2026-12-13T08:56:00.369862Z",
+  "finished_at": "2026-12-13T08:56:00.369862Z",
+  "sandbox": {
+    "runtime": "none",
+    "image_ref": null,
+    "image_digest": null,
+    "lab_config_sha256": "eb8bc61a402b5fa70c385b98c8e7f52d7cc3cc25650b1b90a8bcc96ef728a957"
+  },
+  "records": [
+    {
+      "plan_id": "PLAN-0000000000000001",
+      "candidate_id": "CAND-0000000000000001",
+      "test_id": "TEST-001",
+      "role": "baseline",
+      "sequence_index": 0,
+      "status": "skipped",
+      "reason_code": "dry_run",
+      "request": null,
+      "response": null,
+      "evidence_ids": [],
+      "source_evidence_ids": [
+        "ev-source"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-0000000000000001",
+      "candidate_id": "CAND-0000000000000001",
+      "test_id": "TEST-002",
+      "role": "probe",
+      "sequence_index": 1,
+      "status": "skipped",
+      "reason_code": "dry_run",
+      "request": null,
+      "response": null,
+      "evidence_ids": [],
+      "source_evidence_ids": [
+        "ev-sink"
+      ],
+      "transport_error": null
+    }
+  ],
+  "evidence": [],
+  "errors": []
+}

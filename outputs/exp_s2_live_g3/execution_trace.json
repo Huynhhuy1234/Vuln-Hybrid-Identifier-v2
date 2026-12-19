@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-188a6ef7d7c7",
+  "source_plan_schema_version": "1.0",
+  "source_scan_id": "193c43579930d2c5",
+  "lab_id": "wp-mini-lab",
+  "execution_mode": "docker",
+  "status": "completed",
+  "started_at": "2026-12-15T10:22:58.844051Z",
+  "finished_at": "2026-12-15T10:22:58.845560Z",
+  "sandbox": {
+    "runtime": "none",
+    "image_ref": null,
+    "image_digest": null,
+    "lab_config_sha256": "9273f9fd6c158783f97a687eef31bdca91feed6a8b76b3fee6d7c39025859dbe"
+  },
+  "records": [
+    {
+      "plan_id": "PLAN-28086D909E3971AB",
+      "candidate_id": "CAND-28086D909E3971AB",
+      "test_id": null,
+      "role": null,
+      "sequence_index": null,
+      "status": "skipped",
+      "reason_code": "unsupported",
+      "request": null,
+      "response": null,
+      "evidence_ids": [],
+      "source_evidence_ids": [],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-826C42C806618A8A",
+      "candidate_id": "CAND-826C42C806618A8A",
+      "test_id": null,
+      "role": null,
+      "sequence_index": null,
+      "status": "skipped",
+      "reason_code": "unsupported",
+      "request": null,
+      "response": null,
+      "evidence_ids": [],
+      "source_evidence_ids": [],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-9DFE2274AE4E29AC",
+      "candidate_id": "CAND-9DFE2274AE4E29AC",
+      "test_id": null,
+      "role": null,
+      "sequence_index": null,
+      "status": "skipped",
+      "reason_code": "unsupported",
+      "request": null,
+      "response": null,
+      "evidence_ids": [],
+      "source_evidence_ids": [],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-BF2580C3F46E8E58",
+      "candidate_id": "CAND-BF2580C3F46E8E58",
+      "test_id": null,
+      "role": null,
+      "sequence_index": null,
+      "status": "skipped",
+      "reason_code": "unsupported",
+      "request": null,
+      "response": null,
+      "evidence_ids": [],
+      "source_evidence_ids": [],
+      "transport_error": null
+    }
+  ],
+  "evidence": [],
+  "errors": []
+}

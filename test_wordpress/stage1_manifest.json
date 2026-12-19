@@ -1,0 +1,16 @@
+[
+  {"file": "tp_01_sqli.php", "group": "TP", "expected_vulnerable": true, "expected_cwe": "CWE-89", "route": "/wp-json/stage1/v1/tp-sqli", "method": "GET", "param": "id", "expected_m2_readiness": "ready"},
+  {"file": "tp_02_xss.php", "group": "TP", "expected_vulnerable": true, "expected_cwe": "CWE-79", "route": "/wp-json/stage1/v1/tp-xss", "method": "GET", "param": "name", "expected_m2_readiness": "ready"},
+  {"file": "tp_03_cmdi.php", "group": "TP", "expected_vulnerable": true, "expected_cwe": "CWE-78", "route": "/wp-json/stage1/v1/tp-cmdi", "method": "GET", "param": "target", "expected_m2_readiness": "ready"},
+  {"file": "tp_04_path_traversal.php", "group": "TP", "expected_vulnerable": true, "expected_cwe": "CWE-22", "route": "/wp-json/stage1/v1/tp-path", "method": "GET", "param": "file", "expected_m2_readiness": "ready"},
+  {"file": "hn_01_sqli_prepared.php", "group": "HN", "expected_vulnerable": false, "expected_cwe": "NONE", "route": "/wp-json/stage1/v1/hn-sqli", "method": "GET", "param": "id", "expected_m2_readiness": "none"},
+  {"file": "hn_02_xss_escaped.php", "group": "HN", "expected_vulnerable": false, "expected_cwe": "NONE", "route": "/wp-json/stage1/v1/hn-xss", "method": "GET", "param": "name", "expected_m2_readiness": "none"},
+  {"file": "hn_03_cmdi_allowlist.php", "group": "HN", "expected_vulnerable": false, "expected_cwe": "NONE", "route": "/wp-json/stage1/v1/hn-cmdi", "method": "GET", "param": "action", "expected_m2_readiness": "none"},
+  {"file": "hn_04_path_basename.php", "group": "HN", "expected_vulnerable": false, "expected_cwe": "NONE", "route": "/wp-json/stage1/v1/hn-path", "method": "GET", "param": "file", "expected_m2_readiness": "none"},
+  {"file": "sp_01_sqli_bad_prepare.php", "group": "SP", "expected_vulnerable": true, "expected_cwe": "CWE-89", "route": "/wp-json/stage1/v1/sp-sqli-prepare", "method": "GET", "param": "title", "expected_m2_readiness": "ready"},
+  {"file": "sp_02_xss_passthrough.php", "group": "SP", "expected_vulnerable": true, "expected_cwe": "CWE-79", "route": "/wp-json/stage1/v1/sp-xss-passthrough", "method": "GET", "param": "q", "expected_m2_readiness": "ready"},
+  {"file": "sp_03_xss_script_context.php", "group": "SP", "expected_vulnerable": true, "expected_cwe": "CWE-79", "route": "/wp-json/stage1/v1/sp-xss-script", "method": "GET", "param": "term", "expected_m2_readiness": "ready"},
+  {"file": "sp_04_sqli_request_any.php", "group": "SP", "expected_vulnerable": true, "expected_cwe": "CWE-89", "route": "/wp-json/stage1/v1/sp-sqli-any", "method": "ANY", "param": "item", "expected_m2_readiness": "ready"},
+  {"file": "edge_01_dynamic_dispatch.php", "group": "EDGE", "expected_vulnerable": true, "expected_cwe": "CWE-79", "route": "/wp-json/stage1/v1/edge-dynamic", "method": "GET", "param": "input", "expected_m2_readiness": "ready"},
+  {"file": "edge_02_non_rest_hook.php", "group": "EDGE", "expected_vulnerable": true, "expected_cwe": "CWE-79", "route": null, "method": "GET", "param": "notice", "expected_m2_readiness": "needs_context"}
+]

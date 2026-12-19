@@ -1,0 +1,2 @@
+id,dataset_source,cwe,label,source_path,vulnerable_file,function,start_line,end_line,ground_truth_origin,split,independence_verified,independence_evidence,notes
+FICTIONAL_001,FICTIONAL_EXAMPLE,CWE-79,vulnerable,fictional_001/fictional_001.php,fictional_001.php,example,4,4,FICTIONAL_LABEL,test,unknown,,Replace every field with verified real data

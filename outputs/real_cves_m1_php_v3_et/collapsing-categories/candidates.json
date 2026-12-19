@@ -1,0 +1,1015 @@
+{
+  "candidates": [
+    {
+      "analysis_status": "incomplete",
+      "anchor": {
+        "end_line": 495,
+        "file_path": "collapscatlist.php",
+        "granularity": "sink",
+        "start_line": 495,
+        "symbol": "get_collapscat_fromdb"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-89",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "{\n\t\t$wrapper_attributes = get_block_wrapper_attributes();\n\n\t\tinclude('collapsCatStyles.php');\n\t\t$html = '';\n\t\t$number = $attributes['blockId'];\n\t\t$instance = $a",
+          "file_path": "collapscat.php",
+          "kind": "source",
+          "line": 95
+        },
+        {
+          "expression": "$wpdb->get_results($postquery)",
+          "file_path": "collapscatlist.php",
+          "kind": "sink",
+          "line": 495
+        },
+        {
+          "expression": "$request->get_params()",
+          "file_path": "collapscat.php",
+          "kind": "source",
+          "line": 259
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-238DBACB2D5D8B05",
+      "language": "php",
+      "paths": [
+        {
+          "complete": false,
+          "steps": [
+            {
+              "expression": "{\n\t\t$wrapper_attributes = get_block_wrapper_attributes();\n\n\t\tinclude('collapsCatStyles.php');\n\t\t$html = '';\n\t\t$number = $attributes['blockId'];\n\t\t$instance = $a",
+              "file_path": "collapscat.php",
+              "kind": "source",
+              "line": 95
+            },
+            {
+              "expression": "collapsCat($instance, false, true )",
+              "file_path": "collapscat.php",
+              "kind": "call",
+              "line": 111
+            },
+            {
+              "expression": "get_collapscat_fromdb($args)",
+              "file_path": "collapscat.php",
+              "kind": "call",
+              "line": 223
+            },
+            {
+              "expression": "extract($options)",
+              "file_path": "collapscatlist.php",
+              "kind": "call",
+              "line": 419
+            },
+            {
+              "expression": "$wpdb->get_results($postquery)",
+              "file_path": "collapscatlist.php",
+              "kind": "sink",
+              "line": 495
+            }
+          ]
+        },
+        {
+          "complete": false,
+          "steps": [
+            {
+              "expression": "$request->get_params()",
+              "file_path": "collapscat.php",
+              "kind": "source",
+              "line": 259
+            },
+            {
+              "expression": "collapsCat( $parameters, $_COOKIE, false )",
+              "file_path": "collapscat.php",
+              "kind": "call",
+              "line": 260
+            },
+            {
+              "expression": "get_collapscat_fromdb($args)",
+              "file_path": "collapscat.php",
+              "kind": "call",
+              "line": 223
+            },
+            {
+              "expression": "extract($options)",
+              "file_path": "collapscatlist.php",
+              "kind": "call",
+              "line": 419
+            },
+            {
+              "expression": "$wpdb->get_results($postquery)",
+              "file_path": "collapscatlist.php",
+              "kind": "sink",
+              "line": 495
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-89"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": [
+        {
+          "expression": "$wpdb->get_results($postquery)",
+          "file_path": "collapscatlist.php",
+          "kind": "sink",
+          "line": 495,
+          "reason": "conditional_branch_guard"
+        }
+      ]
+    },
+    {
+      "analysis_status": "incomplete",
+      "anchor": {
+        "end_line": 554,
+        "file_path": "collapscatlist.php",
+        "granularity": "sink",
+        "start_line": 554,
+        "symbol": "get_collapscat_fromdb"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-79",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": null,
+      "evidence": [
+        {
+          "expression": "{\n\t\t$wrapper_attributes = get_block_wrapper_attributes();\n\n\t\tinclude('collapsCatStyles.php');\n\t\t$html = '';\n\t\t$number = $attributes['blockId'];\n\t\t$instance = $a",
+          "file_path": "collapscat.php",
+          "kind": "source",
+          "line": 95
+        },
+        {
+          "expression": "echo \"POST QUERY:\\n $postquery\\n\";",
+          "file_path": "collapscatlist.php",
+          "kind": "sink",
+          "line": 554
+        },
+        {
+          "expression": "$request->get_params()",
+          "file_path": "collapscat.php",
+          "kind": "source",
+          "line": 259
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-6BF060AD71CC8443",
+      "language": "php",
+      "paths": [
+        {
+          "complete": false,
+          "steps": [
+            {
+              "expression": "{\n\t\t$wrapper_attributes = get_block_wrapper_attributes();\n\n\t\tinclude('collapsCatStyles.php');\n\t\t$html = '';\n\t\t$number = $attributes['blockId'];\n\t\t$instance = $a",
+              "file_path": "collapscat.php",
+              "kind": "source",
+              "line": 95
+            },
+            {
+              "expression": "collapsCat($instance, false, true )",
+              "file_path": "collapscat.php",
+              "kind": "call",
+              "line": 111
+            },
+            {
+              "expression": "get_collapscat_fromdb($args)",
+              "file_path": "collapscat.php",
+              "kind": "call",
+              "line": 223
+            },
+            {
+              "expression": "extract($options)",
+              "file_path": "collapscatlist.php",
+              "kind": "call",
+              "line": 419
+            },
+            {
+              "expression": "echo \"POST QUERY:\\n $postquery\\n\";",
+              "file_path": "collapscatlist.php",
+              "kind": "sink",
+              "line": 554
+            }
+          ]
+        },
+        {
+          "complete": false,
+          "steps": [
+            {
+              "expression": "$request->get_params()",
+              "file_path": "collapscat.php",
+              "kind": "source",
+              "line": 259
+            },
+            {
+              "expression": "collapsCat( $parameters, $_COOKIE, false )",
+              "file_path": "collapscat.php",
+              "kind": "call",
+              "line": 260
+            },
+            {
+              "expression": "get_collapscat_fromdb($args)",
+              "file_path": "collapscat.php",
+              "kind": "call",
+              "line": 223
+            },
+            {
+              "expression": "extract($options)",
+              "file_path": "collapscatlist.php",
+              "kind": "call",
+              "line": 419
+            },
+            {
+              "expression": "echo \"POST QUERY:\\n $postquery\\n\";",
+              "file_path": "collapscatlist.php",
+              "kind": "sink",
+              "line": 554
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-79"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": [
+        {
+          "expression": "echo \"POST QUERY:\\n $postquery\\n\";",
+          "file_path": "collapscatlist.php",
+          "kind": "sink",
+          "line": 554,
+          "reason": "conditional_branch_guard"
+        }
+      ]
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 280,
+        "file_path": "collapscat.php",
+        "granularity": "method",
+        "start_line": 278,
+        "symbol": "collapsing_categories_set_script_translations"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-869503B6499BDBBA",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v3_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6889208178521581,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 275,
+        "file_path": "collapscat.php",
+        "granularity": "method",
+        "start_line": 270,
+        "symbol": "create_block_collapscat_block_init"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-AD2599728711DB84",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v3_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6842134107491536,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 52,
+        "file_path": "collapscat.php",
+        "granularity": "method",
+        "start_line": 49,
+        "symbol": "CollapsCat.init_textdomain"
+      },
+      "cwe_hypotheses": [],
+      "entry_context": null,
+      "evidence": [],
+      "fused_score": null,
+      "id": "CAND-BF9D3DD6BBBDE25D",
+      "language": "php",
+      "paths": [],
+      "provenance": [
+        {
+          "backend_id": "php-ml",
+          "backend_version": "0.1.0",
+          "model_id": "php-php_v3_et",
+          "rule_id": null
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-ml",
+          "calibrated": false,
+          "kind": "ml",
+          "score": 0.6510096064612666,
+          "score_type": "model_probability"
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "capabilities": [
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-116",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-400",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-502",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-601",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-74",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-862",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-918",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-94",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-116",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-400",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-502",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-601",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-74",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-862",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-918",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-94",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "file_path": "collapscat.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: preg_split",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: sanitize_title",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: preg_split",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: array_push",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: get_terms",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: get_category",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: get_categories",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: array_push",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: array_push",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: print_r",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: print_r",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscat.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscat.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscat.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscat.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscat.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscat.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscat.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Recursion or call-depth limit reached",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    },
+    {
+      "file_path": "collapscatlist.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Loop dataflow is conservatively incomplete",
+      "severity": "warning",
+      "stage": "analysis"
+    }
+  ],
+  "project": {
+    "name": "collapsing-categories",
+    "revision": null
+  },
+  "scan": {
+    "coverage": {
+      "detection": {
+        "php:CWE-79": 2,
+        "php:CWE-89": 2
+      },
+      "discovery": {
+        "discovered": {
+          "java": 0,
+          "php": 6
+        },
+        "excluded": [
+          {
+            "path": "build",
+            "reason": "ignored"
+          }
+        ]
+      },
+      "evaluation": "not_evaluated",
+      "semantic": {
+        "php": {
+          "indexed_functions": 25,
+          "parsed_files": 6,
+          "unresolved_diagnostics": 11
+        }
+      }
+    },
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "scan_id": "032fc11477315545",
+    "status": "completed_with_limits",
+    "tool_version": "0.1.0"
+  },
+  "schema_version": "2.0"
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "file": "includes/book-repository.php",
+    "function": "bs_search_books",
+    "expected_vulnerable": true,
+    "expected_cwe": "CWE-89",
+    "route": "/wp-json/bookstore/v1/books/search",
+    "method": "GET",
+    "param": "q",
+    "expected_m2_readiness": "ready"
+  },
+  {
+    "file": "includes/book-repository.php",
+    "function": "bs_get_book_detail",
+    "expected_vulnerable": false,
+    "expected_cwe": "NONE",
+    "route": "/wp-json/bookstore/v1/books/detail",
+    "method": "GET",
+    "param": "id",
+    "expected_m2_readiness": "none"
+  },
+  {
+    "file": "includes/review-renderer.php",
+    "function": "bs_render_review",
+    "expected_vulnerable": true,
+    "expected_cwe": "CWE-79",
+    "route": "/wp-json/bookstore/v1/books/review",
+    "method": "GET",
+    "param": "author",
+    "expected_m2_readiness": "ready"
+  },
+  {
+    "file": "includes/invoice-helper.php",
+    "function": "bs_read_book_preview",
+    "expected_vulnerable": true,
+    "expected_cwe": "CWE-22",
+    "route": "/wp-json/bookstore/v1/books/preview",
+    "method": "GET",
+    "param": "file",
+    "expected_m2_readiness": "ready"
+  },
+  {
+    "file": "includes/stock-exporter.php",
+    "function": "bs_export_stock",
+    "expected_vulnerable": true,
+    "expected_cwe": "CWE-78",
+    "route": "/wp-json/bookstore/v1/books/export",
+    "method": "POST",
+    "param": "format",
+    "expected_m2_readiness": "ready"
+  }
+]

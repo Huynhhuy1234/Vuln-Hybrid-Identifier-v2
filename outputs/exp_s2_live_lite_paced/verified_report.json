@@ -1,0 +1,177 @@
+{
+  "created_at": "2026-12-15T11:42:56.123325Z",
+  "findings": [
+    {
+      "candidate_id": "CAND-28086D909E3971AB",
+      "contradicting_evidence_ids": [],
+      "cwe_id": "CWE-22",
+      "evidence_strength": "none",
+      "missing_requirements": [
+        "truncated_capture"
+      ],
+      "observation_summary": {
+        "baseline_status": 200,
+        "body_hash_changed": null,
+        "elapsed_ms_delta": null,
+        "probe_status": 200,
+        "status_changed": null,
+        "truncated": true
+      },
+      "plan_id": "PLAN-28086D909E3971AB",
+      "rationale": [
+        "The available observations do not establish the CWE-specific violation."
+      ],
+      "reason_codes": [
+        "truncated_capture"
+      ],
+      "source_location": "includes/invoice-helper.php:13",
+      "supporting_evidence_ids": [
+        "LOG-8E7C9C09DB3C080A",
+        "LOG-EF3944C819A840F9"
+      ],
+      "test_ids": [
+        "TEST-001",
+        "TEST-002"
+      ],
+      "verdict": "inconclusive"
+    },
+    {
+      "candidate_id": "CAND-826C42C806618A8A",
+      "contradicting_evidence_ids": [],
+      "cwe_id": "CWE-78",
+      "evidence_strength": "none",
+      "missing_requirements": [
+        "truncated_capture"
+      ],
+      "observation_summary": {
+        "baseline_status": 200,
+        "body_hash_changed": null,
+        "elapsed_ms_delta": null,
+        "probe_status": 200,
+        "status_changed": null,
+        "truncated": true
+      },
+      "plan_id": "PLAN-826C42C806618A8A",
+      "rationale": [
+        "The available observations do not establish the CWE-specific violation."
+      ],
+      "reason_codes": [
+        "truncated_capture"
+      ],
+      "source_location": "includes/stock-exporter.php:13",
+      "supporting_evidence_ids": [
+        "LOG-47CB32C0FE33A091",
+        "LOG-66AB69808E474751",
+        "LOG-943915A314573C97"
+      ],
+      "test_ids": [
+        "TEST-001",
+        "TEST-002",
+        "TEST-003"
+      ],
+      "verdict": "inconclusive"
+    },
+    {
+      "candidate_id": "CAND-9DFE2274AE4E29AC",
+      "contradicting_evidence_ids": [],
+      "cwe_id": "CWE-79",
+      "evidence_strength": "none",
+      "missing_requirements": [
+        "truncated_capture"
+      ],
+      "observation_summary": {
+        "baseline_status": 200,
+        "body_hash_changed": null,
+        "elapsed_ms_delta": null,
+        "probe_status": 200,
+        "status_changed": null,
+        "truncated": true
+      },
+      "plan_id": "PLAN-9DFE2274AE4E29AC",
+      "rationale": [
+        "The available observations do not establish the CWE-specific violation."
+      ],
+      "reason_codes": [
+        "truncated_capture"
+      ],
+      "source_location": "includes/review-renderer.php:17",
+      "supporting_evidence_ids": [
+        "LOG-CD0FE6A55DDE19A4",
+        "LOG-F721C04378BF1E76"
+      ],
+      "test_ids": [
+        "TEST-001",
+        "TEST-002"
+      ],
+      "verdict": "inconclusive"
+    },
+    {
+      "candidate_id": "CAND-BF2580C3F46E8E58",
+      "contradicting_evidence_ids": [],
+      "cwe_id": "CWE-89",
+      "evidence_strength": "none",
+      "missing_requirements": [
+        "truncated_capture"
+      ],
+      "observation_summary": {
+        "baseline_status": 200,
+        "body_hash_changed": null,
+        "elapsed_ms_delta": null,
+        "probe_status": 200,
+        "status_changed": null,
+        "truncated": true
+      },
+      "plan_id": "PLAN-BF2580C3F46E8E58",
+      "rationale": [
+        "The available observations do not establish the CWE-specific violation."
+      ],
+      "reason_codes": [
+        "truncated_capture"
+      ],
+      "source_location": "includes/book-repository.php:15",
+      "supporting_evidence_ids": [
+        "LOG-5258BA25694EC7A2",
+        "LOG-76E1ADC95D119877",
+        "LOG-AD0C6AF837B83F4F"
+      ],
+      "test_ids": [
+        "TEST-001",
+        "TEST-002",
+        "TEST-003"
+      ],
+      "verdict": "inconclusive"
+    }
+  ],
+  "limitations": [
+    "Module 3 has no trusted CWE-specific browser, database, process or file oracle.",
+    "HTTP and application log observations alone cannot establish verification.",
+    "Module 3 runtime metadata has no independent lab attestation."
+  ],
+  "schema_version": "1.0",
+  "source": {
+    "execution_mode": "docker",
+    "image_id": "sha256:e0f6fb85049e5a00fdb51d25bcd4eda3d95d4eacbc36a5b39a2e4cfecdb161cf",
+    "input_file_sha256": {
+      "candidates": "186b1ca1c233a57aca84c9205163a781b8739cf4f9c88760340361d0dc086279",
+      "plans": "509967b81f24ff4be14fb5fa94d2f2cfa576bfe1ab45c58fe1a17f0b73ab92b8",
+      "traces": "51aab96d26a198b8dd9c2973c3ab5b7679b1b449802d43099181991c246b2231"
+    },
+    "lab_id": "wp-mini-lab",
+    "provenance_class": "unknown",
+    "source_execution_run_id": "run-dd704738c8f1",
+    "source_scan_id": "193c43579930d2c5",
+    "source_schema_versions": {
+      "candidates": "2.0",
+      "plans": "1.0",
+      "traces": "1.0"
+    }
+  },
+  "summary": {
+    "error": 0,
+    "inconclusive": 4,
+    "not_reproduced": 0,
+    "not_tested": 0,
+    "verified": 0
+  },
+  "verification_run_id": "VER-98250CFC564FE8E7"
+}

@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-497e246b4301",
+  "source_plan_schema_version": "1.0",
+  "source_scan_id": "ddaaed20dbe16e72",
+  "lab_id": "wp-plugin-lab",
+  "execution_mode": "docker",
+  "status": "completed",
+  "started_at": "2026-12-17T05:57:38.929404Z",
+  "finished_at": "2026-12-17T05:57:45.973413Z",
+  "sandbox": {
+    "runtime": "docker",
+    "image_ref": "vuln-hybrid/wp-plugin-lab:1.0",
+    "image_digest": "sha256:ab65cdc08789699b07478e84d2f0682bd94146af9d9ce788d28133a112d1de4d",
+    "lab_config_sha256": "cd9f9d792c8d03791d21151dea84ee34efb68b33ac934e806ba3422c15fc747a",
+    "mounted_source_sha256": "09c2610f134d728a9a08748a7c88071113147dc5a64f8d8deef435acc4346130",
+    "isolation_boundary": "container_namespace_hardened_not_absolute"
+  },
+  "records": [
+    {
+      "plan_id": "PLAN-238DBACB2D5D8B05",
+      "candidate_id": "CAND-238DBACB2D5D8B05",
+      "test_id": "TEST-001",
+      "role": "baseline",
+      "sequence_index": 0,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/collapsing-categories/v1/get/",
+        "parameter": "taxonomy"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 1125.0,
+        "body_bytes": 3476,
+        "body_sha256": "c06ea54cef7db17a556e55c89ec9a35c89df9a0e41843894408f39c571178cff",
+        "excerpt": "[\"      <li class='collapsing-categories expandable'><span class='collapsing-categories expand'><span class='sym'>&#x25BA;<\\/span><\\/span><a href='http:\\/\\/127.0.0.1:63232\\/category\\/engineering\\/' title=\\\"View all posts filed under Engineering\\\">Engineering<\\/a> (1)\\n     <div id='collapsCat-3-0' style=\\\"display:none\\\">\\n        <\\/div> <!--there -->\\n      <\\/li> <!-- ending category -->\\n      <li class='collapsing-categories expandable'><span class='collapsing-categories expand'><span class='sym'>&#x25BA;<\\/span><\\/span><a href='http:\\/\\/127.0.0.1:63232\\/category\\/security\\/' title=\\\"View all posts filed under Security\\\">Security<\\/a> (1)\\n     <div id='collapsCat-2-0' style=\\\"display:none\\\">\\n        <\\/div> <!--there -->\\n      <\\/li> <!-- ending category -->\\n      <li class='collapsing-categories expandable'><span class='collapsing-categories expand'><span class='sym'>&#x25BA;<\\/span><\\/span><a href='http:\\/\\/127.0.0.1:63232\\/category\\/tutorials\\/' title=\\\"View all posts filed under Tutorials\\\">Tutorials<\\/a> (1)\\n     <div id='collapsCat-4-0' style=\\\"display:none\\\">\\n        <\\/div> <!--there -->\\n      <\\/li> <!-- ending category -->\\n      <li class='collapsing-categories expandable'><span class='collapsing-categories expand'><span class='sym'>&#x25BA;<\\/span><\\/span><a href='http:\\/\\/127.0.0.1:63232\\/category\\/uncategorized\\/' title=\\\"View all posts filed under Uncategorized\\\">Uncategorized<\\/a> (1)\\n     <div id='collapsCat-1-0' style=\\\"display:none\\\">\\n        <\\/div> <!--there -->\\n      <\\/li> <!-- ending category -->\\n\",{\"3\":[{\"ID\":5,\"slug\":\"engineering\",\"date\":\"2026-12-16\",\"post_status\":\"publish\",\"post_type\":\"post\",\"post_date\":\"2026-12-16 13:21:40\",\"post_author\":\"1\",\"post_title\":\"Clean Systems Architecture\",\"post_name\":\"clean-systems-architecture\",\"name\":\"Engineering\",\"object_id\":\"5\",\"term_id\":\"3\",\"filter\":\"raw\"}],\"1\":[{\"ID\":1,\"slug\":\"uncategorized\",\"date\":\"2026-12-16\",\"post_status\":\"publish\",\"post_type\":\"post\",\"post_date\":\"2026-12-16 13:21:40\",\"post_author\":\"1\",\"post_title\":\"Hello world!\",\"post_name\":\"hello-world\",\"name\":\"Uncategorized\",\"object_id\":\"1\",\"term_id\":\"1\",\"filter\":\"raw\"}],\"4\":[{\"ID\":6,\"slug\":\"tutorials\",\"date\":\"2026-12-16\",\"post_status\":\"publish\",\"post_type\":\"post\",\"post_date\":\"2026-12-16 13:21:40\",\"post_author\":\"1\",\"post_title\":\"Plugin Integration Guide\",\"post_name\":\"plugin-integration-guide\",\"name\":\"Tutorials\",\"object_id\":\"6\",\"term_id\":\"4\",\"filter\":\"raw\"}],\"2\":[{\"ID\":4,\"slug\":\"security\",\"date\":\"2026-12-16\",\"post_status\":\"publish\",\"post_type\":\"post\",\"post_date\":\"2026-12-16 13:21:40\",\"post_author\":\"1\",\"post_title\":\"Web Security Basics\",\"post_name\":\"web-security-basics\",\"name\":\"Security\",\"object_id\":\"4\",\"term_id\":\"2\",\"filter\":\"raw\"}]},{\"collapsCat-3-0\":\"<ul><li class='collapsing-categories item'><a href='http:\\/\\/127.0.0.1:63232\\/clean-systems-architecture\\/' title='Clean Systems Architecture'>Clean Systems Architecture<\\/a><\\/li>\\n<\\/ul>\",\"collapsCat-2-0\":\"<ul><li class='collapsing-categories item'><a href='http:\\/\\/127.0.0.1:63232\\/web-security-basics\\/' title='Web Security Basics'>Web Security Basics<\\/a><\\/li>\\n<\\/ul>\",\"collapsCat-4-0\":\"<ul><li class='collapsing-categories item'><a href='http:\\/\\/127.0.0.1:63232\\/plugin-integration-guide\\/' title='Plugin Integration Guide'>Plugin Integration Guide<\\/a><\\/li>\\n<\\/ul>\",\"collapsCat-1-0\":\"<ul><li class='collapsing-categories item'><a href='http:\\/\\/127.0.0.1:63232\\/hello-world\\/' title='Hello world!'>Hello world!<\\/a><\\/li>\\n<\\/ul>\"}]",
+        "truncated": false,
+        "content_type": "application/json; charset=UTF-8"
+      },
+      "evidence_ids": [
+        "LOG-7B557B7D65A5555C"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002",
+        "ev-003"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-238DBACB2D5D8B05",
+      "candidate_id": "CAND-238DBACB2D5D8B05",
+      "test_id": "TEST-002",
+      "role": "probe",
+      "sequence_index": 1,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/collapsing-categories/v1/get/",
+        "parameter": "taxonomy"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 31.000000017229468,
+        "body_bytes": 10,
+        "body_sha256": "8e13a48c43498730edd32a48e546ae81a45a685d24213ca717034ba022fcb88d",
+        "excerpt": "[\"\",[],[]]",
+        "truncated": false,
+        "content_type": "application/json; charset=UTF-8"
+      },
+      "evidence_ids": [],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002",
+        "ev-003"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-238DBACB2D5D8B05",
+      "candidate_id": "CAND-238DBACB2D5D8B05",
+      "test_id": "TEST-003",
+      "role": "probe",
+      "sequence_index": 2,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/collapsing-categories/v1/get/",
+        "parameter": "taxonomy"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 32.00000000651926,
+        "body_bytes": 10,
+        "body_sha256": "8e13a48c43498730edd32a48e546ae81a45a685d24213ca717034ba022fcb88d",
+        "excerpt": "[\"\",[],[]]",
+        "truncated": false,
+        "content_type": "application/json; charset=UTF-8"
+      },
+      "evidence_ids": [],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002",
+        "ev-003"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-6BF060AD71CC8443",
+      "candidate_id": "CAND-6BF060AD71CC8443",
+      "test_id": "TEST-001",
+      "role": "baseline",
+      "sequence_index": 3,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/collapsing-categories/v1/get/",
+        "parameter": "taxonomy"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 47.0000000204891,
+        "body_bytes": 3476,
+        "body_sha256": "c06ea54cef7db17a556e55c89ec9a35c89df9a0e41843894408f39c571178cff",
+        "excerpt": "[\"      <li class='collapsing-categories expandable'><span class='collapsing-categories expand'><span class='sym'>&#x25BA;<\\/span><\\/span><a href='http:\\/\\/127.0.0.1:63232\\/category\\/engineering\\/' title=\\\"View all posts filed under Engineering\\\">Engineering<\\/a> (1)\\n     <div id='collapsCat-3-0' style=\\\"display:none\\\">\\n        <\\/div> <!--there -->\\n      <\\/li> <!-- ending category -->\\n      <li class='collapsing-categories expandable'><span class='collapsing-categories expand'><span class='sym'>&#x25BA;<\\/span><\\/span><a href='http:\\/\\/127.0.0.1:63232\\/category\\/security\\/' title=\\\"View all posts filed under Security\\\">Security<\\/a> (1)\\n     <div id='collapsCat-2-0' style=\\\"display:none\\\">\\n        <\\/div> <!--there -->\\n      <\\/li> <!-- ending category -->\\n      <li class='collapsing-categories expandable'><span class='collapsing-categories expand'><span class='sym'>&#x25BA;<\\/span><\\/span><a href='http:\\/\\/127.0.0.1:63232\\/category\\/tutorials\\/' title=\\\"View all posts filed under Tutorials\\\">Tutorials<\\/a> (1)\\n     <div id='collapsCat-4-0' style=\\\"display:none\\\">\\n        <\\/div> <!--there -->\\n      <\\/li> <!-- ending category -->\\n      <li class='collapsing-categories expandable'><span class='collapsing-categories expand'><span class='sym'>&#x25BA;<\\/span><\\/span><a href='http:\\/\\/127.0.0.1:63232\\/category\\/uncategorized\\/' title=\\\"View all posts filed under Uncategorized\\\">Uncategorized<\\/a> (1)\\n     <div id='collapsCat-1-0' style=\\\"display:none\\\">\\n        <\\/div> <!--there -->\\n      <\\/li> <!-- ending category -->\\n\",{\"3\":[{\"ID\":5,\"slug\":\"engineering\",\"date\":\"2026-12-16\",\"post_status\":\"publish\",\"post_type\":\"post\",\"post_date\":\"2026-12-16 13:21:40\",\"post_author\":\"1\",\"post_title\":\"Clean Systems Architecture\",\"post_name\":\"clean-systems-architecture\",\"name\":\"Engineering\",\"object_id\":\"5\",\"term_id\":\"3\",\"filter\":\"raw\"}],\"1\":[{\"ID\":1,\"slug\":\"uncategorized\",\"date\":\"2026-12-16\",\"post_status\":\"publish\",\"post_type\":\"post\",\"post_date\":\"2026-12-16 13:21:40\",\"post_author\":\"1\",\"post_title\":\"Hello world!\",\"post_name\":\"hello-world\",\"name\":\"Uncategorized\",\"object_id\":\"1\",\"term_id\":\"1\",\"filter\":\"raw\"}],\"4\":[{\"ID\":6,\"slug\":\"tutorials\",\"date\":\"2026-12-16\",\"post_status\":\"publish\",\"post_type\":\"post\",\"post_date\":\"2026-12-16 13:21:40\",\"post_author\":\"1\",\"post_title\":\"Plugin Integration Guide\",\"post_name\":\"plugin-integration-guide\",\"name\":\"Tutorials\",\"object_id\":\"6\",\"term_id\":\"4\",\"filter\":\"raw\"}],\"2\":[{\"ID\":4,\"slug\":\"security\",\"date\":\"2026-12-16\",\"post_status\":\"publish\",\"post_type\":\"post\",\"post_date\":\"2026-12-16 13:21:40\",\"post_author\":\"1\",\"post_title\":\"Web Security Basics\",\"post_name\":\"web-security-basics\",\"name\":\"Security\",\"object_id\":\"4\",\"term_id\":\"2\",\"filter\":\"raw\"}]},{\"collapsCat-3-0\":\"<ul><li class='collapsing-categories item'><a href='http:\\/\\/127.0.0.1:63232\\/clean-systems-architecture\\/' title='Clean Systems Architecture'>Clean Systems Architecture<\\/a><\\/li>\\n<\\/ul>\",\"collapsCat-2-0\":\"<ul><li class='collapsing-categories item'><a href='http:\\/\\/127.0.0.1:63232\\/web-security-basics\\/' title='Web Security Basics'>Web Security Basics<\\/a><\\/li>\\n<\\/ul>\",\"collapsCat-4-0\":\"<ul><li class='collapsing-categories item'><a href='http:\\/\\/127.0.0.1:63232\\/plugin-integration-guide\\/' title='Plugin Integration Guide'>Plugin Integration Guide<\\/a><\\/li>\\n<\\/ul>\",\"collapsCat-1-0\":\"<ul><li class='collapsing-categories item'><a href='http:\\/\\/127.0.0.1:63232\\/hello-world\\/' title='Hello world!'>Hello world!<\\/a><\\/li>\\n<\\/ul>\"}]",
+        "truncated": false,
+        "content_type": "application/json; charset=UTF-8"
+      },
+      "evidence_ids": [
+        "LOG-8F925C7A41941D48"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002",
+        "ev-003"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-6BF060AD71CC8443",
+      "candidate_id": "CAND-6BF060AD71CC8443",
+      "test_id": "TEST-002",
+      "role": "probe",
+      "sequence_index": 4,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/collapsing-categories/v1/get/",
+        "parameter": "taxonomy"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 47.0000000204891,
+        "body_bytes": 10,
+        "body_sha256": "8e13a48c43498730edd32a48e546ae81a45a685d24213ca717034ba022fcb88d",
+        "excerpt": "[\"\",[],[]]",
+        "truncated": false,
+        "content_type": "application/json; charset=UTF-8"
+      },
+      "evidence_ids": [
+        "LOG-41F6EE4E2FFE8268"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002",
+        "ev-003"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-C9A4E52B1C3D561B",
+      "candidate_id": "CAND-C9A4E52B1C3D561B",
+      "test_id": null,
+      "role": null,
+      "sequence_index": null,
+      "status": "skipped",
+      "reason_code": "needs_context",
+      "request": null,
+      "response": null,
+      "evidence_ids": [],
+      "source_evidence_ids": [],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-D1AFF86CC10611A5",
+      "candidate_id": "CAND-D1AFF86CC10611A5",
+      "test_id": null,
+      "role": null,
+      "sequence_index": null,
+      "status": "skipped",
+      "reason_code": "needs_context",
+      "request": null,
+      "response": null,
+      "evidence_ids": [],
+      "source_evidence_ids": [],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-EBFF03B3A082D781",
+      "candidate_id": "CAND-EBFF03B3A082D781",
+      "test_id": null,
+      "role": null,
+      "sequence_index": null,
+      "status": "skipped",
+      "reason_code": "needs_context",
+      "request": null,
+      "response": null,
+      "evidence_ids": [],
+      "source_evidence_ids": [],
+      "transport_error": null
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "LOG-7B557B7D65A5555C",
+      "kind": "application_log",
+      "excerpt": "GET /wp-json/collapsing-categories/v1/get/ 200\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-8F925C7A41941D48",
+      "kind": "application_log",
+      "excerpt": "GET /wp-json/collapsing-categories/v1/get/ 200\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-41F6EE4E2FFE8268",
+      "kind": "application_log",
+      "excerpt": "GET /wp-json/collapsing-categories/v1/get/ 200\nGET /wp-json/collapsing-categories/v1/get/ 200\n",
+      "truncated": false
+    }
+  ],
+  "errors": []
+}

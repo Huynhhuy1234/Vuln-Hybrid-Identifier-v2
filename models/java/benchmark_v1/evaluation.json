@@ -1,0 +1,541 @@
+{
+  "language": "java",
+  "dataset": {
+    "language": "java",
+    "csv": "D:\\Vuln-Hybrid-Identifier-v2\\data\\java\\expectedresults.csv",
+    "header": [
+      "# test name",
+      " category",
+      " real vulnerability",
+      " cwe",
+      " Benchmark version: 1.2",
+      " 2016-06-1"
+    ],
+    "source_files": 2740,
+    "label_records": 2740,
+    "valid_samples": 2740,
+    "excluded_samples": 0,
+    "excluded_reasons": {},
+    "unlabeled_source_files": 0,
+    "cwe_counts": {
+      "CWE-22": 268,
+      "CWE-327": 246,
+      "CWE-328": 236,
+      "CWE-330": 493,
+      "CWE-501": 126,
+      "CWE-614": 67,
+      "CWE-643": 35,
+      "CWE-78": 251,
+      "CWE-79": 455,
+      "CWE-89": 504,
+      "CWE-90": 59
+    },
+    "multiple_files_per_case": 0,
+    "cwe_distribution": {
+      "CWE-22": {
+        "safe": 135,
+        "vulnerable": 133
+      },
+      "CWE-327": {
+        "safe": 116,
+        "vulnerable": 130
+      },
+      "CWE-328": {
+        "safe": 107,
+        "vulnerable": 129
+      },
+      "CWE-330": {
+        "safe": 275,
+        "vulnerable": 218
+      },
+      "CWE-501": {
+        "safe": 43,
+        "vulnerable": 83
+      },
+      "CWE-614": {
+        "safe": 31,
+        "vulnerable": 36
+      },
+      "CWE-643": {
+        "safe": 20,
+        "vulnerable": 15
+      },
+      "CWE-78": {
+        "safe": 125,
+        "vulnerable": 126
+      },
+      "CWE-79": {
+        "safe": 209,
+        "vulnerable": 246
+      },
+      "CWE-89": {
+        "safe": 232,
+        "vulnerable": 272
+      },
+      "CWE-90": {
+        "safe": 32,
+        "vulnerable": 27
+      }
+    },
+    "structural_duplicate_groups": 46,
+    "structural_duplicate_samples": 92,
+    "conflicting_structural_groups": 14
+  },
+  "split": {
+    "train": {
+      "samples": 1919,
+      "safe": 943,
+      "vulnerable": 976
+    },
+    "validation": {
+      "samples": 413,
+      "safe": 182,
+      "vulnerable": 231
+    },
+    "test": {
+      "samples": 408,
+      "safe": 200,
+      "vulnerable": 208
+    }
+  },
+  "split_manifest": "reports\\module1_ml\\java_split_manifest.csv",
+  "split_sha256": "1532994eccf72fa03084dd0b0026012301d94455dd8f8fd4d2b15010cc640ae2",
+  "dataset_sha256": "1809f6a690c6cf7dd6685df6ebe2eef8fe3ca93d19a7ca0ce45987ca4f5d78e1",
+  "feature_schema": "ast-node-ngram-v2",
+  "vocabulary_size": 1153,
+  "vocabulary_limit": 2500,
+  "best_hyperparameters": {
+    "n_estimators": 40,
+    "max_depth": 12,
+    "min_samples_split": 4,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt",
+    "class_weight": null
+  },
+  "threshold": 0.35,
+  "validation": {
+    "precision": 0.7705479452054794,
+    "recall": 0.974025974025974,
+    "f1": 0.8604206500956023,
+    "f1_micro": 0.8232445520581114,
+    "f1_macro": 0.8097482788431807,
+    "mcc": 0.6609282279335288,
+    "confusion_matrix": [
+      [
+        115,
+        67
+      ],
+      [
+        6,
+        225
+      ]
+    ],
+    "support": {
+      "negative": 182,
+      "positive": 231
+    },
+    "pr_auc": 0.9515432205606587,
+    "f2": 0.9251644736842105,
+    "fpr": 0.36813186813186816
+  },
+  "test": {
+    "precision": 0.769811320754717,
+    "recall": 0.9807692307692307,
+    "f1": 0.8625792811839323,
+    "f1_micro": 0.8406862745098039,
+    "f1_macro": 0.8365374540030449,
+    "mcc": 0.7080340163001689,
+    "confusion_matrix": [
+      [
+        139,
+        61
+      ],
+      [
+        4,
+        204
+      ]
+    ],
+    "support": {
+      "negative": 200,
+      "positive": 208
+    },
+    "pr_auc": 0.9546481495839558,
+    "f2": 0.9298085688240655,
+    "fpr": 0.305,
+    "inference_seconds": 0.041459100029896945
+  },
+  "per_cwe_test": {
+    "CWE-22": {
+      "precision": 0.6923076923076923,
+      "recall": 1.0,
+      "f1": 0.8181818181818182,
+      "f1_micro": 0.7948717948717948,
+      "f1_macro": 0.7914438502673797,
+      "mcc": 0.6546536707079772,
+      "confusion_matrix": [
+        [
+          13,
+          8
+        ],
+        [
+          0,
+          18
+        ]
+      ],
+      "support": {
+        "negative": 21,
+        "positive": 18
+      },
+      "pr_auc": 0.9632849484823172,
+      "f2": 0.9183673469387755,
+      "fpr": 0.38095238095238093
+    },
+    "CWE-327": {
+      "precision": 0.9545454545454546,
+      "recall": 1.0,
+      "f1": 0.9767441860465116,
+      "f1_micro": 0.9743589743589743,
+      "f1_macro": 0.9740863787375416,
+      "mcc": 0.9494815172056544,
+      "confusion_matrix": [
+        [
+          17,
+          1
+        ],
+        [
+          0,
+          21
+        ]
+      ],
+      "support": {
+        "negative": 18,
+        "positive": 21
+      },
+      "pr_auc": 1.0000000000000004,
+      "f2": 0.9905660377358492,
+      "fpr": 0.05555555555555555
+    },
+    "CWE-328": {
+      "precision": 0.5945945945945946,
+      "recall": 1.0,
+      "f1": 0.7457627118644068,
+      "f1_micro": 0.6153846153846154,
+      "f1_macro": 0.47814451382694023,
+      "mcc": 0.2644849811358348,
+      "confusion_matrix": [
+        [
+          2,
+          15
+        ],
+        [
+          0,
+          22
+        ]
+      ],
+      "support": {
+        "negative": 17,
+        "positive": 22
+      },
+      "pr_auc": 0.5573945523552691,
+      "f2": 0.88,
+      "fpr": 0.8823529411764706
+    },
+    "CWE-330": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_micro": 1.0,
+      "f1_macro": 1.0,
+      "mcc": 1.0,
+      "confusion_matrix": [
+        [
+          45,
+          0
+        ],
+        [
+          0,
+          26
+        ]
+      ],
+      "support": {
+        "negative": 45,
+        "positive": 26
+      },
+      "pr_auc": 1.0,
+      "f2": 1.0,
+      "fpr": 0.0
+    },
+    "CWE-501": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_micro": 1.0,
+      "f1_macro": 1.0,
+      "mcc": 1.0,
+      "confusion_matrix": [
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          13
+        ]
+      ],
+      "support": {
+        "negative": 3,
+        "positive": 13
+      },
+      "pr_auc": 1.0,
+      "f2": 1.0,
+      "fpr": 0.0
+    },
+    "CWE-614": {
+      "precision": 0.625,
+      "recall": 1.0,
+      "f1": 0.7692307692307693,
+      "f1_micro": 0.6666666666666666,
+      "f1_macro": 0.5846153846153846,
+      "mcc": 0.3952847075210474,
+      "confusion_matrix": [
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "support": {
+        "negative": 4,
+        "positive": 5
+      },
+      "pr_auc": 1.0,
+      "f2": 0.8928571428571429,
+      "fpr": 0.75
+    },
+    "CWE-643": {
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "f1_micro": 0.4,
+      "f1_macro": 0.2857142857142857,
+      "mcc": 0.0,
+      "confusion_matrix": [
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "support": {
+        "negative": 5,
+        "positive": 0
+      },
+      "pr_auc": null,
+      "f2": null,
+      "fpr": 0.6
+    },
+    "CWE-78": {
+      "precision": 0.72,
+      "recall": 0.9473684210526315,
+      "f1": 0.8181818181818182,
+      "f1_micro": 0.7894736842105263,
+      "f1_macro": 0.7840909090909092,
+      "mcc": 0.610170215847752,
+      "confusion_matrix": [
+        [
+          12,
+          7
+        ],
+        [
+          1,
+          18
+        ]
+      ],
+      "support": {
+        "negative": 19,
+        "positive": 19
+      },
+      "pr_auc": 0.8934887835793246,
+      "f2": 0.891089108910891,
+      "fpr": 0.3684210526315789
+    },
+    "CWE-79": {
+      "precision": 0.7647058823529411,
+      "recall": 1.0,
+      "f1": 0.8666666666666667,
+      "f1_micro": 0.8333333333333334,
+      "f1_macro": 0.8222222222222222,
+      "mcc": 0.6975894322900691,
+      "confusion_matrix": [
+        [
+          21,
+          12
+        ],
+        [
+          0,
+          39
+        ]
+      ],
+      "support": {
+        "negative": 33,
+        "positive": 39
+      },
+      "pr_auc": 0.9611353306610161,
+      "f2": 0.9420289855072463,
+      "fpr": 0.36363636363636365
+    },
+    "CWE-89": {
+      "precision": 0.7692307692307693,
+      "recall": 0.9302325581395349,
+      "f1": 0.8421052631578947,
+      "f1_micro": 0.8076923076923077,
+      "f1_macro": 0.7981018119068162,
+      "mcc": 0.6197202240900158,
+      "confusion_matrix": [
+        [
+          23,
+          12
+        ],
+        [
+          3,
+          40
+        ]
+      ],
+      "support": {
+        "negative": 35,
+        "positive": 43
+      },
+      "pr_auc": 0.9625530365685501,
+      "f2": 0.8928571428571427,
+      "fpr": 0.34285714285714286
+    },
+    "CWE-90": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_micro": 1.0,
+      "f1_macro": 1.0,
+      "mcc": 0.0,
+      "confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "support": {
+        "negative": 0,
+        "positive": 2
+      },
+      "pr_auc": null,
+      "f2": 1.0,
+      "fpr": null
+    }
+  },
+  "training_seconds": 13.75846460001776,
+  "trials": [
+    {
+      "experiment_id": "java-rf-01",
+      "language": "java",
+      "dataset_sha256": "1809f6a690c6cf7dd6685df6ebe2eef8fe3ca93d19a7ca0ce45987ca4f5d78e1",
+      "dataset_samples": 2740,
+      "cwe_count": 11,
+      "split_id": "1532994eccf72fa03084dd0b0026012301d94455dd8f8fd4d2b15010cc640ae2",
+      "feature_schema": "ast-node-ngram-v2",
+      "max_features_vocabulary": 2500,
+      "seed": 42,
+      "n_estimators": 40,
+      "max_depth": 12,
+      "min_samples_split": 4,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "class_weight": null,
+      "cv": "none; held-out validation",
+      "selected": true,
+      "status": "success",
+      "error": "",
+      "threshold": 0.35,
+      "precision": 0.7705479452054794,
+      "recall": 0.974025974025974,
+      "f1": 0.8604206500956023,
+      "f2": 0.9251644736842105,
+      "fpr": 0.36813186813186816,
+      "train_seconds": 0.6407459999900311,
+      "cwe_coverage": "CWE-22;CWE-327;CWE-328;CWE-330;CWE-501;CWE-614;CWE-643;CWE-78;CWE-79;CWE-89;CWE-90",
+      "train_split_id": "1532994eccf72fa03084dd0b0026012301d94455dd8f8fd4d2b15010cc640ae2:train",
+      "validation_split_id": "1532994eccf72fa03084dd0b0026012301d94455dd8f8fd4d2b15010cc640ae2:validation"
+    },
+    {
+      "experiment_id": "java-rf-02",
+      "language": "java",
+      "dataset_sha256": "1809f6a690c6cf7dd6685df6ebe2eef8fe3ca93d19a7ca0ce45987ca4f5d78e1",
+      "dataset_samples": 2740,
+      "cwe_count": 11,
+      "split_id": "1532994eccf72fa03084dd0b0026012301d94455dd8f8fd4d2b15010cc640ae2",
+      "feature_schema": "ast-node-ngram-v2",
+      "max_features_vocabulary": 2500,
+      "seed": 42,
+      "n_estimators": 64,
+      "max_depth": 18,
+      "min_samples_split": 4,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "class_weight": "balanced_subsample",
+      "cv": "none; held-out validation",
+      "selected": false,
+      "status": "success",
+      "error": "",
+      "threshold": 0.35,
+      "precision": 0.8226415094339623,
+      "recall": 0.9437229437229437,
+      "f1": 0.8790322580645161,
+      "f2": 0.9167367535744324,
+      "fpr": 0.25824175824175827,
+      "train_seconds": 1.4746760000125505,
+      "cwe_coverage": "CWE-22;CWE-327;CWE-328;CWE-330;CWE-501;CWE-614;CWE-643;CWE-78;CWE-79;CWE-89;CWE-90",
+      "train_split_id": "1532994eccf72fa03084dd0b0026012301d94455dd8f8fd4d2b15010cc640ae2:train",
+      "validation_split_id": "1532994eccf72fa03084dd0b0026012301d94455dd8f8fd4d2b15010cc640ae2:validation"
+    },
+    {
+      "experiment_id": "java-rf-03",
+      "language": "java",
+      "dataset_sha256": "1809f6a690c6cf7dd6685df6ebe2eef8fe3ca93d19a7ca0ce45987ca4f5d78e1",
+      "dataset_samples": 2740,
+      "cwe_count": 11,
+      "split_id": "1532994eccf72fa03084dd0b0026012301d94455dd8f8fd4d2b15010cc640ae2",
+      "feature_schema": "ast-node-ngram-v2",
+      "max_features_vocabulary": 2500,
+      "seed": 42,
+      "n_estimators": 80,
+      "max_depth": 24,
+      "min_samples_split": 2,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "class_weight": "balanced_subsample",
+      "cv": "none; held-out validation",
+      "selected": false,
+      "status": "success",
+      "error": "",
+      "threshold": 0.35,
+      "precision": 0.8978723404255319,
+      "recall": 0.9134199134199135,
+      "f1": 0.9055793991416309,
+      "f2": 0.9102674719585849,
+      "fpr": 0.13186813186813187,
+      "train_seconds": 11.643042600015178,
+      "cwe_coverage": "CWE-22;CWE-327;CWE-328;CWE-330;CWE-501;CWE-614;CWE-643;CWE-78;CWE-79;CWE-89;CWE-90",
+      "train_split_id": "1532994eccf72fa03084dd0b0026012301d94455dd8f8fd4d2b15010cc640ae2:train",
+      "validation_split_id": "1532994eccf72fa03084dd0b0026012301d94455dd8f8fd4d2b15010cc640ae2:validation"
+    }
+  ],
+  "model_path": "models\\java\\benchmark_v1"
+}

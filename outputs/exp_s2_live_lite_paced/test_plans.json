@@ -1,0 +1,423 @@
+{
+  "schema_version": "1.0",
+  "source_scan": {
+    "schema_version": "2.0",
+    "scan_id": "193c43579930d2c5"
+  },
+  "plans": [
+    {
+      "plan_id": "PLAN-28086D909E3971AB",
+      "candidate_id": "CAND-28086D909E3971AB",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-22",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "The application receives a file parameter from a REST request and passes it directly into file_get_contents concatenated with a base directory path inside bs_read_book_preview.",
+        "observed_facts": [
+          "Source retrieves a parameter 'file' via $request->get_param('file') in bookstore-demo.php at line 71.",
+          "Sink uses file_get_contents with direct string concatenation of the base directory and the $file parameter in includes/invoice-helper.php at line 13."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-22",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The parameter flows unsanitized from the REST request handler to the file read helper."
+        ],
+        "uncertainties": [
+          "Path traversal neutralization via upstream middleware or validation routines is uncertain without further context."
+        ],
+        "missing_context": [
+          "Full implementation details of validation or sanitization routines on the request parameter."
+        ],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/bookstore/v1/books/preview",
+        "parameter": "file"
+      },
+      "prerequisites": [
+        "Target endpoint must be accessible via HTTP GET."
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "file": "sample.txt"
+          },
+          "expected_observation": "The application returns the expected benign preview content.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "file": "../../../etc/passwd"
+          },
+          "expected_observation": "The application attempts to read a file outside the intended base directory.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "bookstore-demo.php",
+          "line": 71,
+          "expression": "$request->get_param('file')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "includes/invoice-helper.php",
+          "line": 13,
+          "expression": "file_get_contents('/var/www/html/wp-content/uploads/books/' . $file)"
+        }
+      ],
+      "diagnostics": [
+        "Baseline test establishes normal operation with a standard parameter value.",
+        "Security probe tests for directory traversal vulnerability."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-826C42C806618A8A",
+      "candidate_id": "CAND-826C42C806618A8A",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-78",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "Observed a complete path where unsanitized user parameter format from bookstore-demo.php flows into shell_exec in includes/stock-exporter.php.",
+        "observed_facts": [
+          "User parameter format is retrieved via get_param on line 77 of bookstore-demo.php.",
+          "The format parameter is passed to bs_export_stock.",
+          "shell_exec executes a concatenated OS command using the format parameter on line 13 of includes/stock-exporter.php."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-78",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "Input validation or sanitization is not performed between the source and the sink."
+        ],
+        "uncertainties": [
+          "Whether any upstream filters sanitize the REST API parameter value."
+        ],
+        "missing_context": [
+          "Complete definition of validation routines across the application."
+        ],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "POST",
+        "route": "/wp-json/bookstore/v1/books/export",
+        "parameter": "format"
+      },
+      "prerequisites": [
+        "Target REST API endpoint is accessible."
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "format": "csv"
+          },
+          "expected_observation": "The application returns a successful export response or standard output.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "format": "csv; id"
+          },
+          "expected_observation": "The application output includes command execution results or stderr output indicative of shell processing.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-003",
+          "kind": "security_probe",
+          "input": {
+            "format": "csv`id`"
+          },
+          "expected_observation": "The application output includes command substitution results or related error messages.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "bookstore-demo.php",
+          "line": 77,
+          "expression": "$request->get_param('format')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "includes/stock-exporter.php",
+          "line": 13,
+          "expression": "shell_exec(\"echo export-\" . $format)"
+        }
+      ],
+      "diagnostics": [
+        "Baseline test establishes normal export functionality for the format parameter.",
+        "Security probes assess potential OS command injection vulnerabilities in the exporter."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-9DFE2274AE4E29AC",
+      "candidate_id": "CAND-9DFE2274AE4E29AC",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-79",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "Analysis of bookstore-demo.php and includes/review-renderer.php regarding potential Cross-Site Scripting (CWE-79) involving input from a REST request parameter.",
+        "observed_facts": [
+          "Source retrieves parameter 'author' via WP_REST_Request::get_param at line 65 of bookstore-demo.php.",
+          "Data flows into bs_render_review() which sanitizes it using sanitize_text_field and wp_unslash.",
+          "Sink echoes the value inside an HTML input attribute at line 17 of includes/review-renderer.php."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-79",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The sanitization or output escaping used may not be fully sufficient for specific HTML attribute contexts."
+        ],
+        "uncertainties": [
+          "Whether sanitize_text_field adequately prevents all forms of XSS in the specific output context."
+        ],
+        "missing_context": [
+          "Full implementation details of sanitize_text_field in the broader WordPress environment context."
+        ],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/bookstore/v1/books/review",
+        "parameter": "author"
+      },
+      "prerequisites": [
+        "Target endpoint must be accessible."
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "author": "TestAuthor"
+          },
+          "expected_observation": "The input is reflected safely within the application response.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "author": "\"><script>alert(1)</script>"
+          },
+          "expected_observation": "The probe payload is reflected in the attribute context without proper escaping.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "bookstore-demo.php",
+          "line": 65,
+          "expression": "$request->get_param('author')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "includes/review-renderer.php",
+          "line": 17,
+          "expression": "echo '<input type=\"text\" name=\"author\" value=\"' . $clean_author . '\">';"
+        }
+      ],
+      "diagnostics": [
+        "Baseline and security probe cases generated successfully."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-BF2580C3F46E8E58",
+      "candidate_id": "CAND-BF2580C3F46E8E58",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-89",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "User input from a REST API request parameter flows directly into a database query string concatenation without sanitization or parameterization, leading to a SQL injection vulnerability.",
+        "observed_facts": [
+          "The input is retrieved via $request->get_param('q') at bookstore-demo.php:53 (ev-001).",
+          "The input is passed into bs_search_books($q) and concatenated directly into an SQL query string inside includes/book-repository.php:15 using $wpdb->get_results (ev-002)."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-89",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The parameter 'q' contains untrusted user input originating from external REST requests."
+        ],
+        "uncertainties": [
+          "No sanitization or escaping function is applied to $q prior to the query construction, assuming no middleware handles it elsewhere."
+        ],
+        "missing_context": [
+          "Complete definitions of the REST route registration and any potential input filtering middlewares."
+        ],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/bookstore/v1/books/search",
+        "parameter": "q"
+      },
+      "prerequisites": [
+        "Access to the WordPress REST API endpoint /wp-json/bookstore/v1/books/search"
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "q": "test"
+          },
+          "expected_observation": "The application returns a valid JSON response containing search results for the term test.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "q": "test' OR '1'='1"
+          },
+          "expected_observation": "The application exhibits altered query behavior or returns an expanded set of database records, indicating SQL injection vulnerability.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-003",
+          "kind": "security_probe",
+          "input": {
+            "q": "test') AND (SELECT 1 FROM (SELECT SLEEP(1))A)--"
+          },
+          "expected_observation": "The application response is delayed, indicating potential time-based blind SQL injection.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "bookstore-demo.php",
+          "line": 53,
+          "expression": "$request->get_param('q')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "includes/book-repository.php",
+          "line": 15,
+          "expression": "$wpdb->get_results(\n        \"SELECT ID, post_title FROM {$wpdb->posts} WHERE post_title LIKE '%\" . $q . \"%'\"\n    )"
+        }
+      ],
+      "diagnostics": [
+        "Analyzed data flow from request parameter q through bs_search_books into $wpdb->get_results",
+        "Verified absence of parameterization in the SQL query concatenation"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    }
+  ],
+  "diagnostics": []
+}

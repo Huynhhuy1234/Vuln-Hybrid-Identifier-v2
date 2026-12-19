@@ -1,0 +1,288 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-cffee7ee2e9c",
+  "source_plan_schema_version": "1.0",
+  "source_scan_id": "193c43579930d2c5",
+  "lab_id": "wp-mini-lab",
+  "execution_mode": "docker",
+  "status": "completed",
+  "started_at": "2026-12-15T15:35:18.870923Z",
+  "finished_at": "2026-12-15T15:35:25.548483Z",
+  "sandbox": {
+    "runtime": "docker",
+    "image_ref": "vuln-hybrid/wp-mini-lab:1.0",
+    "image_digest": "sha256:e0f6fb85049e5a00fdb51d25bcd4eda3d95d4eacbc36a5b39a2e4cfecdb161cf",
+    "lab_config_sha256": "9273f9fd6c158783f97a687eef31bdca91feed6a8b76b3fee6d7c39025859dbe"
+  },
+  "records": [
+    {
+      "plan_id": "PLAN-28086D909E3971AB",
+      "candidate_id": "CAND-28086D909E3971AB",
+      "test_id": null,
+      "role": null,
+      "sequence_index": null,
+      "status": "skipped",
+      "reason_code": "unsupported",
+      "request": null,
+      "response": null,
+      "evidence_ids": [],
+      "source_evidence_ids": [],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-826C42C806618A8A",
+      "candidate_id": "CAND-826C42C806618A8A",
+      "test_id": "TEST-001",
+      "role": "baseline",
+      "sequence_index": 0,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "POST",
+        "path": "/wp-json/bookstore/v1/books/export",
+        "parameter": "format"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 1983.9999999967404,
+        "body_bytes": 26,
+        "body_sha256": "72fe2fed800ea974701601ef8ffe4858ae0d58c212282b4a2472acb8dc2ff3ef",
+        "excerpt": "{\"output\":\"export-json\\n\"}",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-0D763864DD9073B1"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-826C42C806618A8A",
+      "candidate_id": "CAND-826C42C806618A8A",
+      "test_id": "TEST-002",
+      "role": "probe",
+      "sequence_index": 1,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "POST",
+        "path": "/wp-json/bookstore/v1/books/export",
+        "parameter": "format"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 61.999999976251274,
+        "body_bytes": 75,
+        "body_sha256": "0f2cdf72783cfb06a5147aab9dad0bc4b3eee8be65cbf3e255f5021dc7b52ea8",
+        "excerpt": "{\"output\":\"export-json\\nuid=10001(lab) gid=10001(lab) groups=10001(lab)\\n\"}",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-D7A285061740F679"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-9DFE2274AE4E29AC",
+      "candidate_id": "CAND-9DFE2274AE4E29AC",
+      "test_id": "TEST-001",
+      "role": "baseline",
+      "sequence_index": 2,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/bookstore/v1/books/review",
+        "parameter": "author"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 47.0000000204891,
+        "body_bytes": 52,
+        "body_sha256": "1096249187e55dfa5b8da41401df59b309ab4d6ff2d8e93bdce0a1990deea0d5",
+        "excerpt": "<input type=\"text\" name=\"author\" value=\"TestAuthor\">",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-24C1794D55EFA80B"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-9DFE2274AE4E29AC",
+      "candidate_id": "CAND-9DFE2274AE4E29AC",
+      "test_id": "TEST-002",
+      "role": "probe",
+      "sequence_index": 3,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/bookstore/v1/books/review",
+        "parameter": "author"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 62.999999965541065,
+        "body_bytes": 61,
+        "body_sha256": "f3d670fc419f0def2b8f04367151eaaf00731d9f3f224b5df9ca7c2ebb24cf7b",
+        "excerpt": "<input type=\"text\" name=\"author\" value=\"\" onfocus=\"alert(1)\">",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-B1C94446EEAFE6C7"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-BF2580C3F46E8E58",
+      "candidate_id": "CAND-BF2580C3F46E8E58",
+      "test_id": "TEST-001",
+      "role": "baseline",
+      "sequence_index": 4,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/bookstore/v1/books/search",
+        "parameter": "q"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 31.000000017229468,
+        "body_bytes": 39,
+        "body_sha256": "a43e443d5a3d29a0bc0dc07038144d08477efa4a157a693bfdfe2bedb8758353",
+        "excerpt": "[{\"ID\":\"2\",\"post_title\":\"Sample Page\"}]",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-3834E370B6740A9F"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-BF2580C3F46E8E58",
+      "candidate_id": "CAND-BF2580C3F46E8E58",
+      "test_id": "TEST-002",
+      "role": "probe",
+      "sequence_index": 5,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/bookstore/v1/books/search",
+        "parameter": "q"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 15.000000013969839,
+        "body_bytes": 275,
+        "body_sha256": "1d35401efd6de9763dff43f7a7c7de6f000cc4ffb9151c682cf44bbf48e561d2",
+        "excerpt": "[{\"ID\":\"1\",\"post_title\":\"Hello world!\"},{\"ID\":\"2\",\"post_title\":\"Sample Page\"},{\"ID\":\"3\",\"post_title\":\"Privacy Policy\"},{\"ID\":\"4\",\"post_title\":\"The Pragmatic Programmer\"},{\"ID\":\"5\",\"post_title\":\"Web Application Security Handbook\"},{\"ID\":\"6\",\"post_title\":\"Clean Architecture\"}]",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-A6AA3409A001D137"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-BF2580C3F46E8E58",
+      "candidate_id": "CAND-BF2580C3F46E8E58",
+      "test_id": "TEST-003",
+      "role": "probe",
+      "sequence_index": 6,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/wp-json/bookstore/v1/books/search",
+        "parameter": "q"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 14.999999955762178,
+        "body_bytes": 2,
+        "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "excerpt": "[]",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-E6F5C77895D6E1EB"
+      ],
+      "source_evidence_ids": [
+        "ev-001",
+        "ev-002"
+      ],
+      "transport_error": null
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "LOG-0D763864DD9073B1",
+      "kind": "application_log",
+      "excerpt": "[Tue Dec 15 15:35:21.541955 2026] [mpm_prefork:notice] [pid 7:tid 7] AH00163: Apache/2.4.71 (Debian) configured -- resuming normal operations\n[Tue Dec 15 15:35:21.542060 2026] [core:notice] [pid 7:tid 7] AH00094: Command line: 'apache2 -D FOREGROUND'\n172.18.0.1 - - [15/Dec/2026:15:35:21 +0000] \"GET /health.php HTTP/1.1\" 200 206 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:21 +0000] \"POST /wp-[REDACTED]/bookstore/v1/books/export HTTP/1.1\" 200 544 \"-\" \"python-httpx/0.28.1\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-D7A285061740F679",
+      "kind": "application_log",
+      "excerpt": "[Tue Dec 15 15:35:21.541955 2026] [mpm_prefork:notice] [pid 7:tid 7] AH00163: Apache/2.4.71 (Debian) configured -- resuming normal operations\n[Tue Dec 15 15:35:21.542060 2026] [core:notice] [pid 7:tid 7] AH00094: Command line: 'apache2 -D FOREGROUND'\n172.18.0.1 - - [15/Dec/2026:15:35:21 +0000] \"GET /health.php HTTP/1.1\" 200 206 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:21 +0000] \"POST /wp-[REDACTED]/bookstore/v1/books/export HTTP/1.1\" 200 544 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:23 +0000] \"POST /wp-[REDACTED]/bookstore/v1/books/export HTTP/1.1\" 200 592 \"-\" \"python-httpx/0.28.1\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-24C1794D55EFA80B",
+      "kind": "application_log",
+      "excerpt": "[Tue Dec 15 15:35:21.541955 2026] [mpm_prefork:notice] [pid 7:tid 7] AH00163: Apache/2.4.71 (Debian) configured -- resuming normal operations\n[Tue Dec 15 15:35:21.542060 2026] [core:notice] [pid 7:tid 7] AH00094: Command line: 'apache2 -D FOREGROUND'\n172.18.0.1 - - [15/Dec/2026:15:35:21 +0000] \"GET /health.php HTTP/1.1\" 200 206 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:21 +0000] \"POST /wp-[REDACTED]/bookstore/v1/books/export HTTP/1.1\" 200 544 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:23 +0000] \"POST /wp-[REDACTED]/bookstore/v1/books/export HTTP/1.1\" 200 592 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:24 +0000] \"GET /wp-[REDACTED]/bookstore/v1/books/review?[REDACTED] HTTP/1.1\" 200 550 \"-\" \"python-httpx/0.28.1\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-B1C94446EEAFE6C7",
+      "kind": "application_log",
+      "excerpt": "[Tue Dec 15 15:35:21.541955 2026] [mpm_prefork:notice] [pid 7:tid 7] AH00163: Apache/2.4.71 (Debian) configured -- resuming normal operations\n[Tue Dec 15 15:35:21.542060 2026] [core:notice] [pid 7:tid 7] AH00094: Command line: 'apache2 -D FOREGROUND'\n172.18.0.1 - - [15/Dec/2026:15:35:21 +0000] \"GET /health.php HTTP/1.1\" 200 206 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:21 +0000] \"POST /wp-[REDACTED]/bookstore/v1/books/export HTTP/1.1\" 200 544 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:23 +0000] \"POST /wp-[REDACTED]/bookstore/v1/books/export HTTP/1.1\" 200 592 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:24 +0000] \"GET /wp-[REDACTED]/bookstore/v1/books/review?[REDACTED] HTTP/1.1\" 200 550 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:24 +0000] \"GET /wp-[REDACTED]/bookstore/v1/books/review?[REDACTED] HTTP/1.1\" 200 558 \"-\" \"python-httpx/0.28.1\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-3834E370B6740A9F",
+      "kind": "application_log",
+      "excerpt": "[Tue Dec 15 15:35:21.541955 2026] [mpm_prefork:notice] [pid 7:tid 7] AH00163: Apache/2.4.71 (Debian) configured -- resuming normal operations\n[Tue Dec 15 15:35:21.542060 2026] [core:notice] [pid 7:tid 7] AH00094: Command line: 'apache2 -D FOREGROUND'\n172.18.0.1 - - [15/Dec/2026:15:35:21 +0000] \"GET /health.php HTTP/1.1\" 200 206 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:21 +0000] \"POST /wp-[REDACTED]/bookstore/v1/books/export HTTP/1.1\" 200 544 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:23 +0000] \"POST /wp-[REDACTED]/bookstore/v1/books/export HTTP/1.1\" 200 592 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:24 +0000] \"GET /wp-[REDACTED]/bookstore/v1/books/review?[REDACTED] HTTP/1.1\" 200 550 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:24 +0000] \"GET /wp-[REDACTED]/bookstore/v1/books/review?[REDACTED] HTTP/1.1\" 200 558 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:24 +0000] \"GET /wp-[REDACTED]/bookstore/v1/books/search?[REDACTED] HTTP/1.1\" 200 570 \"-\" \"python-httpx/0.28.1\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-A6AA3409A001D137",
+      "kind": "application_log",
+      "excerpt": "[Tue Dec 15 15:35:21.541955 2026] [mpm_prefork:notice] [pid 7:tid 7] AH00163: Apache/2.4.71 (Debian) configured -- resuming normal operations\n[Tue Dec 15 15:35:21.542060 2026] [core:notice] [pid 7:tid 7] AH00094: Command line: 'apache2 -D FOREGROUND'\n172.18.0.1 - - [15/Dec/2026:15:35:21 +0000] \"GET /health.php HTTP/1.1\" 200 206 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:21 +0000] \"POST /wp-[REDACTED]/bookstore/v1/books/export HTTP/1.1\" 200 544 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:23 +0000] \"POST /wp-[REDACTED]/bookstore/v1/books/export HTTP/1.1\" 200 592 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:24 +0000] \"GET /wp-[REDACTED]/bookstore/v1/books/review?[REDACTED] HTTP/1.1\" 200 550 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:24 +0000] \"GET /wp-[REDACTED]/bookstore/v1/books/review?[REDACTED] HTTP/1.1\" 200 558 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:24 +0000] \"GET /wp-[REDACTED]/bookstore/v1/books/search?[REDACTED] HTTP/1.1\" 200 570 \"-\" \"python-httpx/0.28.1\"\n172.18.0.1 - - [15/Dec/2026:15:35:24 +0000] \"GET /wp-[REDACTED]/bookstore/v1/books/search?[REDACTED] HTTP/1.1\" 200 806 \"-\" \"python-httpx/0.28.1\"\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-E6F5C77895D6E1EB",
+      "kind": "application_log",
+      "excerpt": "#1 /var/www/html/wp-content/plugins/sqlite-database-integration/wp-includes/sqlite/class-wp-sqlite-db.php(679): WP_MySQL_On_SQLite->query('SELECT ID, post...', 5)\n#2 /var/www/html/wp-content/plugins/sqlite-database-integration/wp-includes/sqlite/class-wp-sqlite-db.php(599): WP_SQLite_DB->_do_query('SELECT ID, post...')\n#3 /var/www/html/wp-includes/class-wpdb.php(3245): WP_SQLite_DB->query('SELECT ID, post...')\n#4 /var/www/html/wp-content/plugins/bookstore-demo/includes/book-repository.php(15): wpdb->get_results('SELECT ID, post...')\n#5 /var/www/html/wp-content/plugins/bookstore-demo/bookstore-demo.php(54): bs_search_books('') UNION SELECT...')\n#6 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php(1495): bs_handle_search_books(Object(WP_REST_Request))\n#7 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php(1293): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/bookstore/v1/b...', Array, NULL)\n#8 /var/www/html/wp-includes/rest-api/class-wp-rest-server.php(489): WP_REST_Server->dispatch(Object(WP_REST_Request))\n#9 /var/www/html/wp-includes/rest-api.php(500): WP_REST_Server->serve_request('/bookstore/v1/b...')\n#10 /var/www/html/wp-includes/class-wp-hook.php(369): rest_api_loaded(Object(WP))\n#11 /var/www/html/wp-includes/class-wp-hook.php(393): WP_Hook->apply_filters('', Array)\n#12 /var/www/html/wp-includes/plugin.php(576): WP_Hook->do_action(Array)\n#13 /var/www/html/wp-includes/class-wp.php(417): do_action_ref_array('parse_request', Array)\n#14 /var/www/html/wp-includes/class-wp.php(1079): WP->parse_request('')\n#15 /var/www/html/wp-includes/functions.php(1383): WP->main('')\n#16 /var/www/html/wp-blog-header.php(16): wp()\n#17 /var/www/html/index.php(17): require('/var/www/html/w...')\n#18 {main}</pre>\n for query SELECT ID, post_title FROM wp_posts WHERE post_title LIKE '%[REDACTED]%' made by require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, bs_handle_search_books, bs_search_books, WP_SQLite_DB->query, WP_SQLite_DB->print_error\n172.18.0.1 - - [15/Dec/2026:15:35:24 +0000] \"GET /wp-[REDACTED]/bookstore/v1/books/search?[REDACTED] HTTP/1.1\" 200 531 \"-\" \"python-httpx/0.28.1\"\n",
+      "truncated": false
+    }
+  ],
+  "errors": []
+}

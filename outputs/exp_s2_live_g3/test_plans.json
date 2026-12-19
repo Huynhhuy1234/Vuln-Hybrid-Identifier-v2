@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0",
+  "source_scan": {
+    "schema_version": "2.0",
+    "scan_id": "193c43579930d2c5"
+  },
+  "plans": [
+    {
+      "plan_id": "PLAN-28086D909E3971AB",
+      "candidate_id": "CAND-28086D909E3971AB",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-28086D909E3971AB: ProviderError: Gemini response failed: ServerError (code 503): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "bookstore-demo.php",
+          "line": 71,
+          "expression": "$request->get_param('file')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "includes/invoice-helper.php",
+          "line": 13,
+          "expression": "file_get_contents('/var/www/html/wp-content/uploads/books/' . $file)"
+        }
+      ],
+      "diagnostics": [
+        "CAND-28086D909E3971AB: ProviderError: Gemini response failed: ServerError (code 503): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.8-flash",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-826C42C806618A8A",
+      "candidate_id": "CAND-826C42C806618A8A",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-826C42C806618A8A: ProviderError: Gemini response failed: ServerError (code 504): Deadline expired before operation could complete."
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "bookstore-demo.php",
+          "line": 77,
+          "expression": "$request->get_param('format')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "includes/stock-exporter.php",
+          "line": 13,
+          "expression": "shell_exec(\"echo export-\" . $format)"
+        }
+      ],
+      "diagnostics": [
+        "CAND-826C42C806618A8A: ProviderError: Gemini response failed: ServerError (code 504): Deadline expired before operation could complete."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.8-flash",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-9DFE2274AE4E29AC",
+      "candidate_id": "CAND-9DFE2274AE4E29AC",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-9DFE2274AE4E29AC: ProviderError: Gemini response failed: ServerError (code 504): Deadline expired before operation could complete."
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "bookstore-demo.php",
+          "line": 65,
+          "expression": "$request->get_param('author')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "includes/review-renderer.php",
+          "line": 17,
+          "expression": "echo '<input type=\"text\" name=\"author\" value=\"' . $clean_author . '\">';"
+        }
+      ],
+      "diagnostics": [
+        "CAND-9DFE2274AE4E29AC: ProviderError: Gemini response failed: ServerError (code 504): Deadline expired before operation could complete."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.8-flash",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-BF2580C3F46E8E58",
+      "candidate_id": "CAND-BF2580C3F46E8E58",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-BF2580C3F46E8E58: ProviderError: Gemini response failed: ServerError (code 504): Deadline expired before operation could complete."
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "bookstore-demo.php",
+          "line": 53,
+          "expression": "$request->get_param('q')"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "includes/book-repository.php",
+          "line": 15,
+          "expression": "$wpdb->get_results(\n        \"SELECT ID, post_title FROM {$wpdb->posts} WHERE post_title LIKE '%\" . $q . \"%'\"\n    )"
+        }
+      ],
+      "diagnostics": [
+        "CAND-BF2580C3F46E8E58: ProviderError: Gemini response failed: ServerError (code 504): Deadline expired before operation could complete."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.8-flash",
+      "prompt_version": "reasoning-v2+generation-v2"
+    }
+  ],
+  "diagnostics": [
+    "CAND-28086D909E3971AB: ProviderError: Gemini response failed: ServerError (code 503): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "CAND-826C42C806618A8A: ProviderError: Gemini response failed: ServerError (code 504): Deadline expired before operation could complete.",
+    "CAND-9DFE2274AE4E29AC: ProviderError: Gemini response failed: ServerError (code 504): Deadline expired before operation could complete.",
+    "CAND-BF2580C3F46E8E58: ProviderError: Gemini response failed: ServerError (code 504): Deadline expired before operation could complete."
+  ]
+}

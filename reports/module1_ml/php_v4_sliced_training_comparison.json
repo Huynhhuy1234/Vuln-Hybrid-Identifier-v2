@@ -1,0 +1,248 @@
+{
+  "dataset_audit": {
+    "raw_ok_rows": 42212,
+    "skipped_conflicting_hash_rows": 480,
+    "skipped_duplicate_code_rows": 32,
+    "clean_unique_rows": 41700
+  },
+  "feature_schema": "ast-node-ngram-v4",
+  "extract_seconds": 235.01,
+  "models": {
+    "php_v4_slice_et": {
+      "split_a_test_case_id": {
+        "overall": {
+          "precision": 0.6806,
+          "recall": 0.864,
+          "f1": 0.7614,
+          "mcc": 0.6482,
+          "pr_auc": 0.842,
+          "fpr": 0.1783,
+          "tp": 2751,
+          "fp": 1291,
+          "tn": 5950,
+          "fn": 433
+        },
+        "per_cwe": {
+          "CWE-78": {
+            "precision": 0.5802,
+            "recall": 0.8494,
+            "f1": 0.6895,
+            "mcc": 0.5778,
+            "pr_auc": 0.4622,
+            "fpr": 0.2073,
+            "tp": 141,
+            "fp": 102,
+            "tn": 390,
+            "fn": 25
+          },
+          "CWE-79": {
+            "precision": 0.7274,
+            "recall": 0.9345,
+            "f1": 0.8181,
+            "mcc": 0.671,
+            "pr_auc": 0.8778,
+            "fpr": 0.2586,
+            "tp": 942,
+            "fp": 353,
+            "tn": 1012,
+            "fn": 66
+          },
+          "CWE-89": {
+            "precision": 0.6,
+            "recall": 0.5581,
+            "f1": 0.5783,
+            "mcc": 0.5385,
+            "pr_auc": 0.6095,
+            "fpr": 0.037,
+            "tp": 120,
+            "fp": 80,
+            "tn": 2085,
+            "fn": 95
+          },
+          "CWE-90": {
+            "precision": 0.807,
+            "recall": 0.894,
+            "f1": 0.8483,
+            "mcc": 0.6232,
+            "pr_auc": 0.9691,
+            "fpr": 0.2874,
+            "tp": 506,
+            "fp": 121,
+            "tn": 300,
+            "fn": 60
+          },
+          "CWE-91": {
+            "precision": 0.5548,
+            "recall": 0.7799,
+            "f1": 0.6484,
+            "mcc": 0.5454,
+            "pr_auc": 0.6355,
+            "fpr": 0.1699,
+            "tp": 248,
+            "fp": 199,
+            "tn": 972,
+            "fn": 70
+          },
+          "CWE-95": {
+            "precision": 0.7978,
+            "recall": 0.7802,
+            "f1": 0.7889,
+            "mcc": 0.7314,
+            "pr_auc": 0.7762,
+            "fpr": 0.0547,
+            "tp": 71,
+            "fp": 18,
+            "tn": 311,
+            "fn": 20
+          },
+          "CWE-98": {
+            "precision": 0.4581,
+            "recall": 0.5636,
+            "f1": 0.5054,
+            "mcc": 0.3551,
+            "pr_auc": 0.6288,
+            "fpr": 0.1824,
+            "tp": 93,
+            "fp": 110,
+            "tn": 493,
+            "fn": 72
+          },
+          "CWE-601": {
+            "precision": 0.6819,
+            "recall": 0.9668,
+            "f1": 0.7997,
+            "mcc": 0.5415,
+            "pr_auc": 0.8655,
+            "fpr": 0.4905,
+            "tp": 611,
+            "fp": 285,
+            "tn": 296,
+            "fn": 21
+          },
+          "CWE-862": {
+            "precision": 0.5,
+            "recall": 0.8261,
+            "f1": 0.623,
+            "mcc": 0.547,
+            "pr_auc": 0.713,
+            "fpr": 0.1727,
+            "tp": 19,
+            "fp": 19,
+            "tn": 91,
+            "fn": 4
+          }
+        },
+        "threshold": 0.55,
+        "train_seconds": 108.12,
+        "train_samples": 31275,
+        "test_samples": 10425,
+        "feature_count": 657
+      },
+      "split_b_template_group": {
+        "overall": {
+          "precision": 0.5533,
+          "recall": 0.5516,
+          "f1": 0.5525,
+          "mcc": 0.4192,
+          "pr_auc": 0.5181,
+          "fpr": 0.1328,
+          "tp": 1256,
+          "fp": 1014,
+          "tn": 6621,
+          "fn": 1021
+        },
+        "per_cwe": {
+          "CWE-78": {
+            "precision": 0.5789,
+            "recall": 0.8462,
+            "f1": 0.6875,
+            "mcc": 0.5764,
+            "pr_auc": 0.5406,
+            "fpr": 0.2051,
+            "tp": 176,
+            "fp": 128,
+            "tn": 496,
+            "fn": 32
+          },
+          "CWE-79": {
+            "precision": 0.3166,
+            "recall": 0.9946,
+            "f1": 0.4803,
+            "mcc": 0.3905,
+            "pr_auc": 0.6865,
+            "fpr": 0.509,
+            "tp": 366,
+            "fp": 790,
+            "tn": 762,
+            "fn": 2
+          },
+          "CWE-89": {
+            "precision": 0.7024,
+            "recall": 0.2049,
+            "f1": 0.3172,
+            "mcc": 0.33,
+            "pr_auc": 0.3844,
+            "fpr": 0.0156,
+            "tp": 118,
+            "fp": 50,
+            "tn": 3150,
+            "fn": 458
+          },
+          "CWE-90": {
+            "precision": 0.9668,
+            "recall": 0.8267,
+            "f1": 0.8913,
+            "mcc": 0.7894,
+            "pr_auc": 0.9737,
+            "fpr": 0.0347,
+            "tp": 582,
+            "fp": 20,
+            "tn": 556,
+            "fn": 122
+          },
+          "CWE-91": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "pr_auc": 0.3244,
+            "fpr": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "tn": 1328,
+            "fn": 400
+          },
+          "CWE-95": {
+            "precision": 0.5556,
+            "recall": 0.625,
+            "f1": 0.5882,
+            "mcc": 0.5636,
+            "pr_auc": 0.6949,
+            "fpr": 0.0294,
+            "tp": 10,
+            "fp": 8,
+            "tn": 264,
+            "fn": 6
+          },
+          "CWE-862": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "pr_auc": 0.0,
+            "fpr": 0.2,
+            "tp": 0,
+            "fp": 16,
+            "tn": 64,
+            "fn": 0
+          }
+        },
+        "threshold": 0.6,
+        "train_seconds": 111.38,
+        "train_samples": 31788,
+        "test_samples": 9912,
+        "feature_count": 654
+      }
+    }
+  }
+}

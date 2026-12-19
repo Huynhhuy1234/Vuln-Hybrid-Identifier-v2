@@ -1,0 +1,24 @@
+{
+  "language": "java",
+  "source_files": 2740,
+  "subset_selected": 264,
+  "subset_parseable": 264,
+  "split_counts": {
+    "train": 183,
+    "validation": 41,
+    "test": 40
+  },
+  "components": [
+    "csv",
+    "ast",
+    "feature",
+    "group_split",
+    "fit",
+    "evaluate",
+    "joblib_export",
+    "joblib_reload"
+  ],
+  "reload_matches": true,
+  "status": "success",
+  "note": "Subset smoke only; no detection metric is reported or used for selection."
+}

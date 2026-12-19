@@ -1,0 +1,208 @@
+[
+  {
+    "plugin": "all-in-one-wp-security-and-firewall",
+    "model": "php_v3_et",
+    "sast": 15,
+    "ml": 100,
+    "both": 0,
+    "other": 0,
+    "total": 115,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [
+      "Capped ML findings to top 100 of 336"
+    ],
+    "php_files": 261,
+    "indexed_functions": 1460,
+    "elapsed_s": 60.64
+  },
+  {
+    "plugin": "codecolorer",
+    "model": "php_v3_et",
+    "sast": 4,
+    "ml": 18,
+    "both": 0,
+    "other": 0,
+    "total": 22,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [],
+    "php_files": 261,
+    "indexed_functions": 165,
+    "elapsed_s": 22.62
+  },
+  {
+    "plugin": "collapsing-categories",
+    "model": "php_v3_et",
+    "sast": 2,
+    "ml": 3,
+    "both": 0,
+    "other": 0,
+    "total": 5,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [],
+    "php_files": 6,
+    "indexed_functions": 25,
+    "elapsed_s": 6.89
+  },
+  {
+    "plugin": "cryptx",
+    "model": "php_v3_et",
+    "sast": 7,
+    "ml": 55,
+    "both": 0,
+    "other": 0,
+    "total": 62,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [],
+    "php_files": 16,
+    "indexed_functions": 199,
+    "elapsed_s": 10.88
+  },
+  {
+    "plugin": "easy-wp-smtp",
+    "model": "php_v3_et",
+    "sast": 1,
+    "ml": 11,
+    "both": 0,
+    "other": 0,
+    "total": 12,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [],
+    "php_files": 5,
+    "indexed_functions": 38,
+    "elapsed_s": 6.14
+  },
+  {
+    "plugin": "list-category-posts",
+    "model": "php_v3_et",
+    "sast": 0,
+    "ml": 31,
+    "both": 0,
+    "other": 0,
+    "total": 31,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [],
+    "php_files": 17,
+    "indexed_functions": 146,
+    "elapsed_s": 9.41
+  },
+  {
+    "plugin": "shariff",
+    "model": "php_v3_et",
+    "sast": 0,
+    "ml": 40,
+    "both": 0,
+    "other": 0,
+    "total": 40,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [],
+    "php_files": 39,
+    "indexed_functions": 251,
+    "elapsed_s": 15.67
+  },
+  {
+    "plugin": "simple-download-monitor",
+    "model": "php_v3_et",
+    "sast": 20,
+    "ml": 100,
+    "both": 0,
+    "other": 0,
+    "total": 120,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [
+      "Capped ML findings to top 100 of 115"
+    ],
+    "php_files": 57,
+    "indexed_functions": 437,
+    "elapsed_s": 20.02
+  },
+  {
+    "plugin": "vikappointments",
+    "model": "php_v3_et",
+    "sast": 39,
+    "ml": 100,
+    "both": 0,
+    "other": 0,
+    "total": 139,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [
+      "Capped ML findings to top 100 of 1201"
+    ],
+    "php_files": 1599,
+    "indexed_functions": 5910,
+    "elapsed_s": 287.89
+  },
+  {
+    "plugin": "woo-product-filter",
+    "model": "php_v3_et",
+    "sast": 1,
+    "ml": 100,
+    "both": 0,
+    "other": 0,
+    "total": 101,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [
+      "Capped ML findings to top 100 of 197"
+    ],
+    "php_files": 105,
+    "indexed_functions": 900,
+    "elapsed_s": 40.56
+  },
+  {
+    "plugin": "wp-extended-search",
+    "model": "php_v3_et",
+    "sast": 1,
+    "ml": 22,
+    "both": 0,
+    "other": 0,
+    "total": 23,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [],
+    "php_files": 8,
+    "indexed_functions": 84,
+    "elapsed_s": 7.77
+  }
+]

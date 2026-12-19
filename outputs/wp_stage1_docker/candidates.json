@@ -1,0 +1,1069 @@
+{
+  "candidates": [
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 29,
+        "file_path": "sp_04_sqli_request_any.php",
+        "granularity": "sink",
+        "start_line": 29,
+        "symbol": "s1_sp_sqli_any_handler"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-89",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": {
+        "basis": "register_rest_route callback",
+        "entry_type": "http",
+        "method": "ANY",
+        "parameter": "item",
+        "route": "/wp-json/stage1/v1/sp-sqli-any"
+      },
+      "evidence": [
+        {
+          "expression": "$_REQUEST['item']",
+          "file_path": "sp_04_sqli_request_any.php",
+          "kind": "source",
+          "line": 26
+        },
+        {
+          "expression": "$wpdb->get_var(\"SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_name = '\" . $item . \"'\")",
+          "file_path": "sp_04_sqli_request_any.php",
+          "kind": "sink",
+          "line": 29
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-0CA0C4B7FFED7AD0",
+      "language": "php",
+      "paths": [
+        {
+          "complete": true,
+          "steps": [
+            {
+              "expression": "$_REQUEST['item']",
+              "file_path": "sp_04_sqli_request_any.php",
+              "kind": "source",
+              "line": 26
+            },
+            {
+              "expression": "$wpdb->get_var(\"SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_name = '\" . $item . \"'\")",
+              "file_path": "sp_04_sqli_request_any.php",
+              "kind": "sink",
+              "line": 29
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-89"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 28,
+        "file_path": "tp_01_sqli.php",
+        "granularity": "sink",
+        "start_line": 28,
+        "symbol": "s1_tp_sqli_handler"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-89",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": {
+        "basis": "register_rest_route callback",
+        "entry_type": "http",
+        "method": "GET",
+        "parameter": "id",
+        "route": "/wp-json/stage1/v1/tp-sqli"
+      },
+      "evidence": [
+        {
+          "expression": "$request->get_param('id')",
+          "file_path": "tp_01_sqli.php",
+          "kind": "source",
+          "line": 25
+        },
+        {
+          "expression": "$wpdb->get_results(\"SELECT ID, post_title FROM {$wpdb->posts} WHERE ID = \" . $id)",
+          "file_path": "tp_01_sqli.php",
+          "kind": "sink",
+          "line": 28
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-2215472B7A3A14FE",
+      "language": "php",
+      "paths": [
+        {
+          "complete": true,
+          "steps": [
+            {
+              "expression": "$request->get_param('id')",
+              "file_path": "tp_01_sqli.php",
+              "kind": "source",
+              "line": 25
+            },
+            {
+              "expression": "$wpdb->get_results(\"SELECT ID, post_title FROM {$wpdb->posts} WHERE ID = \" . $id)",
+              "file_path": "tp_01_sqli.php",
+              "kind": "sink",
+              "line": 28
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-89"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 20,
+        "file_path": "edge_02_non_rest_hook.php",
+        "granularity": "sink",
+        "start_line": 20,
+        "symbol": "s1_edge_init_notice"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-79",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": {
+        "basis": "direct superglobal usage",
+        "entry_type": "http",
+        "method": "GET",
+        "parameter": "notice",
+        "route": null
+      },
+      "evidence": [
+        {
+          "expression": "$_GET['notice']",
+          "file_path": "edge_02_non_rest_hook.php",
+          "kind": "source",
+          "line": 17
+        },
+        {
+          "expression": "echo '<div class=\"s1-notice\">' . $notice . '</div>';",
+          "file_path": "edge_02_non_rest_hook.php",
+          "kind": "sink",
+          "line": 20
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-4C62E149FA64A94C",
+      "language": "php",
+      "paths": [
+        {
+          "complete": true,
+          "steps": [
+            {
+              "expression": "$_GET['notice']",
+              "file_path": "edge_02_non_rest_hook.php",
+              "kind": "source",
+              "line": 17
+            },
+            {
+              "expression": "echo '<div class=\"s1-notice\">' . $notice . '</div>';",
+              "file_path": "edge_02_non_rest_hook.php",
+              "kind": "sink",
+              "line": 20
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-79"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 27,
+        "file_path": "sp_03_xss_script_context.php",
+        "granularity": "sink",
+        "start_line": 27,
+        "symbol": "s1_sp_xss_script_handler"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-79",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": {
+        "basis": "register_rest_route callback",
+        "entry_type": "http",
+        "method": "GET",
+        "parameter": "term",
+        "route": "/wp-json/stage1/v1/sp-xss-script"
+      },
+      "evidence": [
+        {
+          "expression": "$request->get_param('term')",
+          "file_path": "sp_03_xss_script_context.php",
+          "kind": "source",
+          "line": 23
+        },
+        {
+          "expression": "echo '<script>var q = \"' . $term . '\";</script>';",
+          "file_path": "sp_03_xss_script_context.php",
+          "kind": "sink",
+          "line": 27
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-648DF2E29F6F481B",
+      "language": "php",
+      "paths": [
+        {
+          "complete": true,
+          "steps": [
+            {
+              "expression": "$request->get_param('term')",
+              "file_path": "sp_03_xss_script_context.php",
+              "kind": "source",
+              "line": 23
+            },
+            {
+              "expression": "echo '<script>var q = \"' . $term . '\";</script>';",
+              "file_path": "sp_03_xss_script_context.php",
+              "kind": "sink",
+              "line": 27
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-79"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 28,
+        "file_path": "sp_02_xss_passthrough.php",
+        "granularity": "sink",
+        "start_line": 28,
+        "symbol": "s1_sp_xss_passthrough_handler"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-79",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": {
+        "basis": "register_rest_route callback",
+        "entry_type": "http",
+        "method": "GET",
+        "parameter": "q",
+        "route": "/wp-json/stage1/v1/sp-xss-passthrough"
+      },
+      "evidence": [
+        {
+          "expression": "$request->get_param('q')",
+          "file_path": "sp_02_xss_passthrough.php",
+          "kind": "source",
+          "line": 23
+        },
+        {
+          "expression": "echo '<p>Results for: ' . $q . '</p>';",
+          "file_path": "sp_02_xss_passthrough.php",
+          "kind": "sink",
+          "line": 28
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-673D32907E0067B2",
+      "language": "php",
+      "paths": [
+        {
+          "complete": true,
+          "steps": [
+            {
+              "expression": "$request->get_param('q')",
+              "file_path": "sp_02_xss_passthrough.php",
+              "kind": "source",
+              "line": 23
+            },
+            {
+              "expression": "echo '<p>Results for: ' . $q . '</p>';",
+              "file_path": "sp_02_xss_passthrough.php",
+              "kind": "sink",
+              "line": 28
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-79"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 29,
+        "file_path": "sp_01_sqli_bad_prepare.php",
+        "granularity": "sink",
+        "start_line": 29,
+        "symbol": "s1_sp_sqli_prepare_handler"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-89",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": {
+        "basis": "register_rest_route callback",
+        "entry_type": "http",
+        "method": "GET",
+        "parameter": "title",
+        "route": "/wp-json/stage1/v1/sp-sqli-prepare"
+      },
+      "evidence": [
+        {
+          "expression": "$request->get_param('title')",
+          "file_path": "sp_01_sqli_bad_prepare.php",
+          "kind": "source",
+          "line": 25
+        },
+        {
+          "expression": "$wpdb->get_results($sql)",
+          "file_path": "sp_01_sqli_bad_prepare.php",
+          "kind": "sink",
+          "line": 29
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-8433D4E3BDFE94B9",
+      "language": "php",
+      "paths": [
+        {
+          "complete": true,
+          "steps": [
+            {
+              "expression": "$request->get_param('title')",
+              "file_path": "sp_01_sqli_bad_prepare.php",
+              "kind": "source",
+              "line": 25
+            },
+            {
+              "expression": "$wpdb->get_results($sql)",
+              "file_path": "sp_01_sqli_bad_prepare.php",
+              "kind": "sink",
+              "line": 29
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-89"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 27,
+        "file_path": "sp_02_xss_passthrough.php",
+        "granularity": "sink",
+        "start_line": 27,
+        "symbol": "s1_sp_xss_passthrough_handler"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-79",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": {
+        "basis": "register_rest_route callback",
+        "entry_type": "http",
+        "method": "GET",
+        "parameter": "q",
+        "route": "/wp-json/stage1/v1/sp-xss-passthrough"
+      },
+      "evidence": [
+        {
+          "expression": "$request->get_param('q')",
+          "file_path": "sp_02_xss_passthrough.php",
+          "kind": "source",
+          "line": 23
+        },
+        {
+          "expression": "echo '<input type=\"search\" name=\"q\" value=\"' . $q . '\">';",
+          "file_path": "sp_02_xss_passthrough.php",
+          "kind": "sink",
+          "line": 27
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-949A60F2CC38BD4C",
+      "language": "php",
+      "paths": [
+        {
+          "complete": true,
+          "steps": [
+            {
+              "expression": "$request->get_param('q')",
+              "file_path": "sp_02_xss_passthrough.php",
+              "kind": "source",
+              "line": 23
+            },
+            {
+              "expression": "echo '<input type=\"search\" name=\"q\" value=\"' . $q . '\">';",
+              "file_path": "sp_02_xss_passthrough.php",
+              "kind": "sink",
+              "line": 27
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-79"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 26,
+        "file_path": "tp_04_path_traversal.php",
+        "granularity": "sink",
+        "start_line": 26,
+        "symbol": "s1_tp_path_handler"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-22",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": {
+        "basis": "register_rest_route callback",
+        "entry_type": "http",
+        "method": "GET",
+        "parameter": "file",
+        "route": "/wp-json/stage1/v1/tp-path"
+      },
+      "evidence": [
+        {
+          "expression": "$request->get_param('file')",
+          "file_path": "tp_04_path_traversal.php",
+          "kind": "source",
+          "line": 23
+        },
+        {
+          "expression": "file_get_contents('/var/www/html/wp-content/uploads/' . $file)",
+          "file_path": "tp_04_path_traversal.php",
+          "kind": "sink",
+          "line": 26
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-EFEAD2613C6EE680",
+      "language": "php",
+      "paths": [
+        {
+          "complete": true,
+          "steps": [
+            {
+              "expression": "$request->get_param('file')",
+              "file_path": "tp_04_path_traversal.php",
+              "kind": "source",
+              "line": 23
+            },
+            {
+              "expression": "file_get_contents('/var/www/html/wp-content/uploads/' . $file)",
+              "file_path": "tp_04_path_traversal.php",
+              "kind": "sink",
+              "line": 26
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-22"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 27,
+        "file_path": "tp_02_xss.php",
+        "granularity": "sink",
+        "start_line": 27,
+        "symbol": "s1_tp_xss_handler"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-79",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": {
+        "basis": "register_rest_route callback",
+        "entry_type": "http",
+        "method": "GET",
+        "parameter": "name",
+        "route": "/wp-json/stage1/v1/tp-xss"
+      },
+      "evidence": [
+        {
+          "expression": "$request->get_param('name')",
+          "file_path": "tp_02_xss.php",
+          "kind": "source",
+          "line": 23
+        },
+        {
+          "expression": "echo '<div class=\"greeting\">Hello, ' . $name . '</div>';",
+          "file_path": "tp_02_xss.php",
+          "kind": "sink",
+          "line": 27
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-F24D58845B385268",
+      "language": "php",
+      "paths": [
+        {
+          "complete": true,
+          "steps": [
+            {
+              "expression": "$request->get_param('name')",
+              "file_path": "tp_02_xss.php",
+              "kind": "source",
+              "line": 23
+            },
+            {
+              "expression": "echo '<div class=\"greeting\">Hello, ' . $name . '</div>';",
+              "file_path": "tp_02_xss.php",
+              "kind": "sink",
+              "line": 27
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-79"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "suspected",
+      "anchor": {
+        "end_line": 26,
+        "file_path": "tp_03_cmdi.php",
+        "granularity": "sink",
+        "start_line": 26,
+        "symbol": "s1_tp_cmdi_handler"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-78",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": {
+        "basis": "register_rest_route callback",
+        "entry_type": "http",
+        "method": "GET",
+        "parameter": "target",
+        "route": "/wp-json/stage1/v1/tp-cmdi"
+      },
+      "evidence": [
+        {
+          "expression": "$request->get_param('target')",
+          "file_path": "tp_03_cmdi.php",
+          "kind": "source",
+          "line": 23
+        },
+        {
+          "expression": "shell_exec(\"echo \" . $target)",
+          "file_path": "tp_03_cmdi.php",
+          "kind": "sink",
+          "line": 26
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-F6F73A4923A007DD",
+      "language": "php",
+      "paths": [
+        {
+          "complete": true,
+          "steps": [
+            {
+              "expression": "$request->get_param('target')",
+              "file_path": "tp_03_cmdi.php",
+              "kind": "source",
+              "line": 23
+            },
+            {
+              "expression": "shell_exec(\"echo \" . $target)",
+              "file_path": "tp_03_cmdi.php",
+              "kind": "sink",
+              "line": 26
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-78"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "analysis_status": "incomplete",
+      "anchor": {
+        "end_line": 32,
+        "file_path": "edge_01_dynamic_dispatch.php",
+        "granularity": "sink",
+        "start_line": 32,
+        "symbol": "s1_edge_dynamic_handler"
+      },
+      "cwe_hypotheses": [
+        {
+          "cwe": "CWE-79",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "entry_context": {
+        "basis": "register_rest_route callback",
+        "entry_type": "http",
+        "method": "GET",
+        "parameter": "input",
+        "route": "/wp-json/stage1/v1/edge-dynamic"
+      },
+      "evidence": [
+        {
+          "expression": "$request->get_param('input')",
+          "file_path": "edge_01_dynamic_dispatch.php",
+          "kind": "source",
+          "line": 23
+        },
+        {
+          "expression": "echo '<div class=\"result\">' . $result . '</div>';",
+          "file_path": "edge_01_dynamic_dispatch.php",
+          "kind": "sink",
+          "line": 32
+        }
+      ],
+      "fused_score": null,
+      "id": "CAND-FA4BED6AA4796D81",
+      "language": "php",
+      "paths": [
+        {
+          "complete": false,
+          "steps": [
+            {
+              "expression": "$request->get_param('input')",
+              "file_path": "edge_01_dynamic_dispatch.php",
+              "kind": "source",
+              "line": 23
+            },
+            {
+              "expression": "$handler($input)",
+              "file_path": "edge_01_dynamic_dispatch.php",
+              "kind": "call",
+              "line": 29
+            },
+            {
+              "expression": "echo '<div class=\"result\">' . $result . '</div>';",
+              "file_path": "edge_01_dynamic_dispatch.php",
+              "kind": "sink",
+              "line": 32
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "backend_id": "php-static",
+          "backend_version": "0.1.0",
+          "model_id": null,
+          "rule_id": "php-cwe-79"
+        }
+      ],
+      "signals": [
+        {
+          "backend_id": "php-static",
+          "calibrated": false,
+          "kind": "static",
+          "score": null,
+          "score_type": null
+        }
+      ],
+      "unresolved": [
+        {
+          "expression": "echo '<div class=\"result\">' . $result . '</div>';",
+          "file_path": "edge_01_dynamic_dispatch.php",
+          "kind": "sink",
+          "line": 32,
+          "reason": "branch or call limit"
+        }
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-static",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-79",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-89",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-78",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "java-ml",
+      "cwe": "CWE-22",
+      "language": "java",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-static",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "partial",
+      "limitations": [
+        "Bounded calls and selected API sinks; dynamic/runtime semantics unresolved"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-79",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-89",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-78",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    },
+    {
+      "backend_id": "php-ml",
+      "cwe": "CWE-22",
+      "language": "php",
+      "level": "unsupported",
+      "limitations": [
+        "The binary classifier does not identify a specific CWE"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "file_path": "edge_01_dynamic_dispatch.php",
+      "impact": null,
+      "language": "php",
+      "reason": "Unresolved call with tainted input: $handler",
+      "severity": "warning",
+      "stage": "analysis"
+    }
+  ],
+  "project": {
+    "name": "stage1_single_files",
+    "revision": null
+  },
+  "scan": {
+    "coverage": {
+      "detection": {
+        "php:CWE-22": 1,
+        "php:CWE-78": 1,
+        "php:CWE-79": 6,
+        "php:CWE-89": 3
+      },
+      "discovery": {
+        "discovered": {
+          "java": 0,
+          "php": 14
+        },
+        "excluded": []
+      },
+      "evaluation": "not_evaluated",
+      "semantic": {
+        "php": {
+          "indexed_functions": 27,
+          "parsed_files": 14,
+          "unresolved_diagnostics": 1
+        }
+      }
+    },
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "disabled"
+    },
+    "scan_id": "512fafbb9333e486",
+    "status": "completed_with_limits",
+    "tool_version": "0.1.0"
+  },
+  "schema_version": "2.0"
+}

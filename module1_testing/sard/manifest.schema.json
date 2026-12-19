@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One registered SARD PHP CSV row",
+  "type": "object",
+  "required": ["id", "dataset_source", "cwe", "label", "source_path", "vulnerable_file", "function", "start_line", "end_line", "ground_truth_origin", "split", "independence_verified", "independence_evidence", "notes"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "dataset_source": {"type": "string", "minLength": 1},
+    "cwe": {"enum": ["CWE-79", "CWE-89", "CWE-78", "CWE-22"]},
+    "label": {"enum": ["vulnerable", "safe"]},
+    "source_path": {"type": "string", "pattern": "^[^/]+/.+\\.php$"},
+    "vulnerable_file": {"type": "string"},
+    "function": {"type": "string"},
+    "start_line": {"type": "string"},
+    "end_line": {"type": "string"},
+    "ground_truth_origin": {"type": "string", "minLength": 1},
+    "split": {"type": "string", "minLength": 1},
+    "independence_verified": {"enum": ["yes", "no", "unknown"]},
+    "independence_evidence": {"type": "string"},
+    "notes": {"type": "string"}
+  }
+}

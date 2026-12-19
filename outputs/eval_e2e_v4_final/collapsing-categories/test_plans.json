@@ -1,0 +1,419 @@
+{
+  "schema_version": "1.0",
+  "source_scan": {
+    "schema_version": "2.0",
+    "scan_id": "ddaaed20dbe16e72"
+  },
+  "plans": [
+    {
+      "plan_id": "PLAN-238DBACB2D5D8B05",
+      "candidate_id": "CAND-238DBACB2D5D8B05",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-89",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "The application exposes a REST API endpoint that accepts user-controlled parameters via WP_REST_Request. These parameters are passed into a database query function, potentially leading to SQL injection if the input is not properly sanitized before being included in the $postquery string used by $wpdb->get_results.",
+        "observed_facts": [
+          "The function collapsing_categories_rest retrieves parameters from a REST request using $request->get_params().",
+          "These parameters are passed to the collapsCat function, which eventually calls get_collapscat_fromdb.",
+          "The get_collapscat_fromdb function constructs a SQL query string ($postquery) and executes it using $wpdb->get_results.",
+          "The REST endpoint /wp-json/collapsing-categories/v1/get/ is registered with a permission_callback that returns true, allowing unauthenticated access."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002",
+          "ev-003"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-89",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The parameters passed from the REST request are used to construct the SQL query without sufficient sanitization or parameterization.",
+          "The $postquery variable contains unsanitized user input derived from the REST request parameters."
+        ],
+        "uncertainties": [
+          "The exact sanitization routines applied to the parameters before they reach the SQL query construction are not fully visible in the provided excerpts.",
+          "The reachability of the specific code path containing the SQL query depends on the values of the parameters provided in the REST request."
+        ],
+        "missing_context": [
+          "Full implementation of the get_collapscat_fromdb function to verify how $taxonomyQuery and other variables are constructed.",
+          "Verification of whether any WordPress-native sanitization functions (e.g., esc_sql, sanitize_text_field) are applied to the input parameters."
+        ],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/collapsing-categories/v1/get/",
+        "parameter": "taxonomy"
+      },
+      "prerequisites": [],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "taxonomy": "category"
+          },
+          "expected_observation": "The API returns a valid JSON response containing category data without errors.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002",
+            "ev-003"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "taxonomy": "category' OR '1'='1"
+          },
+          "expected_observation": "The API returns an error or unexpected data structure indicating potential SQL injection vulnerability.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002",
+            "ev-003"
+          ]
+        },
+        {
+          "test_id": "TEST-003",
+          "kind": "security_probe",
+          "input": {
+            "taxonomy": "category' AND (SELECT 1 FROM (SELECT(SLEEP(5)))a)--"
+          },
+          "expected_observation": "The API response is delayed by approximately 5 seconds, suggesting successful SQL injection.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002",
+            "ev-003"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "collapscat.php",
+          "line": 95,
+          "expression": "{\n\t\t$wrapper_attributes = get_block_wrapper_attributes();\n\n\t\tinclude('collapsCatStyles.php');\n\t\t$html = '';\n\t\t$number = $attributes['blockId'];\n\t\t$instance = $a"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "collapscatlist.php",
+          "line": 495,
+          "expression": "$wpdb->get_results($postquery)"
+        },
+        {
+          "evidence_id": "ev-003",
+          "kind": "source",
+          "file_path": "collapscat.php",
+          "line": 259,
+          "expression": "$request->get_params()"
+        }
+      ],
+      "diagnostics": [
+        "Static source-to-sink path is resolved but conditional-branch-guarded (runtime reachability requires sandbox verification)",
+        "The endpoint /wp-json/collapsing-categories/v1/get/ is accessible without authentication.",
+        "The parameter 'taxonomy' is passed to a database query function, making it a primary candidate for SQL injection testing.",
+        "The test cases focus on verifying if the input is sanitized before being used in the SQL query.",
+        "Static path is conditional-branch-guarded; runtime reachability requires sandbox verification"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-6BF060AD71CC8443",
+      "candidate_id": "CAND-6BF060AD71CC8443",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-79",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "The application contains a potential Cross-Site Scripting (XSS) vulnerability where user-controlled parameters from a REST API request are passed through the application and eventually echoed into the HTML output within a debug block in collapscatlist.php.",
+        "observed_facts": [
+          "The REST API endpoint /wp-json/collapsing-categories/v1/get/ accepts user-defined parameters via $request->get_params().",
+          "These parameters are passed to the collapsCat function, which eventually calls get_collapscat_fromdb.",
+          "The variable $postquery is constructed and subsequently echoed in collapscatlist.php at line 554.",
+          "The echo statement is guarded by a conditional check if ($debug==1)."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002",
+          "ev-003"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-79",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The $debug variable can be set to 1 by an attacker or is enabled in the target environment.",
+          "The $postquery variable contains unsanitized user input derived from the REST API parameters."
+        ],
+        "uncertainties": [
+          "The reachability of the $debug==1 condition is not verified.",
+          "The exact content and sanitization state of $postquery at the point of the sink are not fully traced."
+        ],
+        "missing_context": [
+          "Full data flow analysis of how REST parameters influence the construction of $postquery.",
+          "Verification of whether $debug can be controlled by an unauthenticated user."
+        ],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/collapsing-categories/v1/get/",
+        "parameter": "taxonomy"
+      },
+      "prerequisites": [],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "taxonomy": "category"
+          },
+          "expected_observation": "The API returns a valid JSON response without triggering debug output.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002",
+            "ev-003"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "taxonomy": "<script>alert(1)</script>"
+          },
+          "expected_observation": "The application reflects the input in the response body if debug mode is active.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002",
+            "ev-003"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "collapscat.php",
+          "line": 95,
+          "expression": "{\n\t\t$wrapper_attributes = get_block_wrapper_attributes();\n\n\t\tinclude('collapsCatStyles.php');\n\t\t$html = '';\n\t\t$number = $attributes['blockId'];\n\t\t$instance = $a"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "collapscatlist.php",
+          "line": 554,
+          "expression": "echo \"POST QUERY:\\n $postquery\\n\";"
+        },
+        {
+          "evidence_id": "ev-003",
+          "kind": "source",
+          "file_path": "collapscat.php",
+          "line": 259,
+          "expression": "$request->get_params()"
+        }
+      ],
+      "diagnostics": [
+        "Static source-to-sink path is resolved but conditional-branch-guarded (runtime reachability requires sandbox verification)",
+        "The endpoint /wp-json/collapsing-categories/v1/get/ processes user input which may be reflected in debug output.",
+        "Testing focuses on whether the 'taxonomy' parameter is reflected unsanitized in the response.",
+        "Static path is conditional-branch-guarded; runtime reachability requires sandbox verification"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-C9A4E52B1C3D561B",
+      "candidate_id": "CAND-C9A4E52B1C3D561B",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-79",
+          "origin": "static"
+        }
+      ],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "The render_callback function in collapscat.php constructs HTML output using block attributes and returns it via sprintf. The analysis identifies a potential Cross-Site Scripting (CWE-79) vulnerability where user-controlled attributes might be rendered into the DOM without sufficient sanitization.",
+        "observed_facts": [
+          "The render_callback function accepts an $attributes array.",
+          "The $html variable is constructed using data derived from $attributes.",
+          "The function returns an HTML string containing $html via sprintf.",
+          "The source of the data is identified at line 95 and the sink at line 119."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-79",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The $attributes array contains user-supplied data that is not sanitized before being included in the $html string.",
+          "The output of render_callback is rendered directly in the browser."
+        ],
+        "uncertainties": [
+          "The exact content of $html is determined by the collapsCat function, which is not fully analyzed.",
+          "The sanitization status of $attributes before reaching render_callback is unknown."
+        ],
+        "missing_context": [
+          "Definition of the collapsCat function.",
+          "Input validation or sanitization routines applied to $attributes prior to the render_callback call."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "collapscat.php",
+          "line": 95,
+          "expression": "{\n\t\t$wrapper_attributes = get_block_wrapper_attributes();\n\n\t\tinclude('collapsCatStyles.php');\n\t\t$html = '';\n\t\t$number = $attributes['blockId'];\n\t\t$instance = $a"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "collapscat.php",
+          "line": 119,
+          "expression": "return sprintf(\n\t\t\t'<div %1$s>%2$s</div>',\n\t\t\t$wrapper_attributes,\n\t\t\t$html\n\t\t);"
+        }
+      ],
+      "diagnostics": [
+        "Module 1 taint path is incomplete",
+        "Module 1 has unresolved semantics",
+        "The provided entry_context is null, preventing the identification of a specific route, method, or parameter for testing.",
+        "The analysis of collapscat.php suggests a potential XSS vulnerability, but without a concrete endpoint or parameter, automated testing cannot be performed.",
+        "Further investigation is required to map the render_callback function to a reachable HTTP endpoint.",
+        "Discarded generated test cases: entry_context lacks HTTP route and parameter"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-D1AFF86CC10611A5",
+      "candidate_id": "CAND-D1AFF86CC10611A5",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "collapscatlist.php",
+          "line": 147,
+          "expression": "$date=preg_replace(\"/-/\", '/', $post2->date);"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-EBFF03B3A082D781",
+      "candidate_id": "CAND-EBFF03B3A082D781",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Skipped live LLM call for ML-only candidate lacking static path and entry_context; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+        ],
+        "missing_context": [
+          "static_path",
+          "entry_context",
+          "cwe_hypothesis"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "ml_sink_slice",
+          "file_path": "collapscatlist.php",
+          "line": 368,
+          "expression": "$text = preg_replace(\"/[\\r\\n][\\r\\n]?/\", \"<br />\", $text);"
+        }
+      ],
+      "diagnostics": [
+        "Skipped live LLM call: ML-only candidate lacks static flow and entry_context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    }
+  ],
+  "diagnostics": []
+}

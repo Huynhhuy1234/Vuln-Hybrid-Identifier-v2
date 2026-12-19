@@ -1,0 +1,666 @@
+{
+  "schema_version": "1.0",
+  "source_scan": {
+    "schema_version": "2.0",
+    "scan_id": "3188f22505bc73d1"
+  },
+  "plans": [
+    {
+      "plan_id": "PLAN-065A6ED0611AE760",
+      "candidate_id": "CAND-065A6ED0611AE760",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "Planning failed; no vulnerability conclusion",
+        "observed_facts": [],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "CAND-065A6ED0611AE760: deferred retry failed after initial error (CAND-065A6ED0611AE760: ProviderError: Gemini response failed: [provider=gemini][model=gemini-3.5-flash-lite][status=503][err_type=ServerError][retryable=true] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.); retry error: ProviderError: Gemini response failed: [provider=gemini][model=gemini-3.5-flash-lite][status=503][err_type=ServerError][retryable=true] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+        ],
+        "missing_context": [],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "CAND-065A6ED0611AE760: deferred retry failed after initial error (CAND-065A6ED0611AE760: ProviderError: Gemini response failed: [provider=gemini][model=gemini-3.5-flash-lite][status=503][err_type=ServerError][retryable=true] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.); retry error: ProviderError: Gemini response failed: [provider=gemini][model=gemini-3.5-flash-lite][status=503][err_type=ServerError][retryable=true] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-238DBACB2D5D8B05",
+      "candidate_id": "CAND-238DBACB2D5D8B05",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-89",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "The application receives parameters from a REST API request and passes them to a database query function where they reach a $wpdb->get_results sink, guarded by conditional branches.",
+        "observed_facts": [
+          "Source identified at collapscat.php:259 via $request->get_params()",
+          "Sink identified at collapscatlist.php:495 via $wpdb->get_results($postquery)"
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-89",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "Parameters from the REST request flow into the database query construction without complete sanitization."
+        ],
+        "uncertainties": [
+          "Branch reachability and sanitization status depend on runtime conditions due to conditional branch guards."
+        ],
+        "missing_context": [
+          "Complete dataflow between extract($options) and the construction of $postquery."
+        ],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/collapsing-categories/v1/get/",
+        "parameter": "taxonomy"
+      },
+      "prerequisites": [
+        "Ensure the WordPress REST API endpoint is accessible.",
+        "Verify plugin Collapsing Categories is installed and active."
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "taxonomy": "category"
+          },
+          "expected_observation": "The endpoint returns a normal JSON response containing posts for the specified taxonomy.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "taxonomy": "category' OR '1'='1"
+          },
+          "expected_observation": "The application handles the input safely or exhibits modified query behavior.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-003",
+          "kind": "security_probe",
+          "input": {
+            "taxonomy": "category') AND SLEEP(1)-- -"
+          },
+          "expected_observation": "A time delay may be observed if the database query interprets the SQL fragment literally.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "collapscat.php",
+          "line": 259,
+          "expression": "$request->get_params()"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "collapscatlist.php",
+          "line": 495,
+          "expression": "$wpdb->get_results($postquery)"
+        }
+      ],
+      "diagnostics": [
+        "Static source-to-sink path is resolved but conditional-branch-guarded (runtime reachability requires sandbox verification)",
+        "Target successfully mapped from entry context.",
+        "Parameter taxonomy chosen from parameter_candidates.",
+        "Static path is conditional-branch-guarded; runtime reachability requires sandbox verification"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-249CBEA622845885",
+      "candidate_id": "CAND-249CBEA622845885",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Analysis of getCollapsCatLink in collapscatlist.php shows no resolved paths or strong CWE hypotheses provided.",
+        "observed_facts": [
+          "The function getCollapsCatLink takes parameters cat and catlink in collapscatlist.php."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [],
+        "uncertainties": [
+          "No entry context or explicit paths were provided to verify vulnerability reachability."
+        ],
+        "missing_context": [
+          "Entry context and complete call path to sink are missing."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No entry context was provided.",
+        "Candidate lacks supported static CWE or entry context; requires additional context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-387780FBD19C08F3",
+      "candidate_id": "CAND-387780FBD19C08F3",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "The candidate function add_to_includes in collapscatlist.php recursively adds category parents to an inclusion array. There are no complete source-to-sink paths or explicit vulnerability evidence provided.",
+        "observed_facts": [
+          "The function add_to_includes is defined in collapscatlist.php.",
+          "The function recursively calls itself using get_category($cat->parent)."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "The input data structures represent category objects and arrays."
+        ],
+        "uncertainties": [
+          "No vulnerability sink is present in the provided snippet, and entry_context is null."
+        ],
+        "missing_context": [
+          "Caller context and definition of input variables."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No entry context was provided.",
+        "Candidate lacks supported static CWE or entry context; requires additional context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-3DE756F6BDEB312B",
+      "candidate_id": "CAND-3DE756F6BDEB312B",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The candidate method CollapsCat.get_term_counts accesses property term_id on a parameter without paths or source-to-sink flow.",
+        "observed_facts": [
+          "CollapsCat.get_term_counts is defined in collapscat.php from line 208 to 214.",
+          "No paths or evidence items are present in the candidate."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "The parameter passed to get_term_counts is assumed to be an object with a term_id property."
+        ],
+        "uncertainties": [
+          "Whether the method is reachable or receives tainted input is unknown due to missing entry context and paths."
+        ],
+        "missing_context": [
+          "Caller context and data flow paths leading into get_term_counts."
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No entry context or valid target route was provided in the untrusted candidate JSON."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-6BF060AD71CC8443",
+      "candidate_id": "CAND-6BF060AD71CC8443",
+      "language": "php",
+      "hypothesized_cwes": [
+        {
+          "cwe": "CWE-79",
+          "origin": "static"
+        }
+      ],
+      "readiness": "ready",
+      "reasoning": {
+        "summary": "A static source-to-sink path from a REST request parameter to an echo debug statement was identified, guarded by a conditional branch.",
+        "observed_facts": [
+          "The source is located at collapscat.php line 259 via $request->get_params().",
+          "The sink is located at collapscatlist.php line 554 via echo statement.",
+          "The entry context is a WordPress REST API route registered at /wp-json/collapsing-categories/v1/get/."
+        ],
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "hypotheses": [
+          {
+            "cwe": "CWE-79",
+            "origin": "static"
+          }
+        ],
+        "assumptions": [
+          "The debug variable enables the conditional branch enclosing the sink."
+        ],
+        "uncertainties": [
+          "Whether the debug condition can be triggered via user-controlled input."
+        ],
+        "missing_context": [
+          "Definition and initialization flow of the $debug variable."
+        ],
+        "disposition": "plausible"
+      },
+      "target": {
+        "method": "GET",
+        "route": "/wp-json/collapsing-categories/v1/get/",
+        "parameter": "taxonomy"
+      },
+      "prerequisites": [
+        "Ensure the collapsing-categories plugin is active and accessible via REST API."
+      ],
+      "test_cases": [
+        {
+          "test_id": "TEST-001",
+          "kind": "baseline",
+          "input": {
+            "taxonomy": "category"
+          },
+          "expected_observation": "The endpoint returns normal JSON output without reflecting input in a debug context.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        },
+        {
+          "test_id": "TEST-002",
+          "kind": "security_probe",
+          "input": {
+            "taxonomy": "<script>alert(1)</script>"
+          },
+          "expected_observation": "The input is reflected within the debug response payload.",
+          "evidence_ids": [
+            "ev-001",
+            "ev-002"
+          ]
+        }
+      ],
+      "execution_status": "not_executed",
+      "evidence_catalog": [
+        {
+          "evidence_id": "ev-001",
+          "kind": "source",
+          "file_path": "collapscat.php",
+          "line": 259,
+          "expression": "$request->get_params()"
+        },
+        {
+          "evidence_id": "ev-002",
+          "kind": "sink",
+          "file_path": "collapscatlist.php",
+          "line": 554,
+          "expression": "echo \"POST QUERY:\\n $postquery\\n\";"
+        }
+      ],
+      "diagnostics": [
+        "Static source-to-sink path is resolved but conditional-branch-guarded (runtime reachability requires sandbox verification)",
+        "Baseline and probe test cases formulated for parameter taxonomy.",
+        "Static path is conditional-branch-guarded; runtime reachability requires sandbox verification"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-869503B6499BDBBA",
+      "candidate_id": "CAND-869503B6499BDBBA",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The candidate function sets script translations using standard WordPress APIs without any clear source-to-sink vulnerability path or listed hypotheses.",
+        "observed_facts": [
+          "The code registers a block type and sets script translations via WordPress functions like wp_set_script_translations."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "Standard WordPress plugin initialization routines are assumed to be secure unless explicit taint flow is shown."
+        ],
+        "uncertainties": [
+          "No explicit vulnerability path or sink is present."
+        ],
+        "missing_context": [
+          "Missing entry context and full taint flow path."
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No entry context or target route provided in candidate JSON."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-AD2599728711DB84",
+      "candidate_id": "CAND-AD2599728711DB84",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The candidate code registers a REST route and a block type initialization in PHP, but contains no paths or explicit vulnerabilities.",
+        "observed_facts": [
+          "The code registers a REST API route 'collapsing-categories/v1' with a 'permission_callback' of '__return_true'.",
+          "The code registers a block type with a render callback via 'create_block_collapscat_block_init'."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "No entry context or exploit path was provided in the candidate data."
+        ],
+        "uncertainties": [
+          "It is uncertain whether the callback functions perform any insecure data handling without viewing their implementations."
+        ],
+        "missing_context": [
+          "Implementation details of 'collapsing_categories_rest' and 'CollapsCat::render_callback'."
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No entry context or target route provided in candidate data."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-BF9D3DD6BBBDE25D",
+      "candidate_id": "CAND-BF9D3DD6BBBDE25D",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The candidate shows an initialization method in collapscat.php loading a textdomain, with no explicit source-to-sink vulnerability path or listed CWE hypotheses.",
+        "observed_facts": [
+          "collapscat.php defines CollapsCat::init_textdomain and CollapsCat::init methods.",
+          "add_action and register_activation_hook are used to hook these methods."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "No specific vulnerability patterns are confirmed without further input or paths."
+        ],
+        "uncertainties": [
+          "The exact presence of a vulnerability cannot be determined from the provided excerpts alone."
+        ],
+        "missing_context": [
+          "Complete source-to-sink data flow paths and entry context."
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No entry context or route provided."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-DAD91F1249A8B216",
+      "candidate_id": "CAND-DAD91F1249A8B216",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "Analysis of the CollapsCat::get_all_parent_terms method in collapscat.php showing recursive parent term retrieval without explicit security vulnerabilities or complete paths.",
+        "observed_facts": [
+          "The method CollapsCat::get_all_parent_terms processes term parent mappings recursively.",
+          "No explicit source-to-sink path is established."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "The input term_parents_map is derived from internal term structures."
+        ],
+        "uncertainties": [
+          "Complete entry context and calling parameters are missing.",
+          "No specific vulnerability class is identified by static analysis."
+        ],
+        "missing_context": [
+          "Entry context for the method invocation",
+          "Caller details and input sources"
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No entry context available from untrusted candidate data.",
+        "Candidate lacks supported static CWE or entry context; requires additional context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-EDFA2CB42825D967",
+      "candidate_id": "CAND-EDFA2CB42825D967",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The method CollapsCat.map_parent_terms maps parent terms from a given array of terms in PHP. No source-to-sink path or CWE hypotheses are present.",
+        "observed_facts": [
+          "The method CollapsCat.map_parent_terms iterates over terms and builds a mapping of child to parent term IDs based on $term->parent."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "The input terms structure corresponds to standard WordPress term objects."
+        ],
+        "uncertainties": [
+          "No vulnerability path or taint flow is identified."
+        ],
+        "missing_context": [
+          "Caller context and source of the terms parameter are missing."
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No target route or entry context was provided."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-F58A58C3B79041F8",
+      "candidate_id": "CAND-F58A58C3B79041F8",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "unsupported",
+      "reasoning": {
+        "summary": "The candidate function checkCurrentCat performs a recursive check on categories and adds slugs to the global autoExpand array without a recognized vulnerability pattern.",
+        "observed_facts": [
+          "The function checkCurrentCat is defined in collapscatlist.php."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "Inputs to checkCurrentCat are derived from standard application flow."
+        ],
+        "uncertainties": [
+          "No explicit vulnerability or taint sink was identified."
+        ],
+        "missing_context": [
+          "Caller context and complete data flow paths are missing."
+        ],
+        "disposition": "unsupported"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "No entry context was provided."
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    },
+    {
+      "plan_id": "PLAN-FC549ED0D569F983",
+      "candidate_id": "CAND-FC549ED0D569F983",
+      "language": "php",
+      "hypothesized_cwes": [],
+      "readiness": "needs_context",
+      "reasoning": {
+        "summary": "The method collapsing_categories_rest handles REST API requests and invokes collapsCat with request parameters and cookies. No CWE hypotheses or complete paths are provided.",
+        "observed_facts": [
+          "collapsing_categories_rest function retrieves parameters from WP_REST_Request and passes them along with $_COOKIE to collapsCat."
+        ],
+        "supporting_evidence_ids": [],
+        "hypotheses": [],
+        "assumptions": [
+          "No specific CWE hypothesis was provided in the candidate data."
+        ],
+        "uncertainties": [
+          "The complete data flow from source to sink is not fully detailed in the provided excerpts."
+        ],
+        "missing_context": [
+          "Entry context and full source-to-sink path details are missing."
+        ],
+        "disposition": "uncertain"
+      },
+      "target": {
+        "method": null,
+        "route": null,
+        "parameter": null
+      },
+      "prerequisites": [],
+      "test_cases": [],
+      "execution_status": "not_executed",
+      "evidence_catalog": [],
+      "diagnostics": [
+        "Insufficient entry context and missing route details prevented the generation of test cases.",
+        "Candidate lacks supported static CWE or entry context; requires additional context"
+      ],
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "prompt_version": "reasoning-v2+generation-v2"
+    }
+  ],
+  "diagnostics": [
+    "CAND-065A6ED0611AE760: deferred retry failed after initial error (CAND-065A6ED0611AE760: ProviderError: Gemini response failed: [provider=gemini][model=gemini-3.5-flash-lite][status=503][err_type=ServerError][retryable=true] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.); retry error: ProviderError: Gemini response failed: [provider=gemini][model=gemini-3.5-flash-lite][status=503][err_type=ServerError][retryable=true] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  ]
+}

@@ -1,0 +1,1905 @@
+{
+  "models": [
+    "php_exp_08",
+    "php_v3_et",
+    "php_v3_lr"
+  ],
+  "targets": [
+    {
+      "category": "wp_sard_cves",
+      "name": "149025-v1.0.0",
+      "php_files": 1,
+      "total_functions": 0,
+      "static_findings": 3,
+      "static_cwes": {
+        "CWE-79": 2,
+        "CWE-89": 1
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_et": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_lr": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "149026-v1.0.0",
+      "php_files": 1,
+      "total_functions": 0,
+      "static_findings": 3,
+      "static_cwes": {
+        "CWE-79": 2,
+        "CWE-89": 1
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_et": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_lr": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "149027-v1.0.0",
+      "php_files": 1,
+      "total_functions": 1,
+      "static_findings": 0,
+      "static_cwes": {},
+      "ml": {
+        "php_exp_08": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_et": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_lr": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "149028-v1.0.0",
+      "php_files": 1,
+      "total_functions": 141,
+      "static_findings": 9,
+      "static_cwes": {
+        "CWE-116": 8,
+        "CWE-89": 1
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 59,
+          "flag_rate": 0.4184,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "have_posts",
+              "score": 0.8622
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "rewind_posts",
+              "score": 0.8622
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "is_day",
+              "score": 0.8514
+            }
+          ]
+        },
+        "php_v3_et": {
+          "flagged": 41,
+          "flag_rate": 0.2908,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "is_attachment",
+              "score": 0.8066
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "is_preview",
+              "score": 0.8066
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "is_archive",
+              "score": 0.8066
+            }
+          ]
+        },
+        "php_v3_lr": {
+          "flagged": 45,
+          "flag_rate": 0.3191,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "wp_head",
+              "score": 0.99
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "wp_footer",
+              "score": 0.99
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "start_wp",
+              "score": 0.9733
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "149031-v1.0.0",
+      "php_files": 1,
+      "total_functions": 0,
+      "static_findings": 0,
+      "static_cwes": {},
+      "ml": {
+        "php_exp_08": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_et": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_lr": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "149032-v1.0.0",
+      "php_files": 1,
+      "total_functions": 24,
+      "static_findings": 6,
+      "static_cwes": {
+        "CWE-79": 6
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 2,
+          "flag_rate": 0.0833,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/template-functions-links.php",
+              "symbol": "the_permalink",
+              "score": 0.7692
+            },
+            {
+              "file": "wp-includes/template-functions-links.php",
+              "symbol": "permalink_link",
+              "score": 0.7692
+            }
+          ]
+        },
+        "php_v3_et": {
+          "flagged": 2,
+          "flag_rate": 0.0833,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/template-functions-links.php",
+              "symbol": "the_permalink",
+              "score": 0.7195
+            },
+            {
+              "file": "wp-includes/template-functions-links.php",
+              "symbol": "permalink_link",
+              "score": 0.7195
+            }
+          ]
+        },
+        "php_v3_lr": {
+          "flagged": 2,
+          "flag_rate": 0.0833,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/template-functions-links.php",
+              "symbol": "the_permalink",
+              "score": 0.9682
+            },
+            {
+              "file": "wp-includes/template-functions-links.php",
+              "symbol": "permalink_link",
+              "score": 0.9682
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "149033-v1.0.0",
+      "php_files": 3,
+      "total_functions": 0,
+      "static_findings": 11,
+      "static_cwes": {
+        "CWE-601": 2,
+        "CWE-79": 6,
+        "CWE-89": 3
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_et": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_lr": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "149034-v1.0.0",
+      "php_files": 1,
+      "total_functions": 0,
+      "static_findings": 2,
+      "static_cwes": {
+        "CWE-601": 1,
+        "CWE-89": 1
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_et": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_lr": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "149036-v1.0.0",
+      "php_files": 1,
+      "total_functions": 141,
+      "static_findings": 9,
+      "static_cwes": {
+        "CWE-116": 8,
+        "CWE-89": 1
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 59,
+          "flag_rate": 0.4184,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "rewind_posts",
+              "score": 0.8622
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "have_posts",
+              "score": 0.8622
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "in_the_loop",
+              "score": 0.8514
+            }
+          ]
+        },
+        "php_v3_et": {
+          "flagged": 41,
+          "flag_rate": 0.2908,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "is_day",
+              "score": 0.8066
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "is_feed",
+              "score": 0.8066
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "is_attachment",
+              "score": 0.8066
+            }
+          ]
+        },
+        "php_v3_lr": {
+          "flagged": 45,
+          "flag_rate": 0.3191,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "wp_head",
+              "score": 0.99
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "wp_footer",
+              "score": 0.99
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "start_wp",
+              "score": 0.9733
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "149037-v1.0.0",
+      "php_files": 1,
+      "total_functions": 29,
+      "static_findings": 0,
+      "static_cwes": {},
+      "ml": {
+        "php_exp_08": {
+          "flagged": 9,
+          "flag_rate": 0.3103,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/template-functions-general.php",
+              "symbol": "rsd_link",
+              "score": 0.8291
+            },
+            {
+              "file": "wp-includes/template-functions-general.php",
+              "symbol": "the_date_xml",
+              "score": 0.7837
+            },
+            {
+              "file": "wp-includes/template-functions-general.php",
+              "symbol": "wp_meta",
+              "score": 0.743
+            }
+          ]
+        },
+        "php_v3_et": {
+          "flagged": 3,
+          "flag_rate": 0.1034,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/template-functions-general.php",
+              "symbol": "rsd_link",
+              "score": 0.7303
+            },
+            {
+              "file": "wp-includes/template-functions-general.php",
+              "symbol": "wp_meta",
+              "score": 0.7087
+            },
+            {
+              "file": "wp-includes/template-functions-general.php",
+              "symbol": "the_date_xml",
+              "score": 0.7026
+            }
+          ]
+        },
+        "php_v3_lr": {
+          "flagged": 11,
+          "flag_rate": 0.3793,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/template-functions-general.php",
+              "symbol": "wp_meta",
+              "score": 0.99
+            },
+            {
+              "file": "wp-includes/template-functions-general.php",
+              "symbol": "rsd_link",
+              "score": 0.922
+            },
+            {
+              "file": "wp-includes/template-functions-general.php",
+              "symbol": "the_date_xml",
+              "score": 0.8242
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "149038-v1.0.0",
+      "php_files": 1,
+      "total_functions": 78,
+      "static_findings": 6,
+      "static_cwes": {
+        "CWE-22": 2,
+        "CWE-89": 4
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 28,
+          "flag_rate": 0.359,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-admin/admin-functions.php",
+              "symbol": "browse_happy",
+              "score": 0.9212
+            },
+            {
+              "file": "wp-admin/admin-functions.php",
+              "symbol": "get_meta_keys",
+              "score": 0.8895
+            },
+            {
+              "file": "wp-admin/admin-functions.php",
+              "symbol": "get_importers",
+              "score": 0.8542
+            }
+          ]
+        },
+        "php_v3_et": {
+          "flagged": 12,
+          "flag_rate": 0.1538,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-admin/admin-functions.php",
+              "symbol": "get_importers",
+              "score": 0.8001
+            },
+            {
+              "file": "wp-admin/admin-functions.php",
+              "symbol": "browse_happy",
+              "score": 0.7996
+            },
+            {
+              "file": "wp-admin/admin-functions.php",
+              "symbol": "add_user",
+              "score": 0.7682
+            }
+          ]
+        },
+        "php_v3_lr": {
+          "flagged": 18,
+          "flag_rate": 0.2308,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-admin/admin-functions.php",
+              "symbol": "browse_happy",
+              "score": 0.9857
+            },
+            {
+              "file": "wp-admin/admin-functions.php",
+              "symbol": "get_importers",
+              "score": 0.9834
+            },
+            {
+              "file": "wp-admin/admin-functions.php",
+              "symbol": "get_broken_themes",
+              "score": 0.9829
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "149039-v1.0.0",
+      "php_files": 1,
+      "total_functions": 0,
+      "static_findings": 0,
+      "static_cwes": {},
+      "ml": {
+        "php_exp_08": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_et": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_lr": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "149040-v1.0.0",
+      "php_files": 1,
+      "total_functions": 54,
+      "static_findings": 0,
+      "static_cwes": {},
+      "ml": {
+        "php_exp_08": {
+          "flagged": 31,
+          "flag_rate": 0.5741,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/classes.php",
+              "symbol": "WP_Rewrite.wp_rewrite_rules",
+              "score": 0.8718
+            },
+            {
+              "file": "wp-includes/classes.php",
+              "symbol": "WP_Query.next_post",
+              "score": 0.8538
+            },
+            {
+              "file": "wp-includes/classes.php",
+              "symbol": "WP.WP",
+              "score": 0.8454
+            }
+          ]
+        },
+        "php_v3_et": {
+          "flagged": 14,
+          "flag_rate": 0.2593,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/classes.php",
+              "symbol": "WP_Rewrite.wp_rewrite_rules",
+              "score": 0.8256
+            },
+            {
+              "file": "wp-includes/classes.php",
+              "symbol": "WP.WP",
+              "score": 0.8057
+            },
+            {
+              "file": "wp-includes/classes.php",
+              "symbol": "WP_Query.init_query_flags",
+              "score": 0.7889
+            }
+          ]
+        },
+        "php_v3_lr": {
+          "flagged": 14,
+          "flag_rate": 0.2593,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/classes.php",
+              "symbol": "WP_Query.parse_query_vars",
+              "score": 0.976
+            },
+            {
+              "file": "wp-includes/classes.php",
+              "symbol": "WP.init",
+              "score": 0.9696
+            },
+            {
+              "file": "wp-includes/classes.php",
+              "symbol": "WP_Rewrite.WP_Rewrite",
+              "score": 0.9665
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "149041-v1.0.0",
+      "php_files": 13,
+      "total_functions": 328,
+      "static_findings": 35,
+      "static_cwes": {
+        "CWE-116": 8,
+        "CWE-22": 2,
+        "CWE-601": 3,
+        "CWE-79": 12,
+        "CWE-89": 10
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 129,
+          "flag_rate": 0.3933,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-admin/admin-functions.php",
+              "symbol": "browse_happy",
+              "score": 0.9212
+            },
+            {
+              "file": "wp-admin/admin-functions.php",
+              "symbol": "get_meta_keys",
+              "score": 0.8895
+            },
+            {
+              "file": "wp-includes/classes.php",
+              "symbol": "WP_Rewrite.wp_rewrite_rules",
+              "score": 0.8718
+            }
+          ]
+        },
+        "php_v3_et": {
+          "flagged": 72,
+          "flag_rate": 0.2195,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/classes.php",
+              "symbol": "WP_Rewrite.wp_rewrite_rules",
+              "score": 0.8256
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "is_day",
+              "score": 0.8066
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "is_attachment",
+              "score": 0.8066
+            }
+          ]
+        },
+        "php_v3_lr": {
+          "flagged": 90,
+          "flag_rate": 0.2744,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "wp_head",
+              "score": 0.99
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "wp_footer",
+              "score": 0.99
+            },
+            {
+              "file": "wp-includes/template-functions-general.php",
+              "symbol": "wp_meta",
+              "score": 0.99
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "149235-v1.0.0",
+      "php_files": 1,
+      "total_functions": 0,
+      "static_findings": 3,
+      "static_cwes": {
+        "CWE-79": 2,
+        "CWE-89": 1
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_et": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_lr": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "231381-v1.0.0",
+      "php_files": 3,
+      "total_functions": 0,
+      "static_findings": 11,
+      "static_cwes": {
+        "CWE-601": 2,
+        "CWE-79": 6,
+        "CWE-89": 3
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_et": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_lr": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "231382-v1.0.0",
+      "php_files": 1,
+      "total_functions": 141,
+      "static_findings": 9,
+      "static_cwes": {
+        "CWE-116": 8,
+        "CWE-89": 1
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 59,
+          "flag_rate": 0.4184,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "rewind_posts",
+              "score": 0.8622
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "have_posts",
+              "score": 0.8622
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "is_preview",
+              "score": 0.8514
+            }
+          ]
+        },
+        "php_v3_et": {
+          "flagged": 41,
+          "flag_rate": 0.2908,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "in_the_loop",
+              "score": 0.8066
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "is_attachment",
+              "score": 0.8066
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "is_preview",
+              "score": 0.8066
+            }
+          ]
+        },
+        "php_v3_lr": {
+          "flagged": 45,
+          "flag_rate": 0.3191,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "wp_head",
+              "score": 0.99
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "wp_footer",
+              "score": 0.99
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "start_wp",
+              "score": 0.9733
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "231383-v1.0.0",
+      "php_files": 1,
+      "total_functions": 1,
+      "static_findings": 1,
+      "static_cwes": {
+        "CWE-89": 1
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_et": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_lr": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "231383-v2.0.0",
+      "php_files": 1,
+      "total_functions": 1,
+      "static_findings": 1,
+      "static_cwes": {
+        "CWE-89": 1
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_et": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_lr": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "231384-v1.0.0",
+      "php_files": 1,
+      "total_functions": 0,
+      "static_findings": 8,
+      "static_cwes": {
+        "CWE-601": 2,
+        "CWE-79": 4,
+        "CWE-89": 2
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_et": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_lr": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "231384-v2.0.0",
+      "php_files": 2,
+      "total_functions": 14,
+      "static_findings": 8,
+      "static_cwes": {
+        "CWE-601": 2,
+        "CWE-79": 4,
+        "CWE-89": 2
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 3,
+          "flag_rate": 0.2143,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/pluggable-functions.php",
+              "symbol": "update_user_cache",
+              "score": 0.8412
+            },
+            {
+              "file": "wp-includes/pluggable-functions.php",
+              "symbol": "is_user_logged_in",
+              "score": 0.8028
+            },
+            {
+              "file": "wp-includes/pluggable-functions.php",
+              "symbol": "wp_clearcookie",
+              "score": 0.7444
+            }
+          ]
+        },
+        "php_v3_et": {
+          "flagged": 3,
+          "flag_rate": 0.2143,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/pluggable-functions.php",
+              "symbol": "update_user_cache",
+              "score": 0.7946
+            },
+            {
+              "file": "wp-includes/pluggable-functions.php",
+              "symbol": "is_user_logged_in",
+              "score": 0.677
+            },
+            {
+              "file": "wp-includes/pluggable-functions.php",
+              "symbol": "wp_clearcookie",
+              "score": 0.6015
+            }
+          ]
+        },
+        "php_v3_lr": {
+          "flagged": 3,
+          "flag_rate": 0.2143,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/pluggable-functions.php",
+              "symbol": "update_user_cache",
+              "score": 0.9041
+            },
+            {
+              "file": "wp-includes/pluggable-functions.php",
+              "symbol": "wp_clearcookie",
+              "score": 0.8986
+            },
+            {
+              "file": "wp-includes/pluggable-functions.php",
+              "symbol": "auth_redirect",
+              "score": 0.8539
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "231385-v1.0.0",
+      "php_files": 1,
+      "total_functions": 141,
+      "static_findings": 9,
+      "static_cwes": {
+        "CWE-116": 8,
+        "CWE-89": 1
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 59,
+          "flag_rate": 0.4184,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "rewind_posts",
+              "score": 0.8622
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "have_posts",
+              "score": 0.8622
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "is_month",
+              "score": 0.8514
+            }
+          ]
+        },
+        "php_v3_et": {
+          "flagged": 41,
+          "flag_rate": 0.2908,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "is_time",
+              "score": 0.8066
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "is_attachment",
+              "score": 0.8066
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "is_preview",
+              "score": 0.8066
+            }
+          ]
+        },
+        "php_v3_lr": {
+          "flagged": 45,
+          "flag_rate": 0.3191,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "wp_head",
+              "score": 0.99
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "wp_footer",
+              "score": 0.99
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "start_wp",
+              "score": 0.9733
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "wp_sard_cves",
+      "name": "231385-v2.0.0",
+      "php_files": 1,
+      "total_functions": 141,
+      "static_findings": 9,
+      "static_cwes": {
+        "CWE-116": 8,
+        "CWE-89": 1
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 59,
+          "flag_rate": 0.4184,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "have_posts",
+              "score": 0.8622
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "rewind_posts",
+              "score": 0.8622
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "is_time",
+              "score": 0.8514
+            }
+          ]
+        },
+        "php_v3_et": {
+          "flagged": 41,
+          "flag_rate": 0.2908,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "is_archive",
+              "score": 0.8066
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "get_num_queries",
+              "score": 0.8066
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "is_attachment",
+              "score": 0.8066
+            }
+          ]
+        },
+        "php_v3_lr": {
+          "flagged": 45,
+          "flag_rate": 0.3191,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "wp_head",
+              "score": 0.99
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "wp_footer",
+              "score": 0.99
+            },
+            {
+              "file": "wp-includes/functions.php",
+              "symbol": "start_wp",
+              "score": 0.9733
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "real_cves",
+      "name": "all-in-one-wp-security-and-firewall",
+      "php_files": 261,
+      "total_functions": 1460,
+      "static_findings": 19,
+      "static_cwes": {
+        "CWE-601": 7,
+        "CWE-79": 4,
+        "CWE-89": 8
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 651,
+          "flag_rate": 0.4459,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "classes/firewall/rule/rules/6g/rule-block-query-strings-6g.php",
+              "symbol": "AIOWPS\\Firewall\\Rule_Block_Query_Strings_6g.__construct",
+              "score": 0.8711
+            },
+            {
+              "file": "classes/firewall/rule/rules/6g/rule-block-refs-6g.php",
+              "symbol": "AIOWPS\\Firewall\\Rule_Block_Refs_6g.__construct",
+              "score": 0.8711
+            },
+            {
+              "file": "classes/firewall/rule/rules/6g/rule-block-request-strings-6g.php",
+              "symbol": "AIOWPS\\Firewall\\Rule_Block_Request_Strings_6g.__construct",
+              "score": 0.8711
+            }
+          ]
+        },
+        "php_v3_et": {
+          "flagged": 336,
+          "flag_rate": 0.2301,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "classes/updraftcentral-wp-security-commands.php",
+              "symbol": "UpdraftCentral_WP_Security_Commands.__construct",
+              "score": 0.8185
+            },
+            {
+              "file": "classes/firewall/libs/traits/file-prefix-trait.php",
+              "symbol": "AIOWPS\\Firewall\\File_Prefix_Trait.get_prefix_description",
+              "score": 0.7985
+            },
+            {
+              "file": "classes/firewall/libs/wp-security-firewall-allow-list.php",
+              "symbol": "AIOWPS\\Firewall\\Allow_List.get_prefix_description",
+              "score": 0.7985
+            }
+          ]
+        },
+        "php_v3_lr": {
+          "flagged": 544,
+          "flag_rate": 0.3726,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "admin/wp-security-firewall-setup-notice.php",
+              "symbol": "AIOWPSecurity_Firewall_Setup_Notice.render_manual_notice_footer",
+              "score": 0.9922
+            },
+            {
+              "file": "other-includes/wp-security-rename-login-feature.php",
+              "symbol": "wp_shake_js",
+              "score": 0.9852
+            },
+            {
+              "file": "classes/wp-security-captcha.php",
+              "symbol": "AIOWPSecurity_Captcha.contact_form_7_tag_generator_button",
+              "score": 0.9833
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "real_cves",
+      "name": "codecolorer",
+      "php_files": 262,
+      "total_functions": 165,
+      "static_findings": 4,
+      "static_cwes": {
+        "CWE-22": 1,
+        "CWE-400": 1,
+        "CWE-79": 1,
+        "CWE-862": 1
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 72,
+          "flag_rate": 0.4364,
+          "gt_hits": [],
+          "gt_total": 3,
+          "top3": [
+            {
+              "file": "lib/geshi.php",
+              "symbol": "GeSHi.get_multiline_span",
+              "score": 0.8482
+            },
+            {
+              "file": "lib/geshi.php",
+              "symbol": "GeSHi.get_time",
+              "score": 0.8482
+            },
+            {
+              "file": "lib/geshi.php",
+              "symbol": "GeSHi.get_version",
+              "score": 0.8453
+            }
+          ]
+        },
+        "php_v3_et": {
+          "flagged": 18,
+          "flag_rate": 0.1091,
+          "gt_hits": [],
+          "gt_total": 3,
+          "top3": [
+            {
+              "file": "lib/geshi.php",
+              "symbol": "GeSHi.get_multiline_span",
+              "score": 0.7881
+            },
+            {
+              "file": "lib/geshi.php",
+              "symbol": "GeSHi.get_time",
+              "score": 0.7881
+            },
+            {
+              "file": "lib/geshi.php",
+              "symbol": "GeSHi.get_version",
+              "score": 0.7841
+            }
+          ]
+        },
+        "php_v3_lr": {
+          "flagged": 22,
+          "flag_rate": 0.1333,
+          "gt_hits": [],
+          "gt_total": 3,
+          "top3": [
+            {
+              "file": "codecolorer-admin.php",
+              "symbol": "CodeColorerAdmin.show",
+              "score": 0.9741
+            },
+            {
+              "file": "codecolorer-core.php",
+              "symbol": "CodeColorer.showGeshiWarning",
+              "score": 0.9718
+            },
+            {
+              "file": "codecolorer.php",
+              "symbol": "CodeColorerLoader.currentUserCanEditContent",
+              "score": 0.9325
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "real_cves",
+      "name": "collapsing-categories",
+      "php_files": 6,
+      "total_functions": 25,
+      "static_findings": 4,
+      "static_cwes": {
+        "CWE-79": 2,
+        "CWE-89": 2
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 7,
+          "flag_rate": 0.28,
+          "gt_hits": [],
+          "gt_total": 2,
+          "top3": [
+            {
+              "file": "collapscat.php",
+              "symbol": "create_block_collapscat_block_init",
+              "score": 0.7524
+            },
+            {
+              "file": "collapscat.php",
+              "symbol": "CollapsCat.init_textdomain",
+              "score": 0.7334
+            },
+            {
+              "file": "collapscat.php",
+              "symbol": "collapsing_categories_rest",
+              "score": 0.6579
+            }
+          ]
+        },
+        "php_v3_et": {
+          "flagged": 3,
+          "flag_rate": 0.12,
+          "gt_hits": [],
+          "gt_total": 2,
+          "top3": [
+            {
+              "file": "collapscat.php",
+              "symbol": "collapsing_categories_set_script_translations",
+              "score": 0.6889
+            },
+            {
+              "file": "collapscat.php",
+              "symbol": "create_block_collapscat_block_init",
+              "score": 0.6842
+            },
+            {
+              "file": "collapscat.php",
+              "symbol": "CollapsCat.init_textdomain",
+              "score": 0.651
+            }
+          ]
+        },
+        "php_v3_lr": {
+          "flagged": 3,
+          "flag_rate": 0.12,
+          "gt_hits": [],
+          "gt_total": 2,
+          "top3": [
+            {
+              "file": "collapscat.php",
+              "symbol": "collapsing_categories_set_script_translations",
+              "score": 0.9742
+            },
+            {
+              "file": "collapscat.php",
+              "symbol": "CollapsCat.init_textdomain",
+              "score": 0.9536
+            },
+            {
+              "file": "collapscat.php",
+              "symbol": "create_block_collapscat_block_init",
+              "score": 0.9499
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "real_cves",
+      "name": "cryptx",
+      "php_files": 16,
+      "total_functions": 199,
+      "static_findings": 7,
+      "static_cwes": {
+        "CWE-116": 5,
+        "CWE-400": 1,
+        "CWE-74": 1
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 94,
+          "flag_rate": 0.4724,
+          "gt_hits": [],
+          "gt_total": 5,
+          "top3": [
+            {
+              "file": "classes/CryptX.php",
+              "symbol": "CryptX\\CryptX.resetOptionCaches",
+              "score": 0.8586
+            },
+            {
+              "file": "classes/Config.php",
+              "symbol": "CryptX\\Config.getVersion",
+              "score": 0.8498
+            },
+            {
+              "file": "classes/SecureEncryption.php",
+              "symbol": "CryptX\\SecureEncryption.clearKeyCache",
+              "score": 0.8496
+            }
+          ]
+        },
+        "php_v3_et": {
+          "flagged": 55,
+          "flag_rate": 0.2764,
+          "gt_hits": [],
+          "gt_total": 5,
+          "top3": [
+            {
+              "file": "classes/Admin/SettingsPage.php",
+              "symbol": "CryptX\\Admin\\SettingsPage.__construct",
+              "score": 0.8185
+            },
+            {
+              "file": "classes/SecureEncryption.php",
+              "symbol": "CryptX\\SecureEncryption.getIterations",
+              "score": 0.7983
+            },
+            {
+              "file": "classes/SecureEncryption.php",
+              "symbol": "CryptX\\SecureEncryption.clearKeyCache",
+              "score": 0.7958
+            }
+          ]
+        },
+        "php_v3_lr": {
+          "flagged": 86,
+          "flag_rate": 0.4322,
+          "gt_hits": [],
+          "gt_total": 5,
+          "top3": [
+            {
+              "file": "classes/Admin/SettingsPage.php",
+              "symbol": "CryptX\\Admin\\SettingsPage.renderMissingBuildNotice",
+              "score": 0.9662
+            },
+            {
+              "file": "classes/CryptX.php",
+              "symbol": "CryptX\\CryptX.metaBox",
+              "score": 0.9531
+            },
+            {
+              "file": "classes/SecureEncryption.php",
+              "symbol": "CryptX\\SecureEncryption.clearKeyCache",
+              "score": 0.9361
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "real_cves",
+      "name": "vikappointments",
+      "php_files": 1599,
+      "total_functions": 5910,
+      "static_findings": 45,
+      "static_cwes": {
+        "CWE-22": 5,
+        "CWE-79": 5,
+        "CWE-89": 35
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 2208,
+          "flag_rate": 0.3736,
+          "gt_hits": [],
+          "gt_total": 3,
+          "top3": [
+            {
+              "file": "site/helpers/libraries/cart/option.php",
+              "symbol": "VAPCartOption.getTotalDuration",
+              "score": 0.879
+            },
+            {
+              "file": "site/helpers/pdf/tcpdf/tcpdf.php",
+              "symbol": "TCPDF.isRTLTextDir",
+              "score": 0.8706
+            },
+            {
+              "file": "libraries/adapter/plugin/installer/adapter.php",
+              "symbol": "JPluginInstallerAdapter.getSlug",
+              "score": 0.869
+            }
+          ]
+        },
+        "php_v3_et": {
+          "flagged": 1201,
+          "flag_rate": 0.2032,
+          "gt_hits": [],
+          "gt_total": 3,
+          "top3": [
+            {
+              "file": "site/helpers/libraries/api/api.php",
+              "symbol": "VAPApi.disconnect",
+              "score": 0.8196
+            },
+            {
+              "file": "site/helpers/libraries/customfields/loader.php",
+              "symbol": "VAPCustomFieldsLoader.customers",
+              "score": 0.8167
+            },
+            {
+              "file": "site/helpers/libraries/customfields/loader.php",
+              "symbol": "VAPCustomFieldsLoader.employees",
+              "score": 0.8167
+            }
+          ]
+        },
+        "php_v3_lr": {
+          "flagged": 1508,
+          "flag_rate": 0.2552,
+          "gt_hits": [],
+          "gt_total": 3,
+          "top3": [
+            {
+              "file": "libraries/adapter/dashboard/widget.php",
+              "symbol": "JDashboardWidget.save",
+              "score": 0.9846
+            },
+            {
+              "file": "libraries/update/license.php",
+              "symbol": "VikAppointmentsLicense.install",
+              "score": 0.9771
+            },
+            {
+              "file": "site/helpers/libraries/availability/timeline/block.php",
+              "symbol": "VAPAvailabilityTimelineBlock.toArray",
+              "score": 0.9703
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "real_cves",
+      "name": "woo-product-filter",
+      "php_files": 105,
+      "total_functions": 900,
+      "static_findings": 12,
+      "static_cwes": {
+        "CWE-89": 12
+      },
+      "ml": {
+        "php_exp_08": {
+          "flagged": 400,
+          "flag_rate": 0.4444,
+          "gt_hits": [
+            {
+              "target": "class-woobewoo-pf-woofilters.php:render",
+              "rank": 196,
+              "score": 0.7203
+            }
+          ],
+          "gt_total": 5,
+          "top3": [
+            {
+              "file": "classes/class-woobewoo-pf-response.php",
+              "symbol": "WooBeWoo_PF_Response.isAjax",
+              "score": 0.8584
+            },
+            {
+              "file": "classes/class-woobewoo-pf-db.php",
+              "symbol": "WooBeWoo_PF_Db.getError",
+              "score": 0.8557
+            },
+            {
+              "file": "classes/class-woobewoo-pf-db.php",
+              "symbol": "WooBeWoo_PF_Db.lastID",
+              "score": 0.8557
+            }
+          ]
+        },
+        "php_v3_et": {
+          "flagged": 197,
+          "flag_rate": 0.2189,
+          "gt_hits": [],
+          "gt_total": 5,
+          "top3": [
+            {
+              "file": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+              "symbol": "WooBeWoo_PF_Woofilters.resetMetaKeys",
+              "score": 0.8083
+            },
+            {
+              "file": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+              "symbol": "WooBeWoo_PF_Woofilters_View.resetFiltersCss",
+              "score": 0.8076
+            },
+            {
+              "file": "modules/woofilters/views/class-woobewoo-pf-woofilters-view.php",
+              "symbol": "WooBeWoo_PF_Woofilters_View.resetFilterExistsTerms",
+              "score": 0.8045
+            }
+          ]
+        },
+        "php_v3_lr": {
+          "flagged": 242,
+          "flag_rate": 0.2689,
+          "gt_hits": [],
+          "gt_total": 5,
+          "top3": [
+            {
+              "file": "modules/woofilters/class-woobewoo-pf-woofilters.php",
+              "symbol": "WooBeWoo_PF_Woofilters.addScriptsLisener",
+              "score": 0.9756
+            },
+            {
+              "file": "classes/class-woobewoo-pf-utils.php",
+              "symbol": "WooBeWoo_PF_Utils.getHost",
+              "score": 0.97
+            },
+            {
+              "file": "classes/class-woobewoo-pf-utils.php",
+              "symbol": "WooBeWoo_PF_Utils.getUserBrowserString",
+              "score": 0.9681
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "real_plugins",
+      "name": "classic-editor",
+      "php_files": 1,
+      "total_functions": 40,
+      "static_findings": 0,
+      "static_cwes": {},
+      "ml": {
+        "php_exp_08": {
+          "flagged": 11,
+          "flag_rate": 0.275,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "classic-editor.php",
+              "symbol": "Classic_Editor.safari_18_temp_fix",
+              "score": 0.8666
+            },
+            {
+              "file": "classic-editor.php",
+              "symbol": "Classic_Editor.__construct",
+              "score": 0.844
+            },
+            {
+              "file": "classic-editor.php",
+              "symbol": "Classic_Editor.add_redirect_helper",
+              "score": 0.8426
+            }
+          ]
+        },
+        "php_v3_et": {
+          "flagged": 9,
+          "flag_rate": 0.225,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "classic-editor.php",
+              "symbol": "Classic_Editor.safari_18_temp_fix",
+              "score": 0.7997
+            },
+            {
+              "file": "classic-editor.php",
+              "symbol": "Classic_Editor.add_edit_php_inline_style",
+              "score": 0.7828
+            },
+            {
+              "file": "classic-editor.php",
+              "symbol": "Classic_Editor.print_70_publishing_actions_hotfix",
+              "score": 0.7828
+            }
+          ]
+        },
+        "php_v3_lr": {
+          "flagged": 15,
+          "flag_rate": 0.375,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": [
+            {
+              "file": "classic-editor.php",
+              "symbol": "Classic_Editor.safari_18_temp_fix",
+              "score": 0.973
+            },
+            {
+              "file": "classic-editor.php",
+              "symbol": "Classic_Editor.do_meta_box",
+              "score": 0.9652
+            },
+            {
+              "file": "classic-editor.php",
+              "symbol": "Classic_Editor.settings_2",
+              "score": 0.9476
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "real_plugins",
+      "name": "wp-downgrade",
+      "php_files": 1,
+      "total_functions": 0,
+      "static_findings": 0,
+      "static_cwes": {},
+      "ml": {
+        "php_exp_08": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_et": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        },
+        "php_v3_lr": {
+          "flagged": 0,
+          "flag_rate": 0.0,
+          "gt_hits": [],
+          "gt_total": 0,
+          "top3": []
+        }
+      }
+    }
+  ]
+}

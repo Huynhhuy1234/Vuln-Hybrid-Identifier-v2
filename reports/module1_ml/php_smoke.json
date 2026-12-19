@@ -1,0 +1,24 @@
+{
+  "language": "php",
+  "source_files": 42212,
+  "subset_selected": 236,
+  "subset_parseable": 236,
+  "split_counts": {
+    "train": 178,
+    "validation": 32,
+    "test": 26
+  },
+  "components": [
+    "csv",
+    "ast",
+    "feature",
+    "group_split",
+    "fit",
+    "evaluate",
+    "joblib_export",
+    "joblib_reload"
+  ],
+  "reload_matches": true,
+  "status": "success",
+  "note": "Subset smoke only; no detection metric is reported or used for selection."
+}

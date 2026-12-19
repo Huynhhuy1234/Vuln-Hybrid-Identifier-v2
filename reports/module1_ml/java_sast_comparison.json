@@ -1,0 +1,90 @@
+{
+  "language": "java",
+  "samples": 227,
+  "scope": [
+    "CWE-22",
+    "CWE-78",
+    "CWE-79",
+    "CWE-89"
+  ],
+  "sampling": "seed=42, at most 50 per CWE and label from held-out test",
+  "matching": "SAST positive iff a Candidate V2 hypothesis has both the sample's relative file path and its benchmark CWE; ML positive iff file-level probability meets the validation-selected threshold; hybrid is OR.",
+  "sast": {
+    "precision": 0.5,
+    "recall": 0.008403361344537815,
+    "f1": 0.01652892561983471,
+    "f1_micro": 0.47577092511013214,
+    "f1_macro": 0.3295857841312386,
+    "mcc": -0.004574051707897954,
+    "confusion_matrix": [
+      [
+        107,
+        1
+      ],
+      [
+        118,
+        1
+      ]
+    ],
+    "support": {
+      "negative": 108,
+      "positive": 119
+    },
+    "pr_auc": 0.5240254692185243,
+    "f2": 0.010460251046025104,
+    "fpr": 0.009259259259259259
+  },
+  "ml": {
+    "precision": 0.7467532467532467,
+    "recall": 0.9663865546218487,
+    "f1": 0.8424908424908425,
+    "f1_micro": 0.8105726872246696,
+    "f1_macro": 0.802460890858681,
+    "mcc": 0.647167385531007,
+    "confusion_matrix": [
+      [
+        69,
+        39
+      ],
+      [
+        4,
+        115
+      ]
+    ],
+    "support": {
+      "negative": 108,
+      "positive": 119
+    },
+    "pr_auc": 0.7392734426569987,
+    "f2": 0.9126984126984127,
+    "fpr": 0.3611111111111111
+  },
+  "hybrid_or": {
+    "precision": 0.7467532467532467,
+    "recall": 0.9663865546218487,
+    "f1": 0.8424908424908425,
+    "f1_micro": 0.8105726872246696,
+    "f1_macro": 0.802460890858681,
+    "mcc": 0.647167385531007,
+    "confusion_matrix": [
+      [
+        69,
+        39
+      ],
+      [
+        4,
+        115
+      ]
+    ],
+    "support": {
+      "negative": 108,
+      "positive": 119
+    },
+    "pr_auc": 0.7392734426569987,
+    "f2": 0.9126984126984127,
+    "fpr": 0.3611111111111111
+  },
+  "sast_candidates": 2,
+  "sast_diagnostics": 370,
+  "scan_status": "completed_with_limits"
+}

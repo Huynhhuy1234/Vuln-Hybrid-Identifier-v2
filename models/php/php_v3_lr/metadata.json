@@ -1,0 +1,27 @@
+{
+  "model_id": "php-php_v3_lr",
+  "artifact_version": "php_v3_lr",
+  "language": "php",
+  "feature_schema_version": "ast-node-ngram-v3",
+  "preprocessing": {
+    "ngrams": [
+      1,
+      2,
+      3
+    ],
+    "lowercase": false
+  },
+  "sklearn_version": "1.9.1",
+  "threshold": 0.55,
+  "synthetic_test_only": false,
+  "seed": 42,
+  "feature_count": 685,
+  "vocabulary_limit": 6000,
+  "algorithm": "LogisticRegression",
+  "vectorizer": "tfidf_sublinear",
+  "hyperparameters": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 1000
+  }
+}

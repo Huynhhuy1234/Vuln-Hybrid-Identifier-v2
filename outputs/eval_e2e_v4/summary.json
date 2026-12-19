@@ -1,0 +1,275 @@
+[
+  {
+    "plugin": "collapsing-categories",
+    "returncode": 0,
+    "elapsed_s": 27.83,
+    "stdout_tail": [
+      "Wrote 5 candidates to outputs\\eval_e2e_v4\\collapsing-categories\\candidates.json",
+      "Wrote 5 plans to outputs\\eval_e2e_v4\\collapsing-categories\\test_plans.json",
+      "completed: {'completed': 0, 'skipped': 5, 'failed': 0, 'blocked': 0}; output=outputs\\eval_e2e_v4\\collapsing-categories\\execution_trace.json",
+      "module4: {'verified': 0, 'not_reproduced': 0, 'inconclusive': 0, 'not_tested': 5, 'error': 0}; output=outputs\\eval_e2e_v4\\collapsing-categories\\verified_report.json"
+    ],
+    "stderr_tail": [],
+    "m1": {
+      "sast": 3,
+      "ml": 2,
+      "total": 5
+    },
+    "m2": {
+      "total_plans": 5,
+      "statuses": {
+        "null": 5
+      },
+      "diagnostics_count": 1
+    },
+    "m3": {
+      "execution_mode": "docker",
+      "status": "completed",
+      "record_statuses": {
+        "skipped": 5
+      },
+      "errors": []
+    },
+    "m4": {
+      "total_findings": 5,
+      "verdicts": {
+        "not_tested": 5
+      },
+      "verified_details": []
+    }
+  },
+  {
+    "plugin": "easy-wp-smtp",
+    "returncode": 0,
+    "elapsed_s": 30.02,
+    "stdout_tail": [
+      "Wrote 7 candidates to outputs\\eval_e2e_v4\\easy-wp-smtp\\candidates.json",
+      "Wrote 7 plans to outputs\\eval_e2e_v4\\easy-wp-smtp\\test_plans.json",
+      "completed: {'completed': 0, 'skipped': 7, 'failed': 0, 'blocked': 0}; output=outputs\\eval_e2e_v4\\easy-wp-smtp\\execution_trace.json",
+      "module4: {'verified': 0, 'not_reproduced': 0, 'inconclusive': 0, 'not_tested': 7, 'error': 0}; output=outputs\\eval_e2e_v4\\easy-wp-smtp\\verified_report.json"
+    ],
+    "stderr_tail": [],
+    "m1": {
+      "sast": 2,
+      "ml": 5,
+      "total": 7
+    },
+    "m2": {
+      "total_plans": 7,
+      "statuses": {
+        "null": 7
+      },
+      "diagnostics_count": 2
+    },
+    "m3": {
+      "execution_mode": "docker",
+      "status": "completed",
+      "record_statuses": {
+        "skipped": 7
+      },
+      "errors": []
+    },
+    "m4": {
+      "total_findings": 7,
+      "verdicts": {
+        "not_tested": 7
+      },
+      "verified_details": []
+    }
+  },
+  {
+    "plugin": "list-category-posts",
+    "returncode": 0,
+    "elapsed_s": 7.84,
+    "stdout_tail": [
+      "Wrote 10 candidates to outputs\\eval_e2e_v4\\list-category-posts\\candidates.json",
+      "Wrote 10 plans to outputs\\eval_e2e_v4\\list-category-posts\\test_plans.json",
+      "completed: {'completed': 0, 'skipped': 10, 'failed': 0, 'blocked': 0}; output=outputs\\eval_e2e_v4\\list-category-posts\\execution_trace.json",
+      "module4: {'verified': 0, 'not_reproduced': 0, 'inconclusive': 0, 'not_tested': 10, 'error': 0}; output=outputs\\eval_e2e_v4\\list-category-posts\\verified_report.json"
+    ],
+    "stderr_tail": [],
+    "m1": {
+      "sast": 0,
+      "ml": 10,
+      "total": 10
+    },
+    "m2": {
+      "total_plans": 10,
+      "statuses": {
+        "null": 10
+      },
+      "diagnostics_count": 0
+    },
+    "m3": {
+      "execution_mode": "docker",
+      "status": "completed",
+      "record_statuses": {
+        "skipped": 10
+      },
+      "errors": []
+    },
+    "m4": {
+      "total_findings": 10,
+      "verdicts": {
+        "not_tested": 10
+      },
+      "verified_details": []
+    }
+  },
+  {
+    "plugin": "codecolorer",
+    "returncode": 0,
+    "elapsed_s": 57.98,
+    "stdout_tail": [
+      "Wrote 15 candidates to outputs\\eval_e2e_v4\\codecolorer\\candidates.json",
+      "Wrote 15 plans to outputs\\eval_e2e_v4\\codecolorer\\test_plans.json",
+      "completed: {'completed': 0, 'skipped': 15, 'failed': 0, 'blocked': 0}; output=outputs\\eval_e2e_v4\\codecolorer\\execution_trace.json",
+      "module4: {'verified': 0, 'not_reproduced': 0, 'inconclusive': 0, 'not_tested': 15, 'error': 0}; output=outputs\\eval_e2e_v4\\codecolorer\\verified_report.json"
+    ],
+    "stderr_tail": [],
+    "m1": {
+      "sast": 4,
+      "ml": 11,
+      "total": 15
+    },
+    "m2": {
+      "total_plans": 15,
+      "statuses": {
+        "null": 15
+      },
+      "diagnostics_count": 1
+    },
+    "m3": {
+      "execution_mode": "docker",
+      "status": "completed",
+      "record_statuses": {
+        "skipped": 15
+      },
+      "errors": []
+    },
+    "m4": {
+      "total_findings": 15,
+      "verdicts": {
+        "not_tested": 15
+      },
+      "verified_details": []
+    }
+  },
+  {
+    "plugin": "cryptx",
+    "returncode": 0,
+    "elapsed_s": 64.83,
+    "stdout_tail": [
+      "Wrote 19 candidates to outputs\\eval_e2e_v4\\cryptx\\candidates.json",
+      "Wrote 19 plans to outputs\\eval_e2e_v4\\cryptx\\test_plans.json",
+      "completed: {'completed': 0, 'skipped': 19, 'failed': 0, 'blocked': 0}; output=outputs\\eval_e2e_v4\\cryptx\\execution_trace.json",
+      "module4: {'verified': 0, 'not_reproduced': 0, 'inconclusive': 0, 'not_tested': 19, 'error': 0}; output=outputs\\eval_e2e_v4\\cryptx\\verified_report.json"
+    ],
+    "stderr_tail": [],
+    "m1": {
+      "sast": 9,
+      "ml": 10,
+      "total": 19
+    },
+    "m2": {
+      "total_plans": 19,
+      "statuses": {
+        "null": 19
+      },
+      "diagnostics_count": 2
+    },
+    "m3": {
+      "execution_mode": "docker",
+      "status": "completed",
+      "record_statuses": {
+        "skipped": 19
+      },
+      "errors": []
+    },
+    "m4": {
+      "total_findings": 19,
+      "verdicts": {
+        "not_tested": 19
+      },
+      "verified_details": []
+    }
+  },
+  {
+    "plugin": "wp-extended-search",
+    "returncode": 0,
+    "elapsed_s": 22.62,
+    "stdout_tail": [
+      "Wrote 24 candidates to outputs\\eval_e2e_v4\\wp-extended-search\\candidates.json",
+      "Wrote 24 plans to outputs\\eval_e2e_v4\\wp-extended-search\\test_plans.json",
+      "completed: {'completed': 0, 'skipped': 24, 'failed': 0, 'blocked': 0}; output=outputs\\eval_e2e_v4\\wp-extended-search\\execution_trace.json",
+      "module4: {'verified': 0, 'not_reproduced': 0, 'inconclusive': 0, 'not_tested': 24, 'error': 0}; output=outputs\\eval_e2e_v4\\wp-extended-search\\verified_report.json"
+    ],
+    "stderr_tail": [],
+    "m1": {
+      "sast": 2,
+      "ml": 22,
+      "total": 24
+    },
+    "m2": {
+      "total_plans": 24,
+      "statuses": {
+        "null": 24
+      },
+      "diagnostics_count": 2
+    },
+    "m3": {
+      "execution_mode": "docker",
+      "status": "completed",
+      "record_statuses": {
+        "skipped": 24
+      },
+      "errors": []
+    },
+    "m4": {
+      "total_findings": 24,
+      "verdicts": {
+        "not_tested": 24
+      },
+      "verified_details": []
+    }
+  },
+  {
+    "plugin": "woo-product-filter",
+    "returncode": 0,
+    "elapsed_s": 40.64,
+    "stdout_tail": [
+      "Wrote 31 candidates to outputs\\eval_e2e_v4\\woo-product-filter\\candidates.json",
+      "Wrote 31 plans to outputs\\eval_e2e_v4\\woo-product-filter\\test_plans.json",
+      "completed: {'completed': 0, 'skipped': 31, 'failed': 0, 'blocked': 0}; output=outputs\\eval_e2e_v4\\woo-product-filter\\execution_trace.json",
+      "module4: {'verified': 0, 'not_reproduced': 0, 'inconclusive': 0, 'not_tested': 31, 'error': 0}; output=outputs\\eval_e2e_v4\\woo-product-filter\\verified_report.json"
+    ],
+    "stderr_tail": [],
+    "m1": {
+      "sast": 2,
+      "ml": 29,
+      "total": 31
+    },
+    "m2": {
+      "total_plans": 31,
+      "statuses": {
+        "null": 31
+      },
+      "diagnostics_count": 1
+    },
+    "m3": {
+      "execution_mode": "docker",
+      "status": "completed",
+      "record_statuses": {
+        "skipped": 31
+      },
+      "errors": []
+    },
+    "m4": {
+      "total_findings": 31,
+      "verdicts": {
+        "not_tested": 31
+      },
+      "verified_details": []
+    }
+  }
+]

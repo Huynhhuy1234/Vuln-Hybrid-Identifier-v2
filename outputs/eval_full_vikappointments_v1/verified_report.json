@@ -1,0 +1,36 @@
+{
+  "created_at": "2026-12-16T14:33:31.289708Z",
+  "findings": [],
+  "limitations": [
+    "Module 3 has no trusted CWE-specific browser, database, process or file oracle.",
+    "HTTP and application log observations alone cannot establish verification.",
+    "Module 3 runtime metadata has no independent lab attestation."
+  ],
+  "schema_version": "1.0",
+  "source": {
+    "execution_mode": "docker",
+    "image_id": null,
+    "input_file_sha256": {
+      "candidates": "bda2da65daf3e08026f2e9203df73b5c705b9b6456117eb9e5ff242f7ff5609e",
+      "plans": "ad75a7920fa604a7e4e992abc1c0c1e8ccf224a213cfc99350149fa14513fbfd",
+      "traces": "08e0323deb8ac03e8367b4ea77bca75530e55d7b159b0584699871be71d62b00"
+    },
+    "lab_id": "wp-plugin-lab",
+    "provenance_class": "unknown",
+    "source_execution_run_id": "run-852edd2c85bd",
+    "source_scan_id": "ddb48883bf4bfffd",
+    "source_schema_versions": {
+      "candidates": "2.0",
+      "plans": "1.0",
+      "traces": "1.0"
+    }
+  },
+  "summary": {
+    "error": 0,
+    "inconclusive": 0,
+    "not_reproduced": 0,
+    "not_tested": 0,
+    "verified": 0
+  },
+  "verification_run_id": "VER-4E0DD6C73EEE4B63"
+}

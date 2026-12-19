@@ -1,0 +1,1945 @@
+{
+  "cases": [
+    {
+      "candidate_json": "candidates\\syn_xss_direct\\sast-only.json",
+      "cwe": "CWE-79",
+      "diagnostics": [],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_xss_direct\\sast-only.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected for directly modeled flow; capability may be limited",
+      "expected_sink": "echo",
+      "expected_source": "$_GET['q']",
+      "function": "<top-level>",
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_xss_direct",
+      "label": "vulnerable",
+      "limitations": "Static flow is bounded",
+      "location": {
+        "end_line": 3,
+        "file_path": "test.php",
+        "start_line": 3
+      },
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "fn"
+      },
+      "ml_binary": null,
+      "ml_status": "disabled",
+      "mode": "sast-only",
+      "notes": "Direct request output.",
+      "project_path": "CWE-79/syn_xss_direct",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "fn"
+    },
+    {
+      "candidate_json": "candidates\\syn_xss_direct\\hybrid.json",
+      "cwe": "CWE-79",
+      "diagnostics": [
+        {
+          "file_path": null,
+          "impact": "SAST-only scan",
+          "language": "php",
+          "reason": "ML missing_model (FileNotFoundError)",
+          "severity": "warning",
+          "stage": "ml"
+        }
+      ],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_xss_direct\\hybrid.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected for directly modeled flow; capability may be limited",
+      "expected_sink": "echo",
+      "expected_source": "$_GET['q']",
+      "function": "<top-level>",
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_xss_direct",
+      "label": "vulnerable",
+      "limitations": "Static flow is bounded",
+      "location": {
+        "end_line": 3,
+        "file_path": "test.php",
+        "start_line": 3
+      },
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "fn"
+      },
+      "ml_binary": null,
+      "ml_status": "missing_model",
+      "mode": "hybrid",
+      "notes": "Direct request output.",
+      "project_path": "CWE-79/syn_xss_direct",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "ml_unavailable"
+    },
+    {
+      "candidate_json": "candidates\\syn_xss_escaped\\sast-only.json",
+      "cwe": "CWE-79",
+      "diagnostics": [],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_xss_escaped\\sast-only.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected no finding when source is safely excluded or protected",
+      "expected_sink": "echo",
+      "expected_source": "$_GET['q']",
+      "function": null,
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_xss_escaped",
+      "label": "safe",
+      "limitations": "Static flow is bounded",
+      "location": null,
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "tn"
+      },
+      "ml_binary": null,
+      "ml_status": "disabled",
+      "mode": "sast-only",
+      "notes": "HTML text escaping.",
+      "project_path": "CWE-79/syn_xss_escaped",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "tn"
+    },
+    {
+      "candidate_json": "candidates\\syn_xss_escaped\\hybrid.json",
+      "cwe": "CWE-79",
+      "diagnostics": [
+        {
+          "file_path": null,
+          "impact": "SAST-only scan",
+          "language": "php",
+          "reason": "ML missing_model (FileNotFoundError)",
+          "severity": "warning",
+          "stage": "ml"
+        }
+      ],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_xss_escaped\\hybrid.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected no finding when source is safely excluded or protected",
+      "expected_sink": "echo",
+      "expected_source": "$_GET['q']",
+      "function": null,
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_xss_escaped",
+      "label": "safe",
+      "limitations": "Static flow is bounded",
+      "location": null,
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "tn"
+      },
+      "ml_binary": null,
+      "ml_status": "missing_model",
+      "mode": "hybrid",
+      "notes": "HTML text escaping.",
+      "project_path": "CWE-79/syn_xss_escaped",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "ml_unavailable"
+    },
+    {
+      "candidate_json": "candidates\\syn_xss_alias\\sast-only.json",
+      "cwe": "CWE-79",
+      "diagnostics": [],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_xss_alias\\sast-only.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected for directly modeled flow; capability may be limited",
+      "expected_sink": "echo",
+      "expected_source": "$_POST['name']",
+      "function": "<top-level>",
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_xss_alias",
+      "label": "vulnerable",
+      "limitations": "Static flow is bounded",
+      "location": {
+        "end_line": 4,
+        "file_path": "test.php",
+        "start_line": 4
+      },
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "fn"
+      },
+      "ml_binary": null,
+      "ml_status": "disabled",
+      "mode": "sast-only",
+      "notes": "Variable alias flow.",
+      "project_path": "CWE-79/syn_xss_alias",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "fn"
+    },
+    {
+      "candidate_json": "candidates\\syn_xss_alias\\hybrid.json",
+      "cwe": "CWE-79",
+      "diagnostics": [
+        {
+          "file_path": null,
+          "impact": "SAST-only scan",
+          "language": "php",
+          "reason": "ML missing_model (FileNotFoundError)",
+          "severity": "warning",
+          "stage": "ml"
+        }
+      ],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_xss_alias\\hybrid.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected for directly modeled flow; capability may be limited",
+      "expected_sink": "echo",
+      "expected_source": "$_POST['name']",
+      "function": "<top-level>",
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_xss_alias",
+      "label": "vulnerable",
+      "limitations": "Static flow is bounded",
+      "location": {
+        "end_line": 4,
+        "file_path": "test.php",
+        "start_line": 4
+      },
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "fn"
+      },
+      "ml_binary": null,
+      "ml_status": "missing_model",
+      "mode": "hybrid",
+      "notes": "Variable alias flow.",
+      "project_path": "CWE-79/syn_xss_alias",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "ml_unavailable"
+    },
+    {
+      "candidate_json": "candidates\\syn_sql_concat\\sast-only.json",
+      "cwe": "CWE-89",
+      "diagnostics": [],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_sql_concat\\sast-only.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected for directly modeled flow; capability may be limited",
+      "expected_sink": "mysqli_query",
+      "expected_source": "$_GET['id']",
+      "function": "<top-level>",
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_sql_concat",
+      "label": "vulnerable",
+      "limitations": "Static flow is bounded",
+      "location": {
+        "end_line": 4,
+        "file_path": "test.php",
+        "start_line": 4
+      },
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "fn"
+      },
+      "ml_binary": null,
+      "ml_status": "disabled",
+      "mode": "sast-only",
+      "notes": "Concatenated SQL.",
+      "project_path": "CWE-89/syn_sql_concat",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "fn"
+    },
+    {
+      "candidate_json": "candidates\\syn_sql_concat\\hybrid.json",
+      "cwe": "CWE-89",
+      "diagnostics": [
+        {
+          "file_path": null,
+          "impact": "SAST-only scan",
+          "language": "php",
+          "reason": "ML missing_model (FileNotFoundError)",
+          "severity": "warning",
+          "stage": "ml"
+        }
+      ],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_sql_concat\\hybrid.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected for directly modeled flow; capability may be limited",
+      "expected_sink": "mysqli_query",
+      "expected_source": "$_GET['id']",
+      "function": "<top-level>",
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_sql_concat",
+      "label": "vulnerable",
+      "limitations": "Static flow is bounded",
+      "location": {
+        "end_line": 4,
+        "file_path": "test.php",
+        "start_line": 4
+      },
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "fn"
+      },
+      "ml_binary": null,
+      "ml_status": "missing_model",
+      "mode": "hybrid",
+      "notes": "Concatenated SQL.",
+      "project_path": "CWE-89/syn_sql_concat",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "ml_unavailable"
+    },
+    {
+      "candidate_json": "candidates\\syn_sql_prepared\\sast-only.json",
+      "cwe": "CWE-89",
+      "diagnostics": [],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_sql_prepared\\sast-only.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected no finding when source is safely excluded or protected",
+      "expected_sink": "mysqli_stmt_execute",
+      "expected_source": "$_GET['id']",
+      "function": null,
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_sql_prepared",
+      "label": "safe",
+      "limitations": "Static flow is bounded",
+      "location": null,
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "tn"
+      },
+      "ml_binary": null,
+      "ml_status": "disabled",
+      "mode": "sast-only",
+      "notes": "Bound SQL parameter.",
+      "project_path": "CWE-89/syn_sql_prepared",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "tn"
+    },
+    {
+      "candidate_json": "candidates\\syn_sql_prepared\\hybrid.json",
+      "cwe": "CWE-89",
+      "diagnostics": [
+        {
+          "file_path": null,
+          "impact": "SAST-only scan",
+          "language": "php",
+          "reason": "ML missing_model (FileNotFoundError)",
+          "severity": "warning",
+          "stage": "ml"
+        }
+      ],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_sql_prepared\\hybrid.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected no finding when source is safely excluded or protected",
+      "expected_sink": "mysqli_stmt_execute",
+      "expected_source": "$_GET['id']",
+      "function": null,
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_sql_prepared",
+      "label": "safe",
+      "limitations": "Static flow is bounded",
+      "location": null,
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "tn"
+      },
+      "ml_binary": null,
+      "ml_status": "missing_model",
+      "mode": "hybrid",
+      "notes": "Bound SQL parameter.",
+      "project_path": "CWE-89/syn_sql_prepared",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "ml_unavailable"
+    },
+    {
+      "candidate_json": "candidates\\syn_sql_multi_assign\\sast-only.json",
+      "cwe": "CWE-89",
+      "diagnostics": [],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_sql_multi_assign\\sast-only.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected for directly modeled flow; capability may be limited",
+      "expected_sink": "mysqli_query",
+      "expected_source": "$_REQUEST['id']",
+      "function": "<top-level>",
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_sql_multi_assign",
+      "label": "vulnerable",
+      "limitations": "Static flow is bounded",
+      "location": {
+        "end_line": 5,
+        "file_path": "test.php",
+        "start_line": 5
+      },
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "fn"
+      },
+      "ml_binary": null,
+      "ml_status": "disabled",
+      "mode": "sast-only",
+      "notes": "Multi-step SQL assembly.",
+      "project_path": "CWE-89/syn_sql_multi_assign",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "fn"
+    },
+    {
+      "candidate_json": "candidates\\syn_sql_multi_assign\\hybrid.json",
+      "cwe": "CWE-89",
+      "diagnostics": [
+        {
+          "file_path": null,
+          "impact": "SAST-only scan",
+          "language": "php",
+          "reason": "ML missing_model (FileNotFoundError)",
+          "severity": "warning",
+          "stage": "ml"
+        }
+      ],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_sql_multi_assign\\hybrid.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected for directly modeled flow; capability may be limited",
+      "expected_sink": "mysqli_query",
+      "expected_source": "$_REQUEST['id']",
+      "function": "<top-level>",
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_sql_multi_assign",
+      "label": "vulnerable",
+      "limitations": "Static flow is bounded",
+      "location": {
+        "end_line": 5,
+        "file_path": "test.php",
+        "start_line": 5
+      },
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "fn"
+      },
+      "ml_binary": null,
+      "ml_status": "missing_model",
+      "mode": "hybrid",
+      "notes": "Multi-step SQL assembly.",
+      "project_path": "CWE-89/syn_sql_multi_assign",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "ml_unavailable"
+    },
+    {
+      "candidate_json": "candidates\\syn_cmd_direct\\sast-only.json",
+      "cwe": "CWE-78",
+      "diagnostics": [],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_cmd_direct\\sast-only.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected for directly modeled flow; capability may be limited",
+      "expected_sink": "system",
+      "expected_source": "$_GET['cmd']",
+      "function": "<top-level>",
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_cmd_direct",
+      "label": "vulnerable",
+      "limitations": "Static flow is bounded",
+      "location": {
+        "end_line": 3,
+        "file_path": "test.php",
+        "start_line": 3
+      },
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "fn"
+      },
+      "ml_binary": null,
+      "ml_status": "disabled",
+      "mode": "sast-only",
+      "notes": "Direct shell input.",
+      "project_path": "CWE-78/syn_cmd_direct",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "fn"
+    },
+    {
+      "candidate_json": "candidates\\syn_cmd_direct\\hybrid.json",
+      "cwe": "CWE-78",
+      "diagnostics": [
+        {
+          "file_path": null,
+          "impact": "SAST-only scan",
+          "language": "php",
+          "reason": "ML missing_model (FileNotFoundError)",
+          "severity": "warning",
+          "stage": "ml"
+        }
+      ],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_cmd_direct\\hybrid.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected for directly modeled flow; capability may be limited",
+      "expected_sink": "system",
+      "expected_source": "$_GET['cmd']",
+      "function": "<top-level>",
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_cmd_direct",
+      "label": "vulnerable",
+      "limitations": "Static flow is bounded",
+      "location": {
+        "end_line": 3,
+        "file_path": "test.php",
+        "start_line": 3
+      },
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "fn"
+      },
+      "ml_binary": null,
+      "ml_status": "missing_model",
+      "mode": "hybrid",
+      "notes": "Direct shell input.",
+      "project_path": "CWE-78/syn_cmd_direct",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "ml_unavailable"
+    },
+    {
+      "candidate_json": "candidates\\syn_cmd_safe\\sast-only.json",
+      "cwe": "CWE-78",
+      "diagnostics": [],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_cmd_safe\\sast-only.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected no finding when source is safely excluded or protected",
+      "expected_sink": "system",
+      "expected_source": "$_GET['task']",
+      "function": null,
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_cmd_safe",
+      "label": "safe",
+      "limitations": "Static flow is bounded",
+      "location": null,
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "tn"
+      },
+      "ml_binary": null,
+      "ml_status": "disabled",
+      "mode": "sast-only",
+      "notes": "Fixed command independent of request.",
+      "project_path": "CWE-78/syn_cmd_safe",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "tn"
+    },
+    {
+      "candidate_json": "candidates\\syn_cmd_safe\\hybrid.json",
+      "cwe": "CWE-78",
+      "diagnostics": [
+        {
+          "file_path": null,
+          "impact": "SAST-only scan",
+          "language": "php",
+          "reason": "ML missing_model (FileNotFoundError)",
+          "severity": "warning",
+          "stage": "ml"
+        }
+      ],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_cmd_safe\\hybrid.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected no finding when source is safely excluded or protected",
+      "expected_sink": "system",
+      "expected_source": "$_GET['task']",
+      "function": null,
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_cmd_safe",
+      "label": "safe",
+      "limitations": "Static flow is bounded",
+      "location": null,
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "tn"
+      },
+      "ml_binary": null,
+      "ml_status": "missing_model",
+      "mode": "hybrid",
+      "notes": "Fixed command independent of request.",
+      "project_path": "CWE-78/syn_cmd_safe",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "ml_unavailable"
+    },
+    {
+      "candidate_json": "candidates\\syn_cmd_alias\\sast-only.json",
+      "cwe": "CWE-78",
+      "diagnostics": [],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_cmd_alias\\sast-only.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected for directly modeled flow; capability may be limited",
+      "expected_sink": "exec",
+      "expected_source": "$_POST['task']",
+      "function": "<top-level>",
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_cmd_alias",
+      "label": "vulnerable",
+      "limitations": "Static flow is bounded",
+      "location": {
+        "end_line": 4,
+        "file_path": "test.php",
+        "start_line": 4
+      },
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "fn"
+      },
+      "ml_binary": null,
+      "ml_status": "disabled",
+      "mode": "sast-only",
+      "notes": "Constructed shell command.",
+      "project_path": "CWE-78/syn_cmd_alias",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "fn"
+    },
+    {
+      "candidate_json": "candidates\\syn_cmd_alias\\hybrid.json",
+      "cwe": "CWE-78",
+      "diagnostics": [
+        {
+          "file_path": null,
+          "impact": "SAST-only scan",
+          "language": "php",
+          "reason": "ML missing_model (FileNotFoundError)",
+          "severity": "warning",
+          "stage": "ml"
+        }
+      ],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_cmd_alias\\hybrid.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected for directly modeled flow; capability may be limited",
+      "expected_sink": "exec",
+      "expected_source": "$_POST['task']",
+      "function": "<top-level>",
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_cmd_alias",
+      "label": "vulnerable",
+      "limitations": "Static flow is bounded",
+      "location": {
+        "end_line": 4,
+        "file_path": "test.php",
+        "start_line": 4
+      },
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "fn"
+      },
+      "ml_binary": null,
+      "ml_status": "missing_model",
+      "mode": "hybrid",
+      "notes": "Constructed shell command.",
+      "project_path": "CWE-78/syn_cmd_alias",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "ml_unavailable"
+    },
+    {
+      "candidate_json": "candidates\\syn_path_direct\\sast-only.json",
+      "cwe": "CWE-22",
+      "diagnostics": [],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_path_direct\\sast-only.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected for directly modeled flow; capability may be limited",
+      "expected_sink": "readfile",
+      "expected_source": "$_GET['file']",
+      "function": "<top-level>",
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_path_direct",
+      "label": "vulnerable",
+      "limitations": "Static flow is bounded",
+      "location": {
+        "end_line": 3,
+        "file_path": "test.php",
+        "start_line": 3
+      },
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "fn"
+      },
+      "ml_binary": null,
+      "ml_status": "disabled",
+      "mode": "sast-only",
+      "notes": "Direct file path.",
+      "project_path": "CWE-22/syn_path_direct",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "fn"
+    },
+    {
+      "candidate_json": "candidates\\syn_path_direct\\hybrid.json",
+      "cwe": "CWE-22",
+      "diagnostics": [
+        {
+          "file_path": null,
+          "impact": "SAST-only scan",
+          "language": "php",
+          "reason": "ML missing_model (FileNotFoundError)",
+          "severity": "warning",
+          "stage": "ml"
+        }
+      ],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_path_direct\\hybrid.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected for directly modeled flow; capability may be limited",
+      "expected_sink": "readfile",
+      "expected_source": "$_GET['file']",
+      "function": "<top-level>",
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_path_direct",
+      "label": "vulnerable",
+      "limitations": "Static flow is bounded",
+      "location": {
+        "end_line": 3,
+        "file_path": "test.php",
+        "start_line": 3
+      },
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "fn"
+      },
+      "ml_binary": null,
+      "ml_status": "missing_model",
+      "mode": "hybrid",
+      "notes": "Direct file path.",
+      "project_path": "CWE-22/syn_path_direct",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "ml_unavailable"
+    },
+    {
+      "candidate_json": "candidates\\syn_path_safe\\sast-only.json",
+      "cwe": "CWE-22",
+      "diagnostics": [
+        {
+          "file_path": "test.php",
+          "impact": null,
+          "language": "php",
+          "reason": "Unresolved call with tainted input: basename",
+          "severity": "warning",
+          "stage": "analysis"
+        }
+      ],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_path_safe\\sast-only.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected no finding for validated canonical path; present engine may mark this incomplete",
+      "expected_sink": "readfile",
+      "expected_source": "$_GET['file']",
+      "function": null,
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_path_safe",
+      "label": "safe",
+      "limitations": "Static flow is bounded",
+      "location": null,
+      "match": {},
+      "ml_binary": null,
+      "ml_status": "disabled",
+      "mode": "sast-only",
+      "notes": "Canonical path is validated to remain under the approved directory.",
+      "project_path": "CWE-22/syn_path_safe",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 1
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "incomplete"
+    },
+    {
+      "candidate_json": "candidates\\syn_path_safe\\hybrid.json",
+      "cwe": "CWE-22",
+      "diagnostics": [
+        {
+          "file_path": "test.php",
+          "impact": null,
+          "language": "php",
+          "reason": "Unresolved call with tainted input: basename",
+          "severity": "warning",
+          "stage": "analysis"
+        },
+        {
+          "file_path": null,
+          "impact": "SAST-only scan",
+          "language": "php",
+          "reason": "ML missing_model (FileNotFoundError)",
+          "severity": "warning",
+          "stage": "ml"
+        }
+      ],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_path_safe\\hybrid.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected no finding for validated canonical path; present engine may mark this incomplete",
+      "expected_sink": "readfile",
+      "expected_source": "$_GET['file']",
+      "function": null,
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_path_safe",
+      "label": "safe",
+      "limitations": "Static flow is bounded",
+      "location": null,
+      "match": {},
+      "ml_binary": null,
+      "ml_status": "missing_model",
+      "mode": "hybrid",
+      "notes": "Canonical path is validated to remain under the approved directory.",
+      "project_path": "CWE-22/syn_path_safe",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 1
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "incomplete"
+    },
+    {
+      "candidate_json": "candidates\\syn_path_alias\\sast-only.json",
+      "cwe": "CWE-22",
+      "diagnostics": [],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_path_alias\\sast-only.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected for directly modeled flow; capability may be limited",
+      "expected_sink": "file_get_contents",
+      "expected_source": "$_COOKIE['file']",
+      "function": "<top-level>",
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_path_alias",
+      "label": "vulnerable",
+      "limitations": "Static flow is bounded",
+      "location": {
+        "end_line": 4,
+        "file_path": "test.php",
+        "start_line": 4
+      },
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "fn"
+      },
+      "ml_binary": null,
+      "ml_status": "disabled",
+      "mode": "sast-only",
+      "notes": "Aliased file path.",
+      "project_path": "CWE-22/syn_path_alias",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "fn"
+    },
+    {
+      "candidate_json": "candidates\\syn_path_alias\\hybrid.json",
+      "cwe": "CWE-22",
+      "diagnostics": [
+        {
+          "file_path": null,
+          "impact": "SAST-only scan",
+          "language": "php",
+          "reason": "ML missing_model (FileNotFoundError)",
+          "severity": "warning",
+          "stage": "ml"
+        }
+      ],
+      "execution": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Wrote 0 candidates to D:\\Vuln-Hybrid-Identifier-v2\\module1_testing\\results\\synthetic\\20261122T114914704717Z\\candidates\\syn_path_alias\\hybrid.json\n"
+      },
+      "expected_ml": "unknown until trusted model is loaded and evaluated",
+      "expected_sast": "expected for directly modeled flow; capability may be limited",
+      "expected_sink": "file_get_contents",
+      "expected_source": "$_COOKIE['file']",
+      "function": "<top-level>",
+      "granularity": "sink",
+      "ground_truth_source": "manually designed synthetic fixture",
+      "id": "syn_path_alias",
+      "label": "vulnerable",
+      "limitations": "Static flow is bounded",
+      "location": {
+        "end_line": 4,
+        "file_path": "test.php",
+        "start_line": 4
+      },
+      "match": {
+        "manual_review_ids": [],
+        "matched_ids": [],
+        "ml_binary": null,
+        "ml_ids": [],
+        "observed_candidates": [],
+        "relevant_ml_ids": [],
+        "unmatched_static_ids": [],
+        "verdict": "fn"
+      },
+      "ml_binary": null,
+      "ml_status": "missing_model",
+      "mode": "hybrid",
+      "notes": "Aliased file path.",
+      "project_path": "CWE-22/syn_path_alias",
+      "required_capability": "PHP source-to-sink flow",
+      "scan_coverage": {
+        "detection": {},
+        "discovery": {
+          "discovered": {
+            "java": 0,
+            "php": 1
+          },
+          "excluded": []
+        },
+        "evaluation": "not_evaluated",
+        "semantic": {
+          "php": {
+            "indexed_functions": 0,
+            "parsed_files": 1,
+            "unresolved_diagnostics": 0
+          }
+        }
+      },
+      "source_path": "test.php",
+      "suite": "synthetic",
+      "verdict": "ml_unavailable"
+    }
+  ],
+  "cases_executed": 24,
+  "cases_skipped": 13,
+  "comparison": [
+    {
+      "additional_ml_matches_binary_label": null,
+      "additional_ml_warning_ids": [],
+      "comparable": false,
+      "hybrid_ml_status": "missing_model",
+      "hybrid_verdict": "ml_unavailable",
+      "id": "syn_xss_direct",
+      "reason": "Incomplete scan, unavailable ML, or no method label",
+      "sast_verdict": "fn",
+      "unique_to_hybrid_ids": [],
+      "unique_to_sast_ids": []
+    },
+    {
+      "additional_ml_matches_binary_label": null,
+      "additional_ml_warning_ids": [],
+      "comparable": false,
+      "hybrid_ml_status": "missing_model",
+      "hybrid_verdict": "ml_unavailable",
+      "id": "syn_xss_escaped",
+      "reason": "Incomplete scan, unavailable ML, or no method label",
+      "sast_verdict": "tn",
+      "unique_to_hybrid_ids": [],
+      "unique_to_sast_ids": []
+    },
+    {
+      "additional_ml_matches_binary_label": null,
+      "additional_ml_warning_ids": [],
+      "comparable": false,
+      "hybrid_ml_status": "missing_model",
+      "hybrid_verdict": "ml_unavailable",
+      "id": "syn_xss_alias",
+      "reason": "Incomplete scan, unavailable ML, or no method label",
+      "sast_verdict": "fn",
+      "unique_to_hybrid_ids": [],
+      "unique_to_sast_ids": []
+    },
+    {
+      "additional_ml_matches_binary_label": null,
+      "additional_ml_warning_ids": [],
+      "comparable": false,
+      "hybrid_ml_status": "missing_model",
+      "hybrid_verdict": "ml_unavailable",
+      "id": "syn_sql_concat",
+      "reason": "Incomplete scan, unavailable ML, or no method label",
+      "sast_verdict": "fn",
+      "unique_to_hybrid_ids": [],
+      "unique_to_sast_ids": []
+    },
+    {
+      "additional_ml_matches_binary_label": null,
+      "additional_ml_warning_ids": [],
+      "comparable": false,
+      "hybrid_ml_status": "missing_model",
+      "hybrid_verdict": "ml_unavailable",
+      "id": "syn_sql_prepared",
+      "reason": "Incomplete scan, unavailable ML, or no method label",
+      "sast_verdict": "tn",
+      "unique_to_hybrid_ids": [],
+      "unique_to_sast_ids": []
+    },
+    {
+      "additional_ml_matches_binary_label": null,
+      "additional_ml_warning_ids": [],
+      "comparable": false,
+      "hybrid_ml_status": "missing_model",
+      "hybrid_verdict": "ml_unavailable",
+      "id": "syn_sql_multi_assign",
+      "reason": "Incomplete scan, unavailable ML, or no method label",
+      "sast_verdict": "fn",
+      "unique_to_hybrid_ids": [],
+      "unique_to_sast_ids": []
+    },
+    {
+      "additional_ml_matches_binary_label": null,
+      "additional_ml_warning_ids": [],
+      "comparable": false,
+      "hybrid_ml_status": "missing_model",
+      "hybrid_verdict": "ml_unavailable",
+      "id": "syn_cmd_direct",
+      "reason": "Incomplete scan, unavailable ML, or no method label",
+      "sast_verdict": "fn",
+      "unique_to_hybrid_ids": [],
+      "unique_to_sast_ids": []
+    },
+    {
+      "additional_ml_matches_binary_label": null,
+      "additional_ml_warning_ids": [],
+      "comparable": false,
+      "hybrid_ml_status": "missing_model",
+      "hybrid_verdict": "ml_unavailable",
+      "id": "syn_cmd_safe",
+      "reason": "Incomplete scan, unavailable ML, or no method label",
+      "sast_verdict": "tn",
+      "unique_to_hybrid_ids": [],
+      "unique_to_sast_ids": []
+    },
+    {
+      "additional_ml_matches_binary_label": null,
+      "additional_ml_warning_ids": [],
+      "comparable": false,
+      "hybrid_ml_status": "missing_model",
+      "hybrid_verdict": "ml_unavailable",
+      "id": "syn_cmd_alias",
+      "reason": "Incomplete scan, unavailable ML, or no method label",
+      "sast_verdict": "fn",
+      "unique_to_hybrid_ids": [],
+      "unique_to_sast_ids": []
+    },
+    {
+      "additional_ml_matches_binary_label": null,
+      "additional_ml_warning_ids": [],
+      "comparable": false,
+      "hybrid_ml_status": "missing_model",
+      "hybrid_verdict": "ml_unavailable",
+      "id": "syn_path_direct",
+      "reason": "Incomplete scan, unavailable ML, or no method label",
+      "sast_verdict": "fn",
+      "unique_to_hybrid_ids": [],
+      "unique_to_sast_ids": []
+    },
+    {
+      "additional_ml_matches_binary_label": null,
+      "additional_ml_warning_ids": [],
+      "comparable": false,
+      "hybrid_ml_status": "missing_model",
+      "hybrid_verdict": "incomplete",
+      "id": "syn_path_safe",
+      "reason": "Incomplete scan, unavailable ML, or no method label",
+      "sast_verdict": "incomplete",
+      "unique_to_hybrid_ids": [],
+      "unique_to_sast_ids": []
+    },
+    {
+      "additional_ml_matches_binary_label": null,
+      "additional_ml_warning_ids": [],
+      "comparable": false,
+      "hybrid_ml_status": "missing_model",
+      "hybrid_verdict": "ml_unavailable",
+      "id": "syn_path_alias",
+      "reason": "Incomplete scan, unavailable ML, or no method label",
+      "sast_verdict": "fn",
+      "unique_to_hybrid_ids": [],
+      "unique_to_sast_ids": []
+    }
+  ],
+  "false_negatives": [
+    "syn_xss_direct",
+    "syn_xss_alias",
+    "syn_sql_concat",
+    "syn_sql_multi_assign",
+    "syn_cmd_direct",
+    "syn_cmd_alias",
+    "syn_path_direct",
+    "syn_path_alias"
+  ],
+  "false_positives": [],
+  "limitations": [
+    "Static coverage is partial; ML is binary and method-level.",
+    "SARD independence is not assumed without evidence."
+  ],
+  "metrics": {
+    "hybrid": {
+      "accuracy": null,
+      "evaluated": 0,
+      "execution_failures": 0,
+      "f1": null,
+      "f2": null,
+      "false_positive_rate": null,
+      "fn": 0,
+      "fp": 0,
+      "incomplete": 1,
+      "manual_review": 0,
+      "mcc": null,
+      "precision": null,
+      "recall": null,
+      "skipped": 12,
+      "tn": 0,
+      "tp": 0
+    },
+    "sast-only": {
+      "accuracy": 0.2727272727272727,
+      "evaluated": 11,
+      "execution_failures": 0,
+      "f1": 0.0,
+      "f2": 0.0,
+      "false_positive_rate": 0.0,
+      "fn": 8,
+      "fp": 0,
+      "incomplete": 1,
+      "manual_review": 0,
+      "mcc": null,
+      "precision": null,
+      "recall": 0.0,
+      "skipped": 1,
+      "tn": 3,
+      "tp": 0
+    }
+  },
+  "ml_binary_metrics": {
+    "hybrid": {
+      "accuracy": null,
+      "evaluated": 0,
+      "execution_failures": 0,
+      "f1": null,
+      "f2": null,
+      "false_positive_rate": null,
+      "fn": 0,
+      "fp": 0,
+      "incomplete": 0,
+      "manual_review": 0,
+      "mcc": null,
+      "precision": null,
+      "recall": null,
+      "skipped": 12,
+      "tn": 0,
+      "tp": 0
+    }
+  },
+  "mode": "both",
+  "mode_executions": 24,
+  "per_cwe": {
+    "hybrid": {
+      "CWE-22": {
+        "accuracy": null,
+        "evaluated": 0,
+        "execution_failures": 0,
+        "f1": null,
+        "f2": null,
+        "false_positive_rate": null,
+        "fn": 0,
+        "fp": 0,
+        "incomplete": 1,
+        "manual_review": 0,
+        "mcc": null,
+        "precision": null,
+        "recall": null,
+        "skipped": 3,
+        "tn": 0,
+        "tp": 0
+      },
+      "CWE-78": {
+        "accuracy": null,
+        "evaluated": 0,
+        "execution_failures": 0,
+        "f1": null,
+        "f2": null,
+        "false_positive_rate": null,
+        "fn": 0,
+        "fp": 0,
+        "incomplete": 0,
+        "manual_review": 0,
+        "mcc": null,
+        "precision": null,
+        "recall": null,
+        "skipped": 3,
+        "tn": 0,
+        "tp": 0
+      },
+      "CWE-79": {
+        "accuracy": null,
+        "evaluated": 0,
+        "execution_failures": 0,
+        "f1": null,
+        "f2": null,
+        "false_positive_rate": null,
+        "fn": 0,
+        "fp": 0,
+        "incomplete": 0,
+        "manual_review": 0,
+        "mcc": null,
+        "precision": null,
+        "recall": null,
+        "skipped": 3,
+        "tn": 0,
+        "tp": 0
+      },
+      "CWE-89": {
+        "accuracy": null,
+        "evaluated": 0,
+        "execution_failures": 0,
+        "f1": null,
+        "f2": null,
+        "false_positive_rate": null,
+        "fn": 0,
+        "fp": 0,
+        "incomplete": 0,
+        "manual_review": 0,
+        "mcc": null,
+        "precision": null,
+        "recall": null,
+        "skipped": 3,
+        "tn": 0,
+        "tp": 0
+      }
+    },
+    "sast-only": {
+      "CWE-22": {
+        "accuracy": null,
+        "evaluated": 2,
+        "execution_failures": 0,
+        "f1": null,
+        "f2": null,
+        "false_positive_rate": null,
+        "fn": 2,
+        "fp": 0,
+        "incomplete": 1,
+        "manual_review": 0,
+        "mcc": null,
+        "precision": null,
+        "recall": 0.0,
+        "skipped": 1,
+        "tn": 0,
+        "tp": 0
+      },
+      "CWE-78": {
+        "accuracy": 0.3333333333333333,
+        "evaluated": 3,
+        "execution_failures": 0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "false_positive_rate": 0.0,
+        "fn": 2,
+        "fp": 0,
+        "incomplete": 0,
+        "manual_review": 0,
+        "mcc": null,
+        "precision": null,
+        "recall": 0.0,
+        "skipped": 0,
+        "tn": 1,
+        "tp": 0
+      },
+      "CWE-79": {
+        "accuracy": 0.3333333333333333,
+        "evaluated": 3,
+        "execution_failures": 0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "false_positive_rate": 0.0,
+        "fn": 2,
+        "fp": 0,
+        "incomplete": 0,
+        "manual_review": 0,
+        "mcc": null,
+        "precision": null,
+        "recall": 0.0,
+        "skipped": 0,
+        "tn": 1,
+        "tp": 0
+      },
+      "CWE-89": {
+        "accuracy": 0.3333333333333333,
+        "evaluated": 3,
+        "execution_failures": 0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "false_positive_rate": 0.0,
+        "fn": 2,
+        "fp": 0,
+        "incomplete": 0,
+        "manual_review": 0,
+        "mcc": null,
+        "precision": null,
+        "recall": 0.0,
+        "skipped": 0,
+        "tn": 1,
+        "tp": 0
+      }
+    }
+  },
+  "php_model": "v1",
+  "revision": "f7763b21ccdab6159c368923bd9541ded8c71889",
+  "suite": "synthetic",
+  "total_cases": 12,
+  "unmatched_findings": {}
+}

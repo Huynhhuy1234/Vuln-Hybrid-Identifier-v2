@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-e963c789d90c",
+  "source_plan_schema_version": "1.0",
+  "source_scan_id": "synthetic-scan-001",
+  "lab_id": "php-mini-lab",
+  "execution_mode": "docker",
+  "status": "completed",
+  "started_at": "2026-12-13T08:56:20.574739Z",
+  "finished_at": "2026-12-13T08:56:56.593862Z",
+  "sandbox": {
+    "runtime": "docker",
+    "image_ref": "vuln-hybrid/php-mini-lab:local",
+    "image_digest": "sha256:7ef2329d89d228f96ab533866879fa70a9ea50edf24f2344a19e264719fe3cae",
+    "lab_config_sha256": "eb8bc61a402b5fa70c385b98c8e7f52d7cc3cc25650b1b90a8bcc96ef728a957"
+  },
+  "records": [
+    {
+      "plan_id": "PLAN-0000000000000001",
+      "candidate_id": "CAND-0000000000000001",
+      "test_id": "TEST-001",
+      "role": "baseline",
+      "sequence_index": 0,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/index.php",
+        "parameter": "id"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 16.00000000325963,
+        "body_bytes": 16,
+        "body_sha256": "ffd1f4dfe96caed807df93783d772a36c48709b179a5d2dc0fe91b9d662c92cb",
+        "excerpt": "synthetic-id=[REDACTED]",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-3AA352D709AAB4EC"
+      ],
+      "source_evidence_ids": [
+        "ev-source"
+      ],
+      "transport_error": null
+    },
+    {
+      "plan_id": "PLAN-0000000000000001",
+      "candidate_id": "CAND-0000000000000001",
+      "test_id": "TEST-002",
+      "role": "probe",
+      "sequence_index": 1,
+      "status": "completed",
+      "reason_code": null,
+      "request": {
+        "method": "GET",
+        "path": "/index.php",
+        "parameter": "id"
+      },
+      "response": {
+        "status_code": 200,
+        "elapsed_ms": 0.0,
+        "body_bytes": 18,
+        "body_sha256": "b1f43b3cb289e6f8e82b0b7d68faee03b41a592bbd9edae2c2439feeae676b1a",
+        "excerpt": "synthetic-id=[REDACTED]",
+        "truncated": false
+      },
+      "evidence_ids": [
+        "LOG-B294A2209E161F87"
+      ],
+      "source_evidence_ids": [
+        "ev-sink"
+      ],
+      "transport_error": null
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "LOG-3AA352D709AAB4EC",
+      "kind": "application_log",
+      "excerpt": "[Sun Dec 13 08:56:54 2026] PHP 8.3.37 Development Server (http://0.0.0.0:8080) started\n[Sun Dec 13 08:56:55 2026] 172.18.0.1:38016 Accepted\n[Sun Dec 13 08:56:55 2026] 172.18.0.1:38016 [200]: GET /health.php\n[Sun Dec 13 08:56:55 2026] 172.18.0.1:38016 Closing\n[Sun Dec 13 08:56:55 2026] 172.18.0.1:38018 Accepted\n[Sun Dec 13 08:56:55 2026] 172.18.0.1:38018 [200]: GET /index.php?[REDACTED]\n[Sun Dec 13 08:56:55 2026] 172.18.0.1:38018 Closing\n",
+      "truncated": false
+    },
+    {
+      "evidence_id": "LOG-B294A2209E161F87",
+      "kind": "application_log",
+      "excerpt": "[Sun Dec 13 08:56:54 2026] PHP 8.3.37 Development Server (http://0.0.0.0:8080) started\n[Sun Dec 13 08:56:55 2026] 172.18.0.1:38016 Accepted\n[Sun Dec 13 08:56:55 2026] 172.18.0.1:38016 [200]: GET /health.php\n[Sun Dec 13 08:56:55 2026] 172.18.0.1:38016 Closing\n[Sun Dec 13 08:56:55 2026] 172.18.0.1:38018 Accepted\n[Sun Dec 13 08:56:55 2026] 172.18.0.1:38018 [200]: GET /index.php?[REDACTED]\n[Sun Dec 13 08:56:55 2026] 172.18.0.1:38018 Closing\n[Sun Dec 13 08:56:55 2026] 172.18.0.1:38020 Accepted\n[Sun Dec 13 08:56:55 2026] 172.18.0.1:38020 [200]: GET /index.php?[REDACTED]\n[Sun Dec 13 08:56:55 2026] 172.18.0.1:38020 Closing\n",
+      "truncated": false
+    }
+  ],
+  "errors": []
+}

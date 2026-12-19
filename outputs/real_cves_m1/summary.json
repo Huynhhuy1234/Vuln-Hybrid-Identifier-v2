@@ -1,0 +1,293 @@
+[
+  {
+    "plugin": "all-in-one-wp-security-and-firewall",
+    "sast": 15,
+    "ml": 100,
+    "both": 0,
+    "other": 0,
+    "total": 115,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [
+      "Capped ML findings to top 100 of 1134"
+    ],
+    "warnings_count": 786,
+    "warnings": [
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved"
+    ],
+    "php_files": 261,
+    "indexed_functions": 1460,
+    "elapsed_s": 42.73
+  },
+  {
+    "plugin": "codecolorer",
+    "sast": 4,
+    "ml": 100,
+    "both": 0,
+    "other": 0,
+    "total": 104,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [
+      "Capped ML findings to top 100 of 114"
+    ],
+    "warnings_count": 97,
+    "warnings": [
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved"
+    ],
+    "php_files": 261,
+    "indexed_functions": 165,
+    "elapsed_s": 27.61
+  },
+  {
+    "plugin": "collapsing-categories",
+    "sast": 2,
+    "ml": 11,
+    "both": 0,
+    "other": 0,
+    "total": 13,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [],
+    "warnings_count": 37,
+    "warnings": [
+      "Loop dataflow is conservatively incomplete",
+      "Unresolved call with tainted input: preg_split",
+      "Loop dataflow is conservatively incomplete",
+      "Unresolved call with tainted input: sanitize_title",
+      "Unresolved call with tainted input: preg_split"
+    ],
+    "php_files": 6,
+    "indexed_functions": 25,
+    "elapsed_s": 17.89
+  },
+  {
+    "plugin": "cryptx",
+    "sast": 7,
+    "ml": 100,
+    "both": 0,
+    "other": 0,
+    "total": 107,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [
+      "Capped ML findings to top 100 of 143"
+    ],
+    "warnings_count": 53,
+    "warnings": [
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Loop dataflow is conservatively incomplete",
+      "Loop dataflow is conservatively incomplete",
+      "Loop dataflow is conservatively incomplete"
+    ],
+    "php_files": 16,
+    "indexed_functions": 199,
+    "elapsed_s": 13.47
+  },
+  {
+    "plugin": "easy-wp-smtp",
+    "sast": 1,
+    "ml": 34,
+    "both": 0,
+    "other": 0,
+    "total": 35,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [],
+    "warnings_count": 16,
+    "warnings": [
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Unresolved call with tainted input: $easy_wp_smtp.encrypt_password"
+    ],
+    "php_files": 5,
+    "indexed_functions": 38,
+    "elapsed_s": 13.2
+  },
+  {
+    "plugin": "list-category-posts",
+    "sast": 0,
+    "ml": 100,
+    "both": 0,
+    "other": 0,
+    "total": 100,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [
+      "Capped ML findings to top 100 of 109"
+    ],
+    "warnings_count": 42,
+    "warnings": [
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved"
+    ],
+    "php_files": 17,
+    "indexed_functions": 146,
+    "elapsed_s": 7.7
+  },
+  {
+    "plugin": "shariff",
+    "sast": 0,
+    "ml": 100,
+    "both": 0,
+    "other": 0,
+    "total": 100,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [
+      "Capped ML findings to top 100 of 145"
+    ],
+    "warnings_count": 145,
+    "warnings": [
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Static include target unresolved",
+      "Static include target unresolved"
+    ],
+    "php_files": 39,
+    "indexed_functions": 251,
+    "elapsed_s": 9.61
+  },
+  {
+    "plugin": "simple-download-monitor",
+    "sast": 20,
+    "ml": 100,
+    "both": 0,
+    "other": 0,
+    "total": 120,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [
+      "Capped ML findings to top 100 of 334"
+    ],
+    "warnings_count": 227,
+    "warnings": [
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved"
+    ],
+    "php_files": 57,
+    "indexed_functions": 437,
+    "elapsed_s": 12.92
+  },
+  {
+    "plugin": "vikappointments",
+    "sast": 39,
+    "ml": 100,
+    "both": 0,
+    "other": 0,
+    "total": 139,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [
+      "Capped ML findings to top 100 of 4089"
+    ],
+    "warnings_count": 2697,
+    "warnings": [
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved"
+    ],
+    "php_files": 1599,
+    "indexed_functions": 5910,
+    "elapsed_s": 171.95
+  },
+  {
+    "plugin": "woo-product-filter",
+    "sast": 1,
+    "ml": 100,
+    "both": 0,
+    "other": 0,
+    "total": 101,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [
+      "Capped ML findings to top 100 of 714"
+    ],
+    "warnings_count": 538,
+    "warnings": [
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved"
+    ],
+    "php_files": 105,
+    "indexed_functions": 900,
+    "elapsed_s": 21.66
+  },
+  {
+    "plugin": "wp-extended-search",
+    "sast": 1,
+    "ml": 77,
+    "both": 0,
+    "other": 0,
+    "total": 78,
+    "ml_status": {
+      "java": "not_applicable",
+      "php": "available"
+    },
+    "status": "completed_with_limits",
+    "ml_diagnostics": [],
+    "warnings_count": 25,
+    "warnings": [
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved",
+      "Dynamic include is unresolved"
+    ],
+    "php_files": 8,
+    "indexed_functions": 84,
+    "elapsed_s": 7.66
+  }
+]
