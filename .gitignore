@@ -36,6 +36,7 @@ references/
 !/module_verification/README.md
 !/module_verification/TESTING_GUIDE.md
 !/module_verification/IMPLEMENTATION_REPORT.md
+!/training/README.md
 
 # ==========================================
 # 4. Reports & Outputs
@@ -63,4 +64,5 @@ labs/*
 # ==========================================
 # 6. Script / Thư mục tạm khác
 # ==========================================
+models/
 build_php_labels.py
