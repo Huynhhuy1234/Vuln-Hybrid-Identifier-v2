@@ -1,0 +1,53 @@
+{
+  "model_id": "php-php_v4_slice_et",
+  "artifact_version": "php_v4_slice_et",
+  "language": "php",
+  "feature_schema_version": "ast-node-ngram-v4",
+  "preprocessing": {
+    "ngrams": [
+      1,
+      2,
+      3
+    ],
+    "lowercase": false
+  },
+  "sklearn_version": "1.9.1",
+  "threshold": 0.55,
+  "synthetic_test_only": false,
+  "seed": 42,
+  "feature_count": 657,
+  "vocabulary_limit": 4000,
+  "algorithm": "ExtraTrees",
+  "vectorizer": "tfidf_sublinear",
+  "slicing": "sink_driven_backward_slice",
+  "hyperparameters": {
+    "n_estimators": 150,
+    "max_depth": 24,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced"
+  },
+  "split_a_metrics": {
+    "precision": 0.6806,
+    "recall": 0.864,
+    "f1": 0.7614,
+    "mcc": 0.6482,
+    "pr_auc": 0.842,
+    "fpr": 0.1783,
+    "tp": 2751,
+    "fp": 1291,
+    "tn": 5950,
+    "fn": 433
+  },
+  "split_b_metrics": {
+    "precision": 0.5533,
+    "recall": 0.5516,
+    "f1": 0.5525,
+    "mcc": 0.4192,
+    "pr_auc": 0.5181,
+    "fpr": 0.1328,
+    "tp": 1256,
+    "fp": 1014,
+    "tn": 6621,
+    "fn": 1021
+  }
+}

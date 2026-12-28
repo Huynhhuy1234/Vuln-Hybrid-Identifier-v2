@@ -1,0 +1,31 @@
+{
+  "model_id": "php-benchmark_v1",
+  "artifact_version": "benchmark_v1",
+  "language": "php",
+  "feature_schema_version": "ast-node-ngram-v2",
+  "preprocessing": {
+    "ngrams": [
+      1,
+      2,
+      3
+    ],
+    "lowercase": false
+  },
+  "sklearn_version": "1.9.1",
+  "threshold": 0.35,
+  "synthetic_test_only": false,
+  "seed": 42,
+  "feature_count": 567,
+  "vocabulary_limit": 2500,
+  "hyperparameters": {
+    "n_estimators": 80,
+    "max_depth": 24,
+    "min_samples_split": 2,
+    "min_samples_leaf": 1,
+    "max_features": 0.3,
+    "class_weight": "balanced_subsample"
+  },
+  "dataset_sha256": "6ca944e90ed22986cd2f03d00a6d7efdd0473ba2ec466f02fd8015d196077767",
+  "split_sha256": "4b7159ae3b58fb7c2dfe03120c5de5cc0ca0b813e9d62db02910463738820e26",
+  "split_manifest": "reports\\module1_ml\\php_split_manifest.csv"
+}

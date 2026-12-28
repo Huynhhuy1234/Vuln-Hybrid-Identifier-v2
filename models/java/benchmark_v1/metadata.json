@@ -1,0 +1,31 @@
+{
+  "model_id": "java-benchmark_v1",
+  "artifact_version": "benchmark_v1",
+  "language": "java",
+  "feature_schema_version": "ast-node-ngram-v2",
+  "preprocessing": {
+    "ngrams": [
+      1,
+      2,
+      3
+    ],
+    "lowercase": false
+  },
+  "sklearn_version": "1.9.1",
+  "threshold": 0.35,
+  "synthetic_test_only": false,
+  "seed": 42,
+  "feature_count": 1153,
+  "vocabulary_limit": 2500,
+  "hyperparameters": {
+    "n_estimators": 40,
+    "max_depth": 12,
+    "min_samples_split": 4,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt",
+    "class_weight": null
+  },
+  "dataset_sha256": "1809f6a690c6cf7dd6685df6ebe2eef8fe3ca93d19a7ca0ce45987ca4f5d78e1",
+  "split_sha256": "1532994eccf72fa03084dd0b0026012301d94455dd8f8fd4d2b15010cc640ae2",
+  "split_manifest": "reports\\module1_ml\\java_split_manifest.csv"
+}
