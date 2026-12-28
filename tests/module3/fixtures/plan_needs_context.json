@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "source_scan": {"schema_version": "2.0", "scan_id": "synthetic-scan-001"},
+  "plans": [{
+    "plan_id": "PLAN-0000000000000001",
+    "candidate_id": "CAND-0000000000000001",
+    "language": "php",
+    "hypothesized_cwes": [{"cwe": "CWE-79", "origin": "static"}],
+    "readiness": "needs_context",
+    "reasoning": {"summary": "No known route", "observed_facts": [], "supporting_evidence_ids": [], "hypotheses": [], "assumptions": [], "uncertainties": [], "missing_context": ["route"], "disposition": "uncertain"},
+    "target": {"method": null, "route": null, "parameter": null},
+    "prerequisites": [],
+    "test_cases": [],
+    "execution_status": "not_executed",
+    "evidence_catalog": [],
+    "diagnostics": ["entry context unavailable"],
+    "provider": "synthetic",
+    "model_id": "none",
+    "prompt_version": "fixture-1"
+  }],
+  "diagnostics": []
+}

@@ -49,10 +49,13 @@ reports/*
 # 5. Tests & Labs
 # ==========================================
 tests/*
+!tests/test_root_cli.py
 !tests/module1/
 !tests/module1/**
 !tests/module2/
 !tests/module2/**
+!tests/module3/
+!tests/module3/**
 !tests/module4/
 !tests/module4/**
 tests/**/__pycache__/
